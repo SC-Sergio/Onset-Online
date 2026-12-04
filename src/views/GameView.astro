@@ -102,11 +102,11 @@ const desc = `${g.tagline[lang]} ${g.description[lang]}`.slice(0, 158);
         <p class="muted">{g.statusNote[lang]}</p>
       </div>
       <aside class="panel panel-pad flex flex-col gap-4" data-reveal style="--d:1">
-        <dl class="grid grid-cols-2 gap-4 text-sm">
-          <div><dt class="label">{t(lang, 'game.original')}</dt><dd class="font-semibold">{g.original.title}</dd></div>
-          <div><dt class="label">{t(lang, 'game.platform')}</dt><dd class="font-semibold">{t(lang, `platform.${g.original.platform}`)} ({g.original.year})</dd></div>
-          <div><dt class="label">{t(lang, 'game.genre')}</dt><dd class="font-semibold">{g.genres.map((x) => t(lang, `genre.${x}`)).join(' · ')}</dd></div>
-          <div><dt class="label">{t(lang, 'game.status')}</dt><dd><StatusBadge status={g.status} lang={lang} /></dd></div>
+        <dl class="facts flex flex-wrap gap-x-6 gap-y-4 text-sm">
+          <div class="fact"><dt class="label">{t(lang, 'game.original')}</dt><dd class="font-semibold">{g.original.title}</dd></div>
+          <div class="fact"><dt class="label">{t(lang, 'game.platform')}</dt><dd class="font-semibold">{t(lang, `platform.${g.original.platform}`)} ({g.original.year})</dd></div>
+          <div class="fact"><dt class="label">{t(lang, 'game.genre')}</dt><dd class="font-semibold">{g.genres.map((x) => t(lang, `genre.${x}`)).join(' · ')}</dd></div>
+          <div class="fact"><dt class="label">{t(lang, 'game.status')}</dt><dd><StatusBadge status={g.status} lang={lang} /></dd></div>
         </dl>
         {g.players.note && <p class="text-sm muted flex gap-2"><Users size={16} class="shrink-0 mt-0.5" style="color:var(--accent)" aria-hidden="true" />{g.players.note[lang]}</p>}
         <div class="notice"><Disc3 size={18} aria-hidden="true" class="shrink-0" /><p><strong>{t(lang, 'game.ownCopy')}.</strong> {g.ownCopy[lang]}</p></div>
@@ -280,6 +280,7 @@ const desc = `${g.tagline[lang]} ${g.description[lang]}`.slice(0, 158);
   .notice :global(svg) { color: var(--accent); }
   .notice strong { color: var(--text); }
   @media (prefers-reduced-motion: reduce) { .banner-art, .hero-in { animation: none; } }
+  .facts .fact { flex: 1 1 calc(50% - 0.75rem); min-width: fit-content; }
 </style>
 
 <script>
