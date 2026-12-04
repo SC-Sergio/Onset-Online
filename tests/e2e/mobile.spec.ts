@@ -1,5 +1,19 @@
 import { test, expect } from '@playwright/test';
 import { PAGES_ES, GAMES } from './helpers.ts';
+import type { Page } from '@playwright/test';
+
+/** Elementos que sobresalen del ancho de la ventana (para diagnosticar fallos). */
+async function overflowReport(page: Page) {
+  return page.evaluate(() => {
+    const vw = window.innerWidth;
+    const bad: string[] = [];
+    for (const el of document.querySelectorAll('body *')) {
+      const r = el.getBoundingClientRect();
+      if (r.width && r.right > vw + 0.5) bad.push(`${el.tagName.toLowerCase()}.${[...el.classList].slice(0, 4).join('.')} right=${r.right.toFixed(1)} text="${(el.textContent ?? '').trim().slice(0, 40)}"`);
+    }
+    return { scrollWidth: document.documentElement.scrollWidth, vw, bad: bad.slice(0, 12) };
+  });
+}
 
 test('menú móvil: abre, navega y cierra con Escape', async ({ page }) => {
   await page.goto('');
@@ -22,8 +36,8 @@ test('menú móvil: abre, navega y cierra con Escape', async ({ page }) => {
 for (const path of [...PAGES_ES, `juegos/${GAMES[0]}/`, `juegos/${GAMES[2]}/`]) {
   test(`sin scroll horizontal en /${path}`, async ({ page }) => {
     await page.goto(path);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflow).toBeLessThanOrEqual(0);
+    const rep = await overflowReport(page);
+    expect(rep.scrollWidth, JSON.stringify(rep, null, 1)).toBeLessThanOrEqual(rep.vw);
   });
 }
 
@@ -41,6 +55,7 @@ test('cabecera cabe a 360 px sin desbordar', async ({ page }) => {
     await page.goto(path);
     const right = await page.locator('[data-menu-toggle]').evaluate((el) => el.getBoundingClientRect().right);
     expect(right).toBeLessThanOrEqual(360);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+    const rep = await overflowReport(page);
+    expect(rep.scrollWidth, `/${path} ${JSON.stringify(rep, null, 1)}`).toBeLessThanOrEqual(360);
   }
 });
