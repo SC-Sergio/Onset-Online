@@ -50,6 +50,14 @@ test.describe('navegación y rutas', () => {
     const res = await page.goto('no-existe-esta-ruta/');
     expect(res?.status()).toBe(404);
     await expect(page.getByRole('heading', { name: 'Nivel no encontrado' })).toBeVisible();
+    // Sin enlaces a /404/ (no existe como ruta en GitHub Pages) ni canonical.
+    await expect(page.locator('a[href*="/404/"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    // La preferencia de idioma no debe sacar al visitante de la 404.
+    await page.evaluate(() => localStorage.setItem('onset-lang', 'en'));
+    await page.reload();
+    await expect(page).toHaveURL(/no-existe-esta-ruta\/$/);
+    await page.evaluate(() => localStorage.removeItem('onset-lang'));
     await page.getByRole('link', { name: 'Volver al inicio' }).click();
     await expect(page).toHaveURL(/\/Onset-Online\/$/);
   });

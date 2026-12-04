@@ -65,6 +65,18 @@ Resoluciones: 1920×1080, 1366×768, 768×1024, 390×844 y 360×800. Páginas: i
 ### Ciclo 3 — verificación
 Nueva batería completa y nuevas capturas: sin problemas visibles en las cinco resoluciones.
 
+### Ciclo 4 — CI (Linux) y sitio publicado
+- **Desborde de 3 px a 360 px solo en Linux:** la prueba de cabecera falló en GitHub Actions (Windows pasaba). Se añadió a las pruebas móviles un informe de elementos desbordados; reveló que la insignia "Acceso anticipado" de la ficha del juego (cuadrícula de dos columnas) quedaba a 2 px del borde en Windows y 3 px fuera en Linux por diferencias de renderizado de fuentes. La ficha pasó a `flex-wrap` con ancho mínimo por contenido (una columna en pantallas estrechas, dos en escritorio). También se permitió encoger las columnas del panel de descarga.
+- **Página 404 publicada:** el selector de idioma, el canonical y los hreflang apuntaban a `/404/`, que no existe en GitHub Pages. Ahora el selector lleva a las portadas ES/EN, las páginas `noindex` no emiten canonical/hreflang y la preferencia de idioma no redirige fuera de la 404. Prueba de regresión añadida.
+
+## Verificación del sitio publicado
+
+En https://sc-sergio.github.io/Onset-Online/ tras el despliegue con GitHub Actions:
+- 21 rutas y recursos (páginas ES/EN, juegos, sitemap, robots, OG, favicon, manifiesto) responden 200; una ruta inexistente responde 404 con la página personalizada.
+- Navegador real (escritorio 1366 px y Pixel 7): sin errores de JavaScript ni recursos fallidos (salvo el 404 esperado de la ruta inexistente) y sin scroll horizontal.
+- 31 enlaces internos comprobados; los únicos rotos eran los de la 404 (corregidos en el ciclo 4).
+- 24 enlaces de descarga responden 302 hacia los archivos oficiales de GitHub Releases.
+
 ## Datos y contenido
 
 - Releases sincronizadas el 3 de diciembre de 2026: Zombie Panic (9), Bomberman 64 (8, draft excluida), BMFMO (4), PvZ (8, sin assets ni nombres de archivo).

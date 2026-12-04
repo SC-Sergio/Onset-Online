@@ -6,7 +6,7 @@ import { t, url } from '../i18n/utils.ts';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 ---
-<BaseLayout lang={lang} alternates={{ es: '/404/', en: '/404/' }} title={t(lang, '404.title')} noindex>
+<BaseLayout lang={lang} alternates={{ es: '/', en: '/en/' }} title={t(lang, '404.title')} noindex>
   <section class="section min-h-[70svh] grid place-items-center">
     <div class="wrap text-center flex flex-col items-center gap-6">
       <p class="glitch font-display font-bold" aria-hidden="true" data-text="404">404</p>
