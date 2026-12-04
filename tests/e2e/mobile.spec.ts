@@ -4,15 +4,21 @@ import type { Page } from '@playwright/test';
 
 /** Elementos que sobresalen del ancho de la ventana (para diagnosticar fallos). */
 async function overflowReport(page: Page) {
-  return page.evaluate(() => {
-    const vw = window.innerWidth;
+  const target = page.viewportSize()!.width;
+  return page.evaluate((target) => {
     const bad: string[] = [];
     for (const el of document.querySelectorAll('body *')) {
       const r = el.getBoundingClientRect();
-      if (r.width && r.right > vw + 0.5) bad.push(`${el.tagName.toLowerCase()}.${[...el.classList].slice(0, 4).join('.')} right=${r.right.toFixed(1)} text="${(el.textContent ?? '').trim().slice(0, 40)}"`);
+      if (!r.width || r.right <= target + 0.5) continue;
+      // Ignora lo que queda recortado por un ancestro con overflow distinto de visible.
+      let clipped = false;
+      for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        if (getComputedStyle(a).overflowX !== 'visible') { clipped = true; break; }
+      }
+      if (!clipped) bad.push(`${el.tagName.toLowerCase()}.${[...el.classList].slice(0, 4).join('.')} right=${r.right.toFixed(1)} font=${getComputedStyle(el).fontFamily.slice(0, 30)} text="${(el.textContent ?? '').trim().slice(0, 40)}"`);
     }
-    return { scrollWidth: document.documentElement.scrollWidth, vw, bad: bad.slice(0, 12) };
-  });
+    return { scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth, vw: target, bad: bad.slice(0, 15) };
+  }, target);
 }
 
 test('menú móvil: abre, navega y cierra con Escape', async ({ page }) => {

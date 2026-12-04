@@ -17,10 +17,10 @@ const ps = inst ? `Get-FileHash .\\${inst.name} -Algorithm SHA256` : '';
 <div class="dl panel overflow-hidden" style={`--accent:${g.theme.accent};--accent2:${g.theme.accent2};--glow:${g.theme.glow}`} data-download-panel data-game={g.id}>
   {downloadsEnabled && r && inst ? (
     <div class="grid lg:grid-cols-[1.25fr_1fr]">
-      <div class="p-5 md:p-7 flex flex-col gap-5">
+      <div class="p-5 md:p-7 flex flex-col gap-5 min-w-0">
         <div class="flex flex-wrap items-center gap-2">
           <ChannelBadge channel={r.channel} lang={lang} />
-          {r.channel !== 'stable' && <span class="chip !text-[var(--color-warn)]"><TriangleExclamationPoint aria-hidden="true" />{t(lang, 'downloads.experimentalWarn')}</span>}
+          {r.channel !== 'stable' && <span class="chip !text-[var(--color-warn)] !whitespace-normal !rounded-2xl"><TriangleExclamationPoint aria-hidden="true" class="shrink-0" />{t(lang, 'downloads.experimentalWarn')}</span>}
         </div>
         <div>
           <p class="label">{t(lang, 'downloads.latest')}</p>
@@ -42,7 +42,7 @@ const ps = inst ? `Get-FileHash .\\${inst.name} -Algorithm SHA256` : '';
         </div>
         <p class="text-xs dim inline-flex items-start gap-1.5"><FileArchive size={14} class="shrink-0 mt-0.5" aria-hidden="true" /><span class="break-all">{t(lang, 'downloads.file')}: <span class="mono">{inst.name}</span>{checksumAsset && <> · <a class="underline hover:text-white" href={checksumAsset.url} rel="noopener">{checksumAsset.name}</a></>}</span></p>
       </div>
-      <div class="p-5 md:p-7 flex flex-col gap-4 bg-black/25 border-t lg:border-t-0 lg:border-l border-[var(--line)]">
+      <div class="p-5 md:p-7 flex flex-col gap-4 min-w-0 bg-black/25 border-t lg:border-t-0 lg:border-l border-[var(--line)]">
         <div>
           <p class="label inline-flex items-center gap-1.5"><ShieldCheck size={14} aria-hidden="true" class="text-[var(--color-ok)]" />{t(lang, 'downloads.sha')}</p>
           {inst.sha256 ? (
