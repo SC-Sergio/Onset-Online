@@ -40,7 +40,18 @@ Todos los resultados de este documento son de ejecuciones reales. Las capturas e
 | Descargas | Móvil | 99 | 100 | 100 | 100 | 1,8 s | 0,013 | 0 ms |
 | Descargas | Escritorio | 100 | 100 | 100 | 100 | 0,4 s | 0,01 | 0 ms |
 
-Medido en local; los valores en GitHub Pages pueden variar con la red y la CDN.
+Medido en local.
+
+### Lighthouse 12 en el sitio publicado (GitHub Pages)
+
+| Página | Perfil | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|---|
+| Inicio | Móvil | 94 | 100 | 100 | 100 | 1,3 s | 0 | 290 ms |
+| Inicio | Escritorio | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms |
+| Zombie Panic Online | Móvil | 99 | 100 | 100 | 100 | 1,1 s | 0 | 130 ms |
+| Zombie Panic Online | Escritorio | 100 | 100 | 100 | 100 | 0,4 s | 0,001 | 0 ms |
+
+Los valores varían entre ejecuciones según la red y la CDN.
 
 ## Revisión visual
 
@@ -84,6 +95,6 @@ En https://sc-sergio.github.io/Onset-Online/ tras el despliegue con GitHub Actio
 
 ## Limitaciones conocidas
 
-- Lighthouse en el sitio publicado no forma parte del CI.
+- Lighthouse se midió manualmente; no forma parte del CI.
 - El arte es conceptual; aún no hay capturas reales autorizadas.
 - Las cifras de descargas provienen de GitHub y cuentan descargas del instalador, no usuarios.
