@@ -1,0 +1,88 @@
+---
+import { Search, Hammer, Users, ShieldCheck, Sparkles, Heart, Scale, Lock, BadgeCheck, MapPin, ArrowRight } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Logo from '../components/Logo.astro';
+import type { Locale } from '../data/games.ts';
+import { t, routePath, url } from '../i18n/utils.ts';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const pillars = [
+  { icon: Sparkles, title: t(lang, 'about.whatTitle'), text: t(lang, 'about.whatText') },
+  { icon: Heart, title: t(lang, 'about.whyTitle'), text: t(lang, 'about.whyText') },
+  { icon: BadgeCheck, title: t(lang, 'about.indieTitle'), text: t(lang, 'about.indieText') },
+  { icon: Users, title: t(lang, 'about.feedbackTitle'), text: t(lang, 'about.feedbackText') },
+];
+const process = [
+  { icon: Search, title: t(lang, 'about.process1'), text: t(lang, 'about.process1d') },
+  { icon: Hammer, title: t(lang, 'about.process2'), text: t(lang, 'about.process2d') },
+  { icon: Users, title: t(lang, 'about.process3'), text: t(lang, 'about.process3d') },
+  { icon: ShieldCheck, title: t(lang, 'about.process4'), text: t(lang, 'about.process4d') },
+];
+const philosophy = [
+  { icon: BadgeCheck, text: t(lang, 'about.philosophy1') },
+  { icon: Scale, text: t(lang, 'about.philosophy2') },
+  { icon: Lock, text: t(lang, 'about.philosophy3') },
+  { icon: Sparkles, text: t(lang, 'about.philosophy4') },
+];
+---
+<BaseLayout lang={lang} alternates={{ es: routePath('about', 'es'), en: routePath('about', 'en') }} current="about" title={t(lang, 'about.title')} description={t(lang, 'about.subtitle')}>
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading as="h1" kicker={t(lang, 'nav.about')} title={t(lang, 'about.title')} text={t(lang, 'about.subtitle')} />
+      <ul class="grid gap-4 sm:grid-cols-2">
+        {pillars.map((p, i) => (
+          <li class="panel panel-pad flex gap-4" data-reveal style={`--d:${i}`}>
+            <span class="pill-icon"><p.icon size={22} aria-hidden="true" /></span>
+            <div><h2 class="font-display text-xl font-bold mb-1.5">{p.title}</h2><p class="muted leading-relaxed">{p.text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section pt-0" aria-labelledby="process-title">
+    <div class="wrap">
+      <SectionHeading title={t(lang, 'about.processTitle')} id="process-title" />
+      <ol class="process">
+        {process.map((p, i) => (
+          <li data-reveal style={`--d:${i}`}>
+            <span class="proc-node"><p.icon size={22} aria-hidden="true" /></span>
+            <span class="text-xs font-bold tracking-[0.2em] dim">0{i + 1}</span>
+            <h3 class="font-display text-lg font-bold">{p.title}</h3>
+            <p class="muted text-sm leading-relaxed">{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="wrap grid gap-5 lg:grid-cols-[1fr_1.1fr]">
+      <div class="panel panel-pad dev flex flex-col gap-5" data-reveal>
+        <Logo size={56} withText={false} idSuffix="about" />
+        <h2 class="h-section">{t(lang, 'about.devTitle')}</h2>
+        <p class="muted text-lg">{t(lang, 'about.devText')}</p>
+        <p class="dim inline-flex items-center gap-2 text-sm"><MapPin size={16} aria-hidden="true" />Chile</p>
+        <a href={url('community', lang)} class="btn btn-ghost self-start">{t(lang, 'nav.community')}<ArrowRight size={16} class="icon-shift" aria-hidden="true" /></a>
+      </div>
+      <div class="panel panel-pad" data-reveal style="--d:1">
+        <h2 class="h-section mb-6">{t(lang, 'about.philosophyTitle')}</h2>
+        <ul class="flex flex-col gap-4">
+          {philosophy.map((p) => (
+            <li class="flex gap-3 items-start"><span class="pill-icon !w-10 !h-10 !rounded-xl"><p.icon size={18} aria-hidden="true" /></span><span class="pt-2">{p.text}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .pill-icon { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 14px; color: var(--color-cyan); background: rgb(34 211 238 / .1); border: 1px solid rgb(34 211 238 / .3); }
+  .process { display: grid; gap: 1.25rem; position: relative; }
+  @media (min-width: 768px) { .process { grid-template-columns: repeat(4, 1fr); } .process::before { content: ''; position: absolute; top: 26px; left: 12%; right: 12%; height: 2px; background: linear-gradient(90deg, #22d3ee, #3b82f6, #8b5cf6); opacity: .5; } }
+  .process li { position: relative; display: flex; flex-direction: column; gap: .5rem; }
+  .proc-node { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 16px; color: #04121a; background: var(--brand-grad); box-shadow: 0 0 0 6px var(--bg), 0 12px 30px -10px rgb(34 211 238 / .6); position: relative; z-index: 1; }
+  .dev { background: radial-gradient(30rem 20rem at 0% 0%, rgb(139 92 246 / .16), transparent 70%), var(--glass), rgb(11 15 27 / .72); }
+</style>

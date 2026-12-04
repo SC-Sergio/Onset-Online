@@ -1,0 +1,88 @@
+---
+import { Bug, Lightbulb, Gamepad2, MessageCircleHeart, MessagesSquare, ArrowUpRight, Info } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Faq from '../components/Faq.astro';
+import type { Locale, FaqItem } from '../data/games.ts';
+import { getCatalog } from '../lib/catalog.ts';
+import { t, routePath, asset } from '../i18n/utils.ts';
+import { community } from '../config/site.ts';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const cards = [
+  { icon: Bug, title: t(lang, 'community.bug'), text: t(lang, 'community.bugText'), href: community.templates.bug, color: '#fb7185' },
+  { icon: Lightbulb, title: t(lang, 'community.feature'), text: t(lang, 'community.featureText'), href: community.templates.feature, color: '#fbbf24' },
+  { icon: Gamepad2, title: t(lang, 'community.game'), text: t(lang, 'community.gameText'), href: community.templates.game, color: '#22d3ee' },
+  { icon: MessageCircleHeart, title: t(lang, 'community.feedback'), text: t(lang, 'community.feedbackText'), href: community.templates.feedback, color: '#a78bfa' },
+];
+const perGame = getCatalog().filter((v) => v.game.distribution.showRepoLink && v.game.distribution.repo);
+const faq: FaqItem[] = [
+  { q: { es: '¿Los juegos son gratuitos?', en: 'Are the games free?' }, a: { es: 'Sí. Todos los lanzadores son gratuitos. Lo que no se distribuye es el juego original: necesitas tu propia copia legítima.', en: 'Yes. Every launcher is free. What is not distributed is the original game: you need your own legitimate copy.' } },
+  { q: { es: '¿Por qué no se incluyen ROMs?', en: 'Why are ROMs not included?' }, a: { es: 'Porque son contenido con derechos de autor de sus propietarios. Onset Online solo distribuye software propio y componentes con licencias que lo permiten.', en: 'Because they are copyrighted content owned by their rights holders. Onset Online only distributes original software and components whose licenses allow it.' } },
+  { q: { es: '¿Cómo sé que un instalador es auténtico?', en: 'How do I know an installer is authentic?' }, a: { es: 'Descárgalo solo desde los enlaces oficiales y compara su SHA-256 con el publicado en el Centro de descargas. Los lanzadores además verifican firmas criptográficas al actualizarse.', en: 'Download it only from the official links and compare its SHA-256 with the one published in the Download center. Launchers also verify cryptographic signatures when updating.' } },
+  { q: { es: '¿Qué significan los estados Beta, Preview o Release candidate?', en: 'What do Beta, Preview or Release candidate mean?' }, a: { es: 'Son versiones jugables pero experimentales. Pueden contener errores y la compatibilidad entre versiones puede cambiar.', en: 'They are playable but experimental builds. They may contain bugs and compatibility between versions may change.' } },
+  { q: { es: '¿Necesito cuenta de GitHub?', en: 'Do I need a GitHub account?' }, a: { es: 'No para descargar ni para leer. Solo para publicar reportes o propuestas.', en: 'Not to download or read. Only to post reports or proposals.' } },
+];
+---
+<BaseLayout lang={lang} alternates={{ es: routePath('community', 'es'), en: routePath('community', 'en') }} current="community" title={t(lang, 'community.title')} description={t(lang, 'community.subtitle')}>
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading as="h1" kicker={t(lang, 'nav.community')} title={t(lang, 'community.title')} text={t(lang, 'community.subtitle')} />
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {cards.map((c, i) => (
+          <li>
+            <a href={c.href} target="_blank" rel="noopener noreferrer" class="ccard panel group h-full" style={`--c:${c.color};--d:${i}`} data-reveal data-community-link>
+              <span class="ccard-icon"><c.icon size={24} aria-hidden="true" /></span>
+              <span class="font-display text-lg font-bold">{c.title}</span>
+              <span class="muted text-sm leading-relaxed">{c.text}</span>
+              <span class="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold" style="color:var(--c)">{t(lang, 'community.open')}<ArrowUpRight size={16} class="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" /></span>
+              <span class="sr-only">{t(lang, 'a11y.external')}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="text-sm dim mt-4 inline-flex gap-2"><Info size={16} class="shrink-0 mt-0.5" aria-hidden="true" />{t(lang, 'community.needAccount')}</p>
+
+      <div class="grid gap-5 lg:grid-cols-2 mt-14">
+        <div class="panel panel-pad flex flex-col gap-4" data-reveal>
+          <h2 class="font-display text-2xl font-bold inline-flex items-center gap-2"><MessagesSquare size={22} aria-hidden="true" class="text-[var(--color-cyan)]" />{t(lang, 'community.discussions')}</h2>
+          <p class="muted">{t(lang, 'community.discussionsText')}</p>
+          {community.discussions.enabled ? (
+            <a class="btn btn-primary self-start" href={community.discussions.url} target="_blank" rel="noopener noreferrer">{t(lang, 'community.open')}<ArrowUpRight size={16} aria-hidden="true" /></a>
+          ) : (
+            <>
+              <p class="text-sm dim">{t(lang, 'community.discussionsPending')}</p>
+              <a class="btn btn-ghost self-start" href={community.issuesList} target="_blank" rel="noopener noreferrer">GitHub Issues<ArrowUpRight size={16} aria-hidden="true" /><span class="sr-only">{t(lang, 'a11y.external')}</span></a>
+            </>
+          )}
+        </div>
+        <div class="panel panel-pad flex flex-col gap-4" data-reveal style="--d:1">
+          <h2 class="font-display text-2xl font-bold">{t(lang, 'community.perGame')}</h2>
+          <p class="muted">{t(lang, 'community.perGameText')}</p>
+          <ul class="flex flex-col gap-2">
+            {perGame.map((v) => (
+              <li>
+                <a href={`https://github.com/${v.game.distribution.repo}/issues`} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-xl border border-[var(--line)] hover:border-[var(--line-strong)] hover:bg-white/5 transition-colors">
+                  <img src={asset(`art/${v.game.art.emblem}`)} alt="" width="32" height="32" class="w-8 h-8 rounded-lg" loading="lazy" />
+                  <span class="font-semibold flex-1">{v.game.name}</span>
+                  <ArrowUpRight size={16} aria-hidden="true" class="dim" /><span class="sr-only">{t(lang, 'a11y.external')}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-16 max-w-3xl" data-reveal>
+        <h2 class="h-section mb-8">{t(lang, 'community.faqTitle')}</h2>
+        <Faq items={faq} lang={lang} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .ccard { display: flex; flex-direction: column; gap: .8rem; padding: 1.5rem; transition: transform .4s var(--ease-out), border-color .3s, box-shadow .4s; }
+  .ccard:hover { transform: translateY(-5px); border-color: color-mix(in oklab, var(--c) 50%, transparent); box-shadow: 0 24px 50px -28px var(--c); }
+  .ccard-icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 15px; color: var(--c); background: color-mix(in oklab, var(--c) 14%, transparent); border: 1px solid color-mix(in oklab, var(--c) 35%, transparent); }
+</style>

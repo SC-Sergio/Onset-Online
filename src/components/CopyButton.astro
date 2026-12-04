@@ -1,0 +1,30 @@
+---
+import { Copy, Check } from '@lucide/astro';
+interface Props { value: string; label: string; done: string }
+const { value, label, done } = Astro.props;
+---
+<button type="button" class="btn btn-sm btn-ghost copy-btn" data-copy={value} data-label={label} data-done={done} aria-label={`${label}`}>
+  <Copy size={15} class="i-copy" aria-hidden="true" /><Check size={15} class="i-done hidden" aria-hidden="true" /><span data-copy-text>{label}</span>
+</button>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+    if (b.dataset.bound) return;
+    b.dataset.bound = '1';
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy ?? '');
+        const txt = b.querySelector('[data-copy-text]');
+        if (txt) txt.textContent = b.dataset.done ?? '';
+        b.querySelector('.i-copy')?.classList.add('hidden');
+        b.querySelector('.i-done')?.classList.remove('hidden');
+        setTimeout(() => {
+          if (txt) txt.textContent = b.dataset.label ?? '';
+          b.querySelector('.i-copy')?.classList.remove('hidden');
+          b.querySelector('.i-done')?.classList.add('hidden');
+        }, 1800);
+      } catch {
+        /* portapapeles no disponible: el valor sigue visible para copiar a mano */
+      }
+    });
+  });
+</script>

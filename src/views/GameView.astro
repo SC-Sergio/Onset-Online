@@ -1,0 +1,300 @@
+---
+import { ArrowLeft, ArrowRight, ArrowUpRight, Download, Bug, Users, CircleCheck, FlaskConical, Hourglass, Cpu, Wrench, Server, LogIn, RefreshCw, TriangleExclamationPoint, Disc3, Film } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import ReleaseCard from '../components/ReleaseCard.astro';
+import DownloadPanel from '../components/DownloadPanel.astro';
+import Gallery from '../components/Gallery.astro';
+import Faq from '../components/Faq.astro';
+import GameCard from '../components/GameCard.astro';
+import type { Locale } from '../data/games.ts';
+import type { GameView } from '../lib/catalog.ts';
+import { getCatalog } from '../lib/catalog.ts';
+import { t, url, gamePath, asset } from '../i18n/utils.ts';
+import { formatDate, playersLabel } from '../lib/format.ts';
+
+interface Props { view: GameView; lang: Locale }
+const { view, lang } = Astro.props;
+const g = view.game;
+const theme = `--accent:${g.theme.accent};--accent2:${g.theme.accent2};--glow:${g.theme.glow};--surface:${g.theme.surface}`;
+const others = getCatalog().filter((v) => v.game.id !== g.id).slice(0, 3);
+const changelog = view.releases.slice(0, 5);
+const hasPlay = g.host.length > 0 || g.join.length > 0;
+const tabs = [
+  ['overview', t(lang, 'game.overview')],
+  ['features', t(lang, 'game.features')],
+  ['descarga', t(lang, 'game.download')],
+  ...(g.install.length ? [['install', t(lang, 'game.install')]] : []),
+  ...(hasPlay ? [['play', t(lang, 'game.play')]] : []),
+  ['changelog', t(lang, 'game.changelog')],
+  ['faq', t(lang, 'game.faq')],
+] as [string, string][];
+const desc = `${g.tagline[lang]} ${g.description[lang]}`.slice(0, 158);
+---
+<BaseLayout
+  lang={lang}
+  alternates={{ es: gamePath(g.slug, 'es'), en: gamePath(g.slug, 'en') }}
+  current="games"
+  title={g.name}
+  description={desc}
+  ogImage={`${g.slug}.png`}
+  themeStyle={theme}
+>
+  <!-- ═══ BANNER ═══ -->
+  <section class="banner" aria-labelledby="game-title">
+    <img class="banner-art" src={asset(`art/${g.art.key}`)} alt="" width="1600" height="900" loading="eager" fetchpriority="high" />
+    <div class="banner-shade" aria-hidden="true"></div>
+    <div class="wrap relative z-[2] pt-6 pb-12 md:pb-16 flex flex-col gap-6 min-h-[min(78svh,720px)] justify-end">
+      <a href={url('games', lang)} class="self-start inline-flex items-center gap-2 text-sm muted hover:text-white transition-colors mb-auto">
+        <ArrowLeft size={16} aria-hidden="true" />{t(lang, 'nav.games')}
+      </a>
+      <div class="flex items-center gap-4 hero-in" style="--k:0">
+        <img src={asset(`art/${g.art.emblem}`)} alt="" width="72" height="72" class="w-16 h-16 md:w-[72px] md:h-[72px] rounded-2xl ring-1 ring-white/20 shadow-2xl" />
+        <div class="flex flex-wrap gap-2">
+          <StatusBadge status={g.status} lang={lang} />
+          <span class="chip">{t(lang, `platform.${g.original.platform}`)} · {g.original.year}</span>
+          {g.launcherName && <span class="chip">{t(lang, 'game.launcher')}: {g.launcherName}</span>}
+        </div>
+      </div>
+      <h1 id="game-title" class="h-display max-w-4xl hero-in" style="--k:1">{g.name}</h1>
+      <p class="text-lg md:text-xl max-w-2xl opacity-90 hero-in" style="--k:2">{g.tagline[lang]}</p>
+      <dl class="banner-stats hero-in" style="--k:3">
+        <div>
+          <dt>{t(lang, 'game.players')}</dt>
+          <dd>{g.players.verified ? <>{playersLabel(g.players.verified)} <span class="text-sm font-sans font-medium dim">{t(lang, 'game.playersVerified')}</span></> : <span class="dim">{t(lang, 'game.playersNone')}</span>}</dd>
+        </div>
+        {g.players.planned && (g.players.planned.max !== g.players.verified?.max) && (
+          <div><dt>{t(lang, 'game.playersPlanned')}</dt><dd>{playersLabel(g.players.planned)}</dd></div>
+        )}
+        <div><dt>{t(lang, 'game.version')}</dt><dd class="mono">{view.latest ? view.latest.version : <span class="dim font-sans">{t(lang, 'game.noVersion')}</span>}</dd></div>
+        {view.lastUpdated && <div><dt>{t(lang, 'game.updated')}</dt><dd><time datetime={view.lastUpdated}>{formatDate(view.lastUpdated, lang)}</time></dd></div>}
+      </dl>
+      <div class="flex flex-wrap gap-3 hero-in" style="--k:4">
+        {view.downloadsEnabled ? (
+          <a href="#descarga" class="btn btn-accent"><Download size={18} aria-hidden="true" />{t(lang, 'game.downloadLatest')}</a>
+        ) : (
+          <a href="#descarga" class="btn btn-ghost">{t(lang, 'game.notAvailable')}</a>
+        )}
+        <a href={g.distribution.issuesUrl} class="btn btn-ghost" target="_blank" rel="noopener noreferrer"><Bug size={18} aria-hidden="true" />{t(lang, 'game.reportBug')}<span class="sr-only">{t(lang, 'a11y.external')}</span></a>
+        {g.distribution.showRepoLink && g.distribution.repo && (
+          <a href={`https://github.com/${g.distribution.repo}`} class="btn btn-ghost" target="_blank" rel="noopener noreferrer">{t(lang, 'game.repo')}<ArrowUpRight size={16} aria-hidden="true" /><span class="sr-only">{t(lang, 'a11y.external')}</span></a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ NAV INTERNA ═══ -->
+  <nav class="subnav" aria-label={g.name}>
+    <div class="wrap">
+      <ul class="flex gap-1 overflow-x-auto no-scrollbar py-2">
+        {tabs.map(([id, label]) => <li><a href={`#${id}`} class="subnav-link" data-subnav={id}>{label}</a></li>)}
+      </ul>
+    </div>
+  </nav>
+
+  <div class="wrap flex flex-col gap-20 md:gap-24 py-14 md:py-20">
+    <!-- RESUMEN -->
+    <section id="overview" class="grid gap-8 lg:grid-cols-[1.4fr_1fr] items-start" aria-labelledby="h-overview">
+      <div class="flex flex-col gap-5" data-reveal>
+        <p class="kicker">{t(lang, 'game.overview')}</p>
+        <h2 id="h-overview" class="h-section">{g.original.title} <span class="dim">→</span> <span style="color:var(--accent)">Online</span></h2>
+        <p class="text-lg muted leading-relaxed">{g.description[lang]}</p>
+        <p class="muted">{g.statusNote[lang]}</p>
+      </div>
+      <aside class="panel panel-pad flex flex-col gap-4" data-reveal style="--d:1">
+        <dl class="grid grid-cols-2 gap-4 text-sm">
+          <div><dt class="label">{t(lang, 'game.original')}</dt><dd class="font-semibold">{g.original.title}</dd></div>
+          <div><dt class="label">{t(lang, 'game.platform')}</dt><dd class="font-semibold">{t(lang, `platform.${g.original.platform}`)} ({g.original.year})</dd></div>
+          <div><dt class="label">{t(lang, 'game.genre')}</dt><dd class="font-semibold">{g.genres.map((x) => t(lang, `genre.${x}`)).join(' · ')}</dd></div>
+          <div><dt class="label">{t(lang, 'game.status')}</dt><dd><StatusBadge status={g.status} lang={lang} /></dd></div>
+        </dl>
+        {g.players.note && <p class="text-sm muted flex gap-2"><Users size={16} class="shrink-0 mt-0.5" style="color:var(--accent)" aria-hidden="true" />{g.players.note[lang]}</p>}
+        <div class="notice"><Disc3 size={18} aria-hidden="true" class="shrink-0" /><p><strong>{t(lang, 'game.ownCopy')}.</strong> {g.ownCopy[lang]}</p></div>
+      </aside>
+    </section>
+
+    <!-- CARACTERÍSTICAS -->
+    <section id="features" aria-labelledby="h-features">
+      <p class="kicker" data-reveal>{t(lang, 'game.features')}</p>
+      <h2 id="h-features" class="h-section mt-3 mb-8" data-reveal>{t(lang, 'game.features')}</h2>
+      <div class="grid gap-5 lg:grid-cols-3">
+        <div class="feat panel panel-pad lg:col-span-2" data-reveal data-feature-group="verified">
+          <h3 class="feat-title"><CircleCheck size={20} aria-hidden="true" style="color:var(--color-ok)" />{t(lang, 'game.featuresVerified')}</h3>
+          {g.features.verified.length ? (
+            <ul class="grid gap-x-6 gap-y-3 md:grid-cols-2">
+              {g.features.verified.map((f) => <li class="feat-item"><span class="dot ok" aria-hidden="true"></span>{f[lang]}</li>)}
+            </ul>
+          ) : <p class="muted">{t(lang, 'game.featuresNoneVerified')}</p>}
+        </div>
+        <div class="flex flex-col gap-5">
+          {g.features.experimental.length > 0 && (
+            <div class="feat panel panel-pad" data-reveal style="--d:1" data-feature-group="experimental">
+              <h3 class="feat-title"><FlaskConical size={20} aria-hidden="true" style="color:var(--color-warn)" />{t(lang, 'game.featuresExperimental')}</h3>
+              <ul class="flex flex-col gap-3">{g.features.experimental.map((f) => <li class="feat-item"><span class="dot warn" aria-hidden="true"></span>{f[lang]}</li>)}</ul>
+            </div>
+          )}
+          <div class="feat panel panel-pad feat-planned" data-reveal style="--d:2" data-feature-group="planned">
+            <h3 class="feat-title"><Hourglass size={20} aria-hidden="true" style="color:#60a5fa" />{t(lang, 'game.featuresPlanned')}</h3>
+            <ul class="flex flex-col gap-3">{g.features.planned.map((f) => <li class="feat-item muted"><span class="dot plan" aria-hidden="true"></span>{f[lang]}</li>)}</ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESCARGA -->
+    <section id="descarga" aria-labelledby="h-download" data-reveal>
+      <p class="kicker">{t(lang, 'game.download')}</p>
+      <h2 id="h-download" class="h-section mt-3 mb-8">{t(lang, 'nav.downloads')}</h2>
+      <DownloadPanel view={view} lang={lang} />
+    </section>
+
+    <!-- GALERÍA -->
+    <section id="gallery" aria-labelledby="h-gallery" data-reveal>
+      <p class="kicker">{t(lang, 'game.gallery')}</p>
+      <h2 id="h-gallery" class="h-section mt-3 mb-8">{t(lang, 'game.gallery')}</h2>
+      {g.art.screenshots.length > 0 && (
+        <>
+          <h3 class="font-display text-xl font-bold mb-4">{t(lang, 'game.screenshots')}</h3>
+          <Gallery id={`shots-${g.id}`} items={g.art.screenshots} lang={lang} label={t(lang, 'game.screenshots')} />
+        </>
+      )}
+      <Gallery id={`art-${g.id}`} items={g.art.gallery} lang={lang} label={t(lang, 'game.gallery')} note={t(lang, 'game.galleryNote')} />
+      {g.art.trailer && (
+        <a href={g.art.trailer} class="btn btn-ghost mt-6" target="_blank" rel="noopener noreferrer"><Film size={18} aria-hidden="true" />{t(lang, 'game.trailer')}<ArrowUpRight size={16} aria-hidden="true" /></a>
+      )}
+    </section>
+
+    <!-- REQUISITOS + INSTALACIÓN -->
+    <section id="install" class="grid gap-5 lg:grid-cols-2" aria-label={t(lang, 'game.install')}>
+      <div class="panel panel-pad" data-reveal>
+        <h2 class="feat-title !text-2xl"><Cpu size={22} aria-hidden="true" style="color:var(--accent)" />{t(lang, 'game.requirements')}</h2>
+        <ul class="flex flex-col gap-3">{g.requirements.map((r) => <li class="feat-item"><span class="dot" aria-hidden="true"></span>{r[lang]}</li>)}</ul>
+      </div>
+      {g.install.length > 0 && (
+        <div class="panel panel-pad" data-reveal style="--d:1">
+          <h2 class="feat-title !text-2xl"><Wrench size={22} aria-hidden="true" style="color:var(--accent)" />{t(lang, 'game.install')}</h2>
+          <ol class="steps-list">{g.install.map((s) => <li>{s[lang]}</li>)}</ol>
+        </div>
+      )}
+    </section>
+
+    <!-- JUGAR ONLINE -->
+    {hasPlay && (
+      <section id="play" aria-labelledby="h-play">
+        <p class="kicker" data-reveal>{t(lang, 'game.play')}</p>
+        <h2 id="h-play" class="h-section mt-3 mb-8" data-reveal>{t(lang, 'game.play')}</h2>
+        <div class="grid gap-5 lg:grid-cols-2">
+          <div class="panel panel-pad" data-reveal>
+            <h3 class="feat-title"><Server size={20} aria-hidden="true" style="color:var(--accent)" />{t(lang, 'game.host')}</h3>
+            <ol class="steps-list">{g.host.map((s) => <li>{s[lang]}</li>)}</ol>
+          </div>
+          <div class="panel panel-pad" data-reveal style="--d:1">
+            <h3 class="feat-title"><LogIn size={20} aria-hidden="true" style="color:var(--accent2)" />{t(lang, 'game.join')}</h3>
+            <ol class="steps-list">{g.join.map((s) => <li>{s[lang]}</li>)}</ol>
+          </div>
+        </div>
+        <div class="panel panel-pad mt-5 flex gap-4 items-start" data-reveal>
+          <span class="w-11 h-11 shrink-0 grid place-items-center rounded-xl" style="background:color-mix(in oklab,var(--accent) 16%,transparent);color:var(--accent)"><RefreshCw size={20} aria-hidden="true" /></span>
+          <div><h3 class="font-display font-bold text-lg">{t(lang, 'game.updater')}</h3><p class="muted mt-1">{g.updater[lang]}</p></div>
+        </div>
+      </section>
+    )}
+
+    <!-- CHANGELOG -->
+    <section id="changelog" aria-labelledby="h-changelog">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div data-reveal><p class="kicker">{t(lang, 'game.changelog')}</p><h2 id="h-changelog" class="h-section mt-3">{t(lang, 'game.changelog')}</h2></div>
+        {changelog.length > 0 && <a class="btn btn-ghost btn-sm" href={`${url('updates', lang)}?game=${g.id}`}>{t(lang, 'home.latestCta')}<ArrowRight size={16} class="icon-shift" aria-hidden="true" /></a>}
+      </div>
+      {changelog.length ? (
+        <div class="flex flex-col gap-4">
+          {changelog.map((r, i) => <ReleaseCard game={g} release={r} lang={lang} showGame={false} downloads={view.downloadsEnabled} delay={i} />)}
+        </div>
+      ) : <p class="panel panel-pad muted">{t(lang, 'game.changelogEmpty')}</p>}
+    </section>
+
+    <!-- FAQ + PROBLEMAS CONOCIDOS -->
+    <section id="faq" class="grid gap-8 lg:grid-cols-[1.4fr_1fr]" aria-labelledby="h-faq">
+      <div data-reveal>
+        <p class="kicker">{t(lang, 'game.faq')}</p>
+        <h2 id="h-faq" class="h-section mt-3 mb-8">{t(lang, 'game.faq')}</h2>
+        <Faq items={g.faq} lang={lang} />
+      </div>
+      {g.knownIssues.length > 0 && (
+        <div data-reveal style="--d:1">
+          <p class="kicker">{t(lang, 'game.knownIssues')}</p>
+          <h2 class="h-section mt-3 mb-8">{t(lang, 'game.knownIssues')}</h2>
+          <ul class="panel panel-pad flex flex-col gap-4">
+            {g.knownIssues.map((k) => <li class="flex gap-3 text-sm muted"><TriangleExclamationPoint size={18} class="shrink-0" style="color:var(--color-warn)" aria-hidden="true" />{k[lang]}</li>)}
+          </ul>
+          <a href={g.distribution.issuesUrl} class="btn btn-ghost btn-sm mt-4" target="_blank" rel="noopener noreferrer"><Bug size={16} aria-hidden="true" />{t(lang, 'game.reportBug')}<span class="sr-only">{t(lang, 'a11y.external')}</span></a>
+        </div>
+      )}
+    </section>
+
+    <p class="text-xs dim border-t border-[var(--line)] pt-6">{t(lang, 'legal.short')} {t(lang, 'legal.ownCopy')}</p>
+  </div>
+
+  <!-- OTROS JUEGOS -->
+  <section class="section pt-0" aria-labelledby="h-others">
+    <div class="wrap">
+      <h2 id="h-others" class="h-section mb-8" data-reveal>{t(lang, 'game.otherGames')}</h2>
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{others.map((v, i) => <li><GameCard view={v} lang={lang} delay={i} /></li>)}</ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .banner { position: relative; overflow: hidden; isolation: isolate; margin-top: calc(var(--header-h) * -1); padding-top: var(--header-h); }
+  .banner-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; animation: kb 24s ease-out both; }
+  @keyframes kb { from { transform: scale(1.12); } to { transform: scale(1); } }
+  .banner-shade { position: absolute; inset: 0; z-index: -1; background:
+    linear-gradient(0deg, var(--bg) 2%, rgb(5 7 13 / .82) 32%, rgb(5 7 13 / .25) 70%, rgb(5 7 13 / .55) 100%),
+    linear-gradient(90deg, rgb(5 7 13 / .88) 0%, rgb(5 7 13 / .3) 60%, transparent),
+    radial-gradient(50rem 30rem at 15% 100%, var(--glow), transparent 70%); }
+  .hero-in { animation: hero-in .9s var(--ease-out) both; animation-delay: calc(var(--k) * 90ms + 80ms); }
+  @keyframes hero-in { from { opacity: 0; transform: translateY(20px); } }
+  .banner-stats { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .banner-stats > div { min-width: 120px; padding: .7rem 1rem; border-radius: 14px; background: rgb(5 7 13 / .55); border: 1px solid var(--line-strong); backdrop-filter: blur(10px); }
+  .banner-stats dt { font-size: .68rem; text-transform: uppercase; letter-spacing: .14em; color: var(--dim); font-weight: 700; }
+  .banner-stats dd { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
+
+  .subnav { position: sticky; top: var(--header-h); z-index: 40; background: rgb(6 8 15 / .86); backdrop-filter: blur(14px); border-block: 1px solid var(--line); }
+  .subnav-link { display: inline-flex; align-items: center; min-height: 40px; padding: .4rem .85rem; border-radius: 10px; white-space: nowrap; font-family: var(--font-display); font-weight: 600; font-size: .92rem; color: var(--muted); transition: color .2s, background .2s; }
+  .subnav-link:hover { color: var(--text); background: rgb(255 255 255 / .05); }
+  .subnav-link[aria-current='true'] { color: #0b0b10; background: var(--accent); }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  .feat-title { display: flex; align-items: center; gap: .6rem; font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; margin-bottom: 1.1rem; }
+  .feat-item { display: flex; gap: .7rem; align-items: flex-start; line-height: 1.5; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: .5rem; flex: none; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  .dot.ok { background: var(--color-ok); box-shadow: 0 0 10px var(--color-ok); }
+  .dot.warn { background: var(--color-warn); box-shadow: 0 0 10px var(--color-warn); }
+  .dot.plan { background: transparent; border: 2px dashed #60a5fa; box-shadow: none; width: 10px; height: 10px; margin-top: .4rem; }
+  .feat-planned { border-style: dashed; }
+  .steps-list { counter-reset: st; display: flex; flex-direction: column; gap: .9rem; }
+  .steps-list li { counter-increment: st; position: relative; padding-left: 2.6rem; color: var(--muted); line-height: 1.55; }
+  .steps-list li::before { content: counter(st); position: absolute; left: 0; top: -.1rem; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 8px; font-family: var(--font-display); font-weight: 700; font-size: .85rem; color: #0b0b10; background: var(--accent); }
+  .notice { display: flex; gap: .7rem; padding: .85rem 1rem; border-radius: 12px; font-size: .88rem; color: var(--muted); background: color-mix(in oklab, var(--accent) 8%, transparent); border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent); }
+  .notice :global(svg) { color: var(--accent); }
+  .notice strong { color: var(--text); }
+  @media (prefers-reduced-motion: reduce) { .banner-art, .hero-in { animation: none; } }
+</style>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-subnav]')];
+  const sections = links.map((a) => document.getElementById(a.dataset.subnav ?? '')).filter(Boolean) as HTMLElement[];
+  if ('IntersectionObserver' in window && sections.length) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        links.forEach((a) => a.setAttribute('aria-current', String(a.dataset.subnav === e.target.id)));
+        const active = links.find((a) => a.dataset.subnav === e.target.id);
+        const ul = active?.closest('ul');
+        if (ul && active) ul.scrollTo({ left: active.offsetLeft - ul.clientWidth / 2 + active.offsetWidth / 2, behavior: 'smooth' });
+      }
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach((s) => io.observe(s));
+  }
+</script>

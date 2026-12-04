@@ -1,0 +1,23 @@
+---
+import { Plus } from '@lucide/astro';
+import type { FaqItem, Locale } from '../data/games.ts';
+interface Props { items: FaqItem[]; lang: Locale }
+const { items, lang } = Astro.props;
+---
+<div class="flex flex-col gap-3">
+  {items.map((it) => (
+    <details class="faq panel group">
+      <summary class="flex items-center justify-between gap-4 p-5 cursor-pointer list-none font-display font-semibold text-[1.05rem]">
+        <span>{it.q[lang]}</span>
+        <span class="faq-icon" aria-hidden="true"><Plus size={18} /></span>
+      </summary>
+      <p class="px-5 pb-5 -mt-1 muted leading-relaxed">{it.a[lang]}</p>
+    </details>
+  ))}
+</div>
+<style>
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq-icon { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 9px; border: 1px solid var(--line-strong); transition: transform .35s var(--ease-out), background .2s; }
+  .faq[open] .faq-icon { transform: rotate(45deg); background: rgb(255 255 255 / .06); }
+  .faq[open] { border-color: var(--line-strong); }
+</style>

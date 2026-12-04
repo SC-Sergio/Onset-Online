@@ -1,0 +1,66 @@
+---
+import { Heart, Check, Bug, Users, Share2, Clock, ArrowUpRight } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import type { Locale } from '../data/games.ts';
+import { t, routePath } from '../i18n/utils.ts';
+import { support } from '../config/site.ts';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const free = [t(lang, 'support.free1'), t(lang, 'support.free2'), t(lang, 'support.free3')];
+const other = [
+  { icon: Bug, text: t(lang, 'support.other1') },
+  { icon: Users, text: t(lang, 'support.other2') },
+  { icon: Share2, text: t(lang, 'support.other3') },
+];
+const active = support.enabled && support.methods.length > 0;
+---
+<BaseLayout lang={lang} alternates={{ es: routePath('support', 'es'), en: routePath('support', 'en') }} current="support" title={t(lang, 'support.title')} description={t(lang, 'support.subtitle')}>
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading as="h1" kicker={t(lang, 'nav.support')} title={t(lang, 'support.title')} text={t(lang, 'support.subtitle')} />
+      <div class="grid gap-5 lg:grid-cols-[1.3fr_1fr]">
+        <div class="panel panel-pad support-hero flex flex-col gap-5" data-reveal>
+          <span class="heart" aria-hidden="true"><Heart size={30} /></span>
+          <h2 class="h-section">{t(lang, 'support.whyTitle')}</h2>
+          <p class="muted text-lg leading-relaxed">{t(lang, 'support.whyText')}</p>
+          <ul class="flex flex-col gap-2.5">
+            {free.map((f) => <li class="flex items-center gap-2.5"><Check size={18} class="text-[var(--color-ok)] shrink-0" aria-hidden="true" />{f}</li>)}
+          </ul>
+        </div>
+        <div class="flex flex-col gap-5">
+          <div class="panel panel-pad flex flex-col gap-4" data-reveal style="--d:1" data-support-state={active ? 'active' : 'pending'}>
+            {active ? (
+              <>
+                <h2 class="font-display text-xl font-bold">{t(lang, 'support.methodsTitle')}</h2>
+                <ul class="flex flex-col gap-2">
+                  {support.methods.map((m) => (
+                    <li><a class="btn btn-primary w-full" href={m.url} target="_blank" rel="noopener noreferrer">{m.label}<ArrowUpRight size={16} aria-hidden="true" /></a></li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <>
+                <span class="chip self-start"><Clock aria-hidden="true" />{t(lang, 'support.pendingTitle')}</span>
+                <p class="muted">{t(lang, 'support.pendingText')}</p>
+              </>
+            )}
+          </div>
+          <div class="panel panel-pad" data-reveal style="--d:2">
+            <h2 class="font-display text-xl font-bold mb-4">{t(lang, 'support.otherTitle')}</h2>
+            <ul class="flex flex-col gap-3">
+              {other.map((o) => <li class="flex items-center gap-3 muted"><o.icon size={18} class="text-[var(--color-cyan)] shrink-0" aria-hidden="true" />{o.text}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .support-hero { background: radial-gradient(34rem 22rem at 100% 0%, rgb(251 113 133 / .13), transparent 70%), var(--glass), rgb(11 15 27 / .72); }
+  .heart { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 18px; color: #fb7185; background: rgb(251 113 133 / .12); border: 1px solid rgb(251 113 133 / .35); }
+  @media (prefers-reduced-motion: no-preference) { .heart { animation: beat 2.6s ease-in-out infinite; } }
+  @keyframes beat { 10%, 30% { transform: scale(1.08); } 20% { transform: scale(.98); } }
+</style>

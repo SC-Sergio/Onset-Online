@@ -1,0 +1,7 @@
+---
+import type { GameStatus, Locale } from '../data/games.ts';
+import { t } from '../i18n/utils.ts';
+interface Props { status: GameStatus; lang: Locale; class?: string }
+const { status, lang, class: cls } = Astro.props;
+---
+<span class:list={['badge', cls]} data-status={status}>{t(lang, `status.${status}`)}</span>

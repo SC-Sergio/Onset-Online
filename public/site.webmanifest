@@ -1,0 +1,14 @@
+{
+  "name": "ONSET ONLINE",
+  "short_name": "Onset Online",
+  "start_url": "/Onset-Online/",
+  "scope": "/Onset-Online/",
+  "display": "standalone",
+  "background_color": "#070a12",
+  "theme_color": "#070a12",
+  "icons": [
+    { "src": "/Onset-Online/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/Onset-Online/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/Onset-Online/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

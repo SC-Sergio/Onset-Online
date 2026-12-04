@@ -1,0 +1,268 @@
+---
+import { ArrowRight, Sparkles, Gamepad2, Disc3, Download, Users, Bug, Lightbulb, MessageSquarePlus, MapPin, Heart, Telescope } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeaturedCarousel from '../components/FeaturedCarousel.astro';
+import GameCard from '../components/GameCard.astro';
+import ReleaseCard from '../components/ReleaseCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import type { Locale } from '../data/games.ts';
+import { getCatalog, releaseFeed } from '../lib/catalog.ts';
+import { t, url, gameUrl, asset, routePath } from '../i18n/utils.ts';
+import { community } from '../config/site.ts';
+import { playersLabel } from '../lib/format.ts';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const catalog = getCatalog();
+const featured = catalog.filter((v) => v.game.featured);
+const feed = releaseFeed().slice(0, 4);
+const totalReleases = catalog.reduce((n, v) => n + v.releases.length, 0);
+const withDownloads = catalog.filter((v) => v.downloadsEnabled).length;
+const stack = featured.slice(0, 3);
+const upcoming = catalog.filter((v) => v.game.status === 'in-development' || v.game.status === 'coming-soon');
+const goals = catalog
+  .filter((v) => v.game.status !== 'in-development' && v.game.features.planned.length)
+  .map((v) => ({ v, text: v.game.features.planned[v.game.id === 'bmfmo' ? 1 : 0]! }));
+const steps = [
+  { icon: Gamepad2, title: t(lang, 'home.how1'), text: t(lang, 'home.how1d') },
+  { icon: Disc3, title: t(lang, 'home.how2'), text: t(lang, 'home.how2d') },
+  { icon: Download, title: t(lang, 'home.how3'), text: t(lang, 'home.how3d') },
+  { icon: Users, title: t(lang, 'home.how4'), text: t(lang, 'home.how4d') },
+];
+---
+<BaseLayout lang={lang} alternates={{ es: routePath('home', 'es'), en: routePath('home', 'en') }} current="home">
+  <!-- ═══ HERO ═══ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="hero-floor" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="flex flex-col gap-6 relative z-[2]">
+        <p class="kicker hero-in" style="--k:0"><Sparkles size={14} aria-hidden="true" />{t(lang, 'hero.kicker')}</p>
+        <h1 id="hero-title" class="h-display">
+          <span class="block hero-in" style="--k:1">{t(lang, 'hero.title1')}</span>
+          <span class="block text-grad hero-in" style="--k:2">{t(lang, 'hero.title2')}</span>
+        </h1>
+        <p class="lead hero-in" style="--k:3">{t(lang, 'hero.subtitle')}</p>
+        <div class="flex flex-wrap gap-3 hero-in" style="--k:4">
+          <a href={url('games', lang)} class="btn btn-primary">{t(lang, 'hero.ctaGames')}<ArrowRight size={18} class="icon-shift" aria-hidden="true" /></a>
+          <a href={url('updates', lang)} class="btn btn-ghost">{t(lang, 'hero.ctaUpdates')}</a>
+        </div>
+        <dl class="hero-stats hero-in" style="--k:5">
+          <div><dt>{t(lang, 'hero.statProjects')}</dt><dd>{catalog.length}</dd></div>
+          <div><dt>{t(lang, 'hero.statDownloads')}</dt><dd>{withDownloads}</dd></div>
+          <div><dt>{t(lang, 'hero.statReleases')}</dt><dd>{totalReleases}</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-stack" aria-hidden="true">
+        {stack.map((v, i) => (
+          <a href={gameUrl(v.game.slug, lang)} tabindex="-1" class={`stack-card s${i}`} style={`--accent:${v.game.theme.accent};--glow:${v.game.theme.glow}`}>
+            <img src={asset(`art/${v.game.art.key}`)} alt="" width="1600" height="900" loading="eager" decoding="async" />
+            <span class="stack-meta">
+              <img src={asset(`art/${v.game.art.emblem}`)} alt="" width="34" height="34" />
+              <span class="min-w-0">
+                <span class="block font-display font-bold text-[0.95rem] leading-tight truncate">{v.game.name}</span>
+                <span class="block text-[0.72rem] uppercase tracking-[0.14em] dim">{t(lang, `platform.${v.game.original.platform}`)}{v.latest ? ` · ${v.latest.version}` : ''}</span>
+              </span>
+            </span>
+          </a>
+        ))}
+        <span class="stack-ring" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ DESTACADOS ═══ -->
+  <section class="section pt-6" aria-labelledby="featured-title">
+    <div class="wrap">
+      <SectionHeading kicker={t(lang, 'home.featured')} title={t(lang, 'home.featuredTitle')} id="featured-title" />
+      <div data-reveal><FeaturedCarousel views={featured} lang={lang} /></div>
+    </div>
+  </section>
+
+  <!-- ═══ BIBLIOTECA ═══ -->
+  <section class="section" aria-labelledby="library-title">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <SectionHeading kicker={t(lang, 'home.library')} title={t(lang, 'home.libraryTitle')} text={t(lang, 'library.subtitle')} id="library-title" />
+        <a href={url('games', lang)} class="btn btn-ghost mb-10 md:mb-12">{t(lang, 'home.libraryCta')}<ArrowRight size={18} class="icon-shift" aria-hidden="true" /></a>
+      </div>
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {catalog.map((v, i) => <li><GameCard view={v} lang={lang} delay={i % 3} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ ÚLTIMAS ACTUALIZACIONES ═══ -->
+  <section class="section" aria-labelledby="latest-title">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <SectionHeading kicker={t(lang, 'home.latest')} title={t(lang, 'home.latestTitle')} id="latest-title" />
+        <a href={url('updates', lang)} class="btn btn-ghost mb-10 md:mb-12">{t(lang, 'home.latestCta')}<ArrowRight size={18} class="icon-shift" aria-hidden="true" /></a>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2">
+        {feed.map((f, i) => <ReleaseCard game={f.game} release={f.release} lang={lang} compact delay={i % 2} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CÓMO EMPEZAR ═══ -->
+  <section class="section" aria-labelledby="how-title">
+    <div class="wrap">
+      <SectionHeading kicker={t(lang, 'home.howKicker')} title={t(lang, 'home.howTitle')} id="how-title" align="center" />
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step panel" data-reveal style={`--d:${i}`}>
+            <span class="step-num" aria-hidden="true">0{i + 1}</span>
+            <span class="step-icon"><s.icon size={22} aria-hidden="true" /></span>
+            <h3 class="font-display text-lg font-bold">{s.title}</h3>
+            <p class="muted text-sm leading-relaxed">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="text-center text-sm dim mt-6 max-w-2xl mx-auto" data-reveal>{t(lang, 'legal.ownCopy')}</p>
+    </div>
+  </section>
+
+  <!-- ═══ PRÓXIMOS ═══ -->
+  <section class="section" aria-labelledby="upcoming-title">
+    <div class="wrap">
+      <SectionHeading kicker={t(lang, 'home.upcomingKicker')} title={t(lang, 'home.upcomingTitle')} text={t(lang, 'home.upcomingText')} id="upcoming-title" />
+      <div class="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+        {upcoming.map((v) => (
+          <a href={gameUrl(v.game.slug, lang)} class="upcoming group" data-reveal style={`--accent:${v.game.theme.accent};--glow:${v.game.theme.glow}`}>
+            <img src={asset(`art/${v.game.art.key}`)} alt="" width="1600" height="900" loading="lazy" decoding="async" />
+            <span class="upcoming-shade" aria-hidden="true"></span>
+            <span class="relative z-[2] flex flex-col gap-3 p-6 md:p-8 mt-auto">
+              <StatusBadge status={v.game.status} lang={lang} class="self-start" />
+              <span class="font-display text-3xl md:text-4xl font-bold">{v.game.name}</span>
+              <span class="muted max-w-md">{v.game.tagline[lang]}</span>
+              <span class="text-sm dim">{t(lang, 'game.playersPlanned')}: {playersLabel(v.game.players.planned)} · {t(lang, `platform.${v.game.original.platform}`)}</span>
+              <span class="inline-flex items-center gap-2 font-display font-semibold" style="color:var(--accent)">{t(lang, 'game.info')}<ArrowRight size={18} class="transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
+            </span>
+          </a>
+        ))}
+        <div class="panel panel-pad flex flex-col gap-4" data-reveal style="--d:1">
+          <h3 class="font-display text-xl font-bold inline-flex items-center gap-2"><Telescope size={20} aria-hidden="true" class="text-cyan" />{t(lang, 'game.featuresPlanned')}</h3>
+          <ul class="flex flex-col gap-3">
+            {goals.map(({ v, text }) => (
+              <li class="flex gap-3 items-start" style={`--accent:${v.game.theme.accent}`}>
+                <img src={asset(`art/${v.game.art.emblem}`)} alt="" width="36" height="36" class="w-9 h-9 rounded-lg shrink-0" loading="lazy" />
+                <span class="min-w-0">
+                  <a href={gameUrl(v.game.slug, lang)} class="block font-display font-semibold text-sm hover:underline" style="color:var(--accent)">{v.game.name}</a>
+                  <span class="block text-sm muted">{text[lang]}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ COMUNIDAD + DESARROLLADOR ═══ -->
+  <section class="section" aria-labelledby="community-title">
+    <div class="wrap grid gap-5 lg:grid-cols-2">
+      <div class="panel panel-pad community-cta flex flex-col gap-5" data-reveal>
+        <p class="kicker">{t(lang, 'home.communityKicker')}</p>
+        <h2 id="community-title" class="h-section">{t(lang, 'home.communityTitle')}</h2>
+        <p class="muted">{t(lang, 'home.communityText')}</p>
+        <div class="flex flex-wrap gap-2">
+          <a class="btn btn-ghost btn-sm" href={community.templates.bug} target="_blank" rel="noopener noreferrer"><Bug size={16} aria-hidden="true" />{t(lang, 'community.bug')}</a>
+          <a class="btn btn-ghost btn-sm" href={community.templates.feature} target="_blank" rel="noopener noreferrer"><Lightbulb size={16} aria-hidden="true" />{t(lang, 'community.feature')}</a>
+          <a class="btn btn-ghost btn-sm" href={community.templates.game} target="_blank" rel="noopener noreferrer"><MessageSquarePlus size={16} aria-hidden="true" />{t(lang, 'community.game')}</a>
+        </div>
+        <a href={url('community', lang)} class="inline-flex items-center gap-2 font-display font-semibold text-cyan self-start group">{t(lang, 'nav.community')}<ArrowRight size={18} class="transition-transform group-hover:translate-x-1" aria-hidden="true" /></a>
+      </div>
+      <div class="panel panel-pad flex flex-col gap-5 dev-card" data-reveal style="--d:1">
+        <p class="kicker">{t(lang, 'home.devKicker')}</p>
+        <div class="flex items-center gap-4">
+          <span class="dev-avatar" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="40" height="40"><path d="M43.9 11.4 A23.8 23.8 0 1 1 20.1 11.4" fill="none" stroke="#04121a" stroke-width="6.4" stroke-linecap="round"/><path d="M27.2 23.6 C27.2 22 28.9 21.1 30.2 21.9 L42.3 29.6 C43.6 30.4 43.6 32.3 42.3 33.1 L30.2 40.8 C28.9 41.6 27.2 40.7 27.2 39.1Z" fill="#04121a"/></svg>
+          </span>
+          <div>
+            <h2 class="h-section !text-[clamp(1.6rem,3vw,2.2rem)]">{t(lang, 'home.devTitle')}</h2>
+            <p class="dim text-sm inline-flex items-center gap-1.5"><MapPin size={14} aria-hidden="true" />Chile</p>
+          </div>
+        </div>
+        <p class="muted">{t(lang, 'home.devText')}</p>
+        <div class="flex flex-wrap gap-3 mt-auto">
+          <a href={url('about', lang)} class="btn btn-ghost btn-sm">{t(lang, 'nav.about')}<ArrowRight size={16} class="icon-shift" aria-hidden="true" /></a>
+          <a href={url('support', lang)} class="btn btn-ghost btn-sm"><Heart size={16} aria-hidden="true" class="text-[#fb7185]" />{t(lang, 'nav.support')}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { position: relative; overflow: hidden; isolation: isolate; }
+  .hero-inner { display: grid; gap: 3rem; align-items: center; min-height: min(calc(100svh - var(--header-h)), 900px); padding-block: clamp(2.5rem, 7vw, 5rem); }
+  @media (min-width: 1024px) { .hero-inner { grid-template-columns: 1.05fr 1fr; } }
+  .hero-in { animation: hero-in 1s var(--ease-out) both; animation-delay: calc(var(--k) * 90ms + 100ms); }
+  @keyframes hero-in { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, max-content)); gap: clamp(1.25rem, 4vw, 2.75rem); padding-top: .75rem; }
+  .hero-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .35rem; }
+  .hero-stats dd { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; line-height: 1; }
+  .hero-stats dt { font-size: .78rem; color: var(--dim); text-transform: uppercase; letter-spacing: .1em; font-weight: 600; max-width: 12ch; line-height: 1.3; }
+  .hero-orbs span { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; z-index: -1; }
+  .hero-orbs span:nth-child(1) { width: 38rem; height: 38rem; right: -10rem; top: -12rem; background: radial-gradient(circle, rgb(139 92 246 / .55), transparent 65%); animation: drift 18s ease-in-out infinite alternate; }
+  .hero-orbs span:nth-child(2) { width: 30rem; height: 30rem; left: -12rem; top: 10%; background: radial-gradient(circle, rgb(34 211 238 / .4), transparent 65%); animation: drift 22s ease-in-out infinite alternate-reverse; }
+  .hero-orbs span:nth-child(3) { width: 26rem; height: 26rem; left: 40%; bottom: -14rem; background: radial-gradient(circle, rgb(59 130 246 / .45), transparent 65%); animation: drift 26s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translate3d(4rem, 3rem, 0) scale(1.1); } }
+  .hero-floor {
+    position: absolute; left: -20%; right: -20%; bottom: -1px; height: 46%; z-index: -1;
+    background-image: linear-gradient(rgb(34 211 238 / .22) 1px, transparent 1px), linear-gradient(90deg, rgb(34 211 238 / .22) 1px, transparent 1px);
+    background-size: 64px 64px;
+    transform: perspective(520px) rotateX(62deg);
+    transform-origin: bottom;
+    mask-image: linear-gradient(0deg, #000 0%, transparent 85%);
+    animation: floor 6s linear infinite;
+  }
+  @keyframes floor { to { background-position: 0 64px; } }
+
+  .hero-stack { position: relative; height: clamp(300px, 42vw, 520px); perspective: 1400px; }
+  .stack-card {
+    position: absolute; width: min(78%, 520px); aspect-ratio: 16/10; border-radius: 20px; overflow: hidden;
+    border: 1px solid rgb(255 255 255 / .14); background: #05070d;
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / .9), 0 0 60px -20px var(--glow);
+    transition: transform .7s var(--ease-out), box-shadow .5s;
+  }
+  .stack-card > img { width: 100%; height: 100%; object-fit: cover; }
+  .stack-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgb(4 6 11 / .9)); }
+  .stack-meta { position: absolute; z-index: 2; left: .9rem; right: .9rem; bottom: .8rem; display: flex; align-items: center; gap: .65rem; }
+  .stack-meta img { width: 34px; height: 34px; border-radius: 8px; flex: none; }
+  .s0 { right: 0; top: 4%; transform: rotate(4deg) translateZ(0); z-index: 1; animation: float 9s ease-in-out infinite; }
+  .s1 { left: 0; top: 26%; transform: rotate(-5deg); z-index: 3; animation: float 10s ease-in-out -3s infinite; }
+  .s2 { right: 6%; bottom: 0; transform: rotate(2deg); z-index: 2; animation: float 11s ease-in-out -6s infinite; }
+  .stack-card:hover { z-index: 5; box-shadow: 0 50px 100px -30px rgb(0 0 0 / .9), 0 0 0 1px var(--accent), 0 0 80px -10px var(--glow); }
+  @keyframes float { 50% { translate: 0 -12px; } }
+  .stack-ring { position: absolute; inset: 8% 10%; border-radius: 50%; border: 1px dashed rgb(34 211 238 / .2); z-index: 0; animation: spin 60s linear infinite; }
+  @keyframes spin { to { rotate: 360deg; } }
+  @media (max-width: 1023px) { .hero-stack { max-width: 640px; width: 100%; margin-inline: auto; } }
+  @media (max-width: 520px) { .stack-card { width: 86%; } .s2 { display: none; } .s1 { top: 18%; } }
+
+  .steps { display: grid; gap: 1rem; counter-reset: s; }
+  @media (min-width: 640px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .step { position: relative; display: flex; flex-direction: column; gap: .7rem; padding: 1.5rem; overflow: hidden; transition: transform .4s var(--ease-out), border-color .3s; }
+  .step:hover { transform: translateY(-4px); border-color: rgb(34 211 238 / .35); }
+  .step-num { position: absolute; right: 1rem; top: .4rem; font-family: var(--font-display); font-weight: 700; font-size: 3.4rem; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgb(148 163 184 / .22); }
+  .step-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; color: #04121a; background: var(--brand-grad); box-shadow: 0 10px 30px -10px rgb(34 211 238 / .6); }
+
+  .upcoming { position: relative; display: flex; min-height: 380px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); isolation: isolate; transition: border-color .3s, box-shadow .4s; }
+  .upcoming > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform 1s var(--ease-out); }
+  .upcoming:hover > img { transform: scale(1.04); }
+  .upcoming:hover { border-color: color-mix(in oklab, var(--accent) 50%, transparent); box-shadow: 0 30px 70px -30px var(--glow); }
+  .upcoming-shade { position: absolute; inset: 0; z-index: 0; background: linear-gradient(0deg, rgb(4 6 11 / .96) 10%, rgb(4 6 11 / .45) 60%, rgb(4 6 11 / .15)); }
+
+  .community-cta { background: radial-gradient(30rem 20rem at 100% 0%, rgb(34 211 238 / .12), transparent 70%), var(--glass), rgb(11 15 27 / .72); }
+  .dev-card { background: radial-gradient(30rem 20rem at 0% 100%, rgb(139 92 246 / .14), transparent 70%), var(--glass), rgb(11 15 27 / .72); }
+  .dev-avatar { width: 64px; height: 64px; flex: none; display: grid; place-items: center; border-radius: 18px; background: var(--brand-grad); box-shadow: 0 12px 32px -12px rgb(59 130 246 / .8); }
+  .text-cyan { color: var(--color-cyan); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-in, .s0, .s1, .s2, .stack-ring, .hero-floor, .hero-orbs span { animation: none !important; }
+  }
+</style>

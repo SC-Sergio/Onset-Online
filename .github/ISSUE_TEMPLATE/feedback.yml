@@ -1,0 +1,11 @@
+name: Comentarios generales
+description: Opiniones, sugerencias o impresiones sobre Onset Online.
+title: "[Comentario] "
+labels: ["feedback"]
+body:
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Tu comentario
+    validations:
+      required: true

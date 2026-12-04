@@ -1,0 +1,29 @@
+name: Proponer un videojuego
+description: Sugiere un clásico que te gustaría ver modernizado con multijugador online.
+title: "[Propuesta] "
+labels: ["game-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Las propuestas ayudan a decidir prioridades, pero **no garantizan** que un proyecto se realice. Onset Online no distribuye juegos comerciales: cada jugador necesita su propia copia legítima.
+  - type: input
+    id: game
+    attributes:
+      label: Juego
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Plataforma original y año
+      placeholder: Super Nintendo, 1994
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: ¿Por qué este juego?
+      description: Qué lo hace especial y qué modo online imaginas (cooperativo, competitivo, número de jugadores...).
+    validations:
+      required: true

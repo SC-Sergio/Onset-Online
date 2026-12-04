@@ -1,0 +1,214 @@
+---
+import { Search, RotateCcw, SearchX, Handshake, Swords, Clock, SlidersHorizontal } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GameCard from '../components/GameCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import type { Locale, GameStatus, PlatformKey, GenreKey } from '../data/games.ts';
+import { getCatalog } from '../lib/catalog.ts';
+import { t, routePath } from '../i18n/utils.ts';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const catalog = getCatalog();
+const platforms = [...new Set(catalog.map((v) => v.game.original.platform))] as PlatformKey[];
+const genres = [...new Set(catalog.flatMap((v) => v.game.genres))].sort() as GenreKey[];
+const statusOrder: GameStatus[] = ['available', 'early-access', 'beta', 'preview', 'in-development', 'coming-soon'];
+const statuses = statusOrder;
+const results = t(lang, 'library.results', { n: '{n}', total: '{total}' });
+---
+<BaseLayout
+  lang={lang}
+  alternates={{ es: routePath('games', 'es'), en: routePath('games', 'en') }}
+  current="games"
+  title={t(lang, 'library.title')}
+  description={t(lang, 'library.subtitle')}
+>
+  <section class="section pb-10">
+    <div class="wrap">
+      <SectionHeading as="h1" kicker={t(lang, 'home.library')} title={t(lang, 'library.title')} text={t(lang, 'library.subtitle')} />
+
+      <form class="filters panel" data-filters role="search" onsubmit="return false" aria-label={t(lang, 'library.filters')}>
+        <div class="grid gap-4 lg:grid-cols-[1.6fr_repeat(4,1fr)]">
+          <div class="lg:col-span-1">
+            <label class="label" for="f-q">{t(lang, 'library.searchLabel')}</label>
+            <div class="relative">
+              <Search size={18} class="absolute left-3.5 top-1/2 -translate-y-1/2 dim pointer-events-none" aria-hidden="true" />
+              <input id="f-q" name="q" type="search" class="field pl-10" placeholder={t(lang, 'library.search')} autocomplete="off" />
+            </div>
+          </div>
+          <div>
+            <label class="label" for="f-platform">{t(lang, 'library.platform')}</label>
+            <select id="f-platform" name="platform" class="field">
+              <option value="">{t(lang, 'library.all')}</option>
+              {platforms.map((p) => <option value={p}>{t(lang, `platform.${p}`)}</option>)}
+            </select>
+          </div>
+          <div>
+            <label class="label" for="f-genre">{t(lang, 'library.genre')}</label>
+            <select id="f-genre" name="genre" class="field">
+              <option value="">{t(lang, 'library.all')}</option>
+              {genres.map((g) => <option value={g}>{t(lang, `genre.${g}`)}</option>)}
+            </select>
+          </div>
+          <div>
+            <label class="label" for="f-status">{t(lang, 'library.status')}</label>
+            <select id="f-status" name="status" class="field">
+              <option value="">{t(lang, 'library.all')}</option>
+              {statuses.map((s) => <option value={s}>{t(lang, `status.${s}`)}</option>)}
+            </select>
+          </div>
+          <div>
+            <label class="label" for="f-players">{t(lang, 'library.players')}</label>
+            <select id="f-players" name="players" class="field">
+              <option value="">{t(lang, 'library.any')}</option>
+              {[2, 3, 4].map((n) => <option value={n}>{t(lang, 'library.playersAtLeast', { n })}</option>)}
+            </select>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-wrap items-center gap-2.5">
+          <span class="label !mb-0 mr-1 inline-flex items-center gap-1.5"><SlidersHorizontal size={14} aria-hidden="true" />{t(lang, 'library.mode')}</span>
+          <label class="toggle-chip"><input type="checkbox" name="coop" /><Handshake size={16} aria-hidden="true" />{t(lang, 'mode.coop')}</label>
+          <label class="toggle-chip"><input type="checkbox" name="competitive" /><Swords size={16} aria-hidden="true" />{t(lang, 'mode.competitive')}</label>
+          <label class="toggle-chip"><input type="checkbox" name="recent" /><Clock size={16} aria-hidden="true" />{t(lang, 'library.recent')} <span class="opacity-70 font-normal">({t(lang, 'library.recentHint')})</span></label>
+          <div class="ml-auto flex items-center gap-2 w-full sm:w-auto">
+            <label class="label !mb-0 shrink-0" for="f-sort">{t(lang, 'library.sort')}</label>
+            <select id="f-sort" name="sort" class="field !min-h-[40px] !py-1.5 sm:w-56">
+              <option value="featured">{t(lang, 'library.sortFeatured')}</option>
+              <option value="updated">{t(lang, 'library.sortUpdated')}</option>
+              <option value="name">{t(lang, 'library.sortName')}</option>
+              <option value="players">{t(lang, 'library.sortPlayers')}</option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 mt-6 mb-5">
+        <p class="text-sm muted" aria-live="polite" data-results data-template={results}>
+          {t(lang, 'library.results', { n: catalog.length, total: catalog.length })}
+        </p>
+        <button type="button" class="btn btn-sm btn-ghost" data-reset hidden><RotateCcw size={15} aria-hidden="true" />{t(lang, 'library.reset')}</button>
+      </div>
+
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-grid>
+        {catalog.map((v, i) => <li data-item><GameCard view={v} lang={lang} headingLevel="h2" eager={i < 3} delay={i % 3} /></li>)}
+      </ul>
+
+      <div class="empty panel panel-pad text-center flex-col items-center gap-3" data-empty hidden>
+        <span class="empty-icon" aria-hidden="true"><SearchX size={28} /></span>
+        <h2 class="font-display text-2xl font-bold">{t(lang, 'library.emptyTitle')}</h2>
+        <p class="muted max-w-md">{t(lang, 'library.emptyText')}</p>
+        <button type="button" class="btn btn-primary btn-sm mt-2" data-reset-empty><RotateCcw size={15} aria-hidden="true" />{t(lang, 'library.reset')}</button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .filters { padding: clamp(1rem, 2.5vw, 1.5rem); position: relative; z-index: 2; }
+  .empty:not([hidden]) { display: flex; animation: pop .5s var(--ease-out); }
+  .empty-icon { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 18px; background: rgb(255 255 255 / .05); border: 1px solid var(--line-strong); color: var(--color-cyan); }
+  @keyframes pop { from { opacity: 0; transform: scale(.97); } }
+  [data-item] { transition: opacity .35s var(--ease-out), transform .35s var(--ease-out); }
+  [data-item].leaving { opacity: 0; transform: scale(.97); }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-filters]');
+  const grid = document.querySelector<HTMLElement>('[data-grid]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  const results = document.querySelector<HTMLElement>('[data-results]');
+  const resetBtn = document.querySelector<HTMLButtonElement>('[data-reset]');
+  if (form && grid && empty && results) {
+    const items = [...grid.querySelectorAll<HTMLElement>('[data-item]')];
+    const total = items.length;
+    const DAY = 86_400_000;
+    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const fields = ['q', 'platform', 'genre', 'status', 'players', 'sort'] as const;
+    const toggles = ['coop', 'competitive', 'recent'] as const;
+
+    const read = () => {
+      const fd = new FormData(form);
+      return {
+        q: norm(String(fd.get('q') ?? '').trim()),
+        platform: String(fd.get('platform') ?? ''),
+        genre: String(fd.get('genre') ?? ''),
+        status: String(fd.get('status') ?? ''),
+        players: Number(fd.get('players') || 0),
+        sort: String(fd.get('sort') ?? 'featured'),
+        coop: fd.has('coop'),
+        competitive: fd.has('competitive'),
+        recent: fd.has('recent'),
+      };
+    };
+
+    const apply = (sync = true) => {
+      const f = read();
+      let shown = 0;
+      const now = Date.now();
+      for (const li of items) {
+        const c = li.querySelector<HTMLElement>('[data-game-card]')!;
+        const d = c.dataset;
+        const updated = d.updated ? Date.parse(d.updated) : NaN;
+        const ok =
+          (!f.q || norm(d.search ?? '').includes(f.q)) &&
+          (!f.platform || d.platform === f.platform) &&
+          (!f.genre || (d.genres ?? '').split(' ').includes(f.genre)) &&
+          (!f.status || d.status === f.status) &&
+          (!f.players || Number(d.players) >= f.players) &&
+          (!f.coop || d.coop === 'true') &&
+          (!f.competitive || d.competitive === 'true') &&
+          (!f.recent || (!Number.isNaN(updated) && now - updated <= 30 * DAY));
+        li.hidden = !ok;
+        if (ok) shown++;
+        c.classList.add('is-visible');
+      }
+      const key = (li: HTMLElement) => li.querySelector<HTMLElement>('[data-game-card]')!.dataset;
+      const sorted = [...items].sort((a, b) => {
+        const A = key(a), B = key(b);
+        switch (f.sort) {
+          case 'updated': return (Date.parse(B.updated || '0') || 0) - (Date.parse(A.updated || '0') || 0);
+          case 'name': return (A.name ?? '').localeCompare(B.name ?? '');
+          case 'players': return Number(B.players) - Number(A.players) || Number(A.order) - Number(B.order);
+          default: return Number(A.order) - Number(B.order);
+        }
+      });
+      sorted.forEach((li) => grid.appendChild(li));
+      results.textContent = (results.dataset.template ?? '').replace('{n}', String(shown)).replace('{total}', String(total));
+      empty.hidden = shown > 0;
+      grid.hidden = shown === 0;
+      const dirty = !!(f.q || f.platform || f.genre || f.status || f.players || f.coop || f.competitive || f.recent || f.sort !== 'featured');
+      if (resetBtn) resetBtn.hidden = !dirty;
+      if (sync) {
+        const params = new URLSearchParams();
+        const raw = new FormData(form);
+        for (const k of fields) { const v = String(raw.get(k) ?? ''); if (v && !(k === 'sort' && v === 'featured')) params.set(k, v); }
+        for (const k of toggles) if (raw.has(k)) params.set(k, '1');
+        const qs = params.toString();
+        history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+      }
+    };
+
+    // restaurar desde la URL
+    const params = new URLSearchParams(location.search);
+    for (const k of fields) {
+      const el = form.elements.namedItem(k) as HTMLInputElement | HTMLSelectElement | null;
+      const v = params.get(k);
+      if (el && v !== null) el.value = v;
+    }
+    for (const k of toggles) {
+      const el = form.elements.namedItem(k) as HTMLInputElement | null;
+      if (el) el.checked = params.get(k) === '1';
+    }
+
+    let tmr: number | undefined;
+    form.addEventListener('input', (e) => {
+      window.clearTimeout(tmr);
+      tmr = window.setTimeout(() => apply(), (e.target as HTMLElement).id === 'f-q' ? 120 : 0);
+    });
+    form.addEventListener('change', () => apply());
+    const reset = () => { form.reset(); apply(); form.querySelector<HTMLInputElement>('#f-q')?.focus(); };
+    resetBtn?.addEventListener('click', reset);
+    document.querySelector('[data-reset-empty]')?.addEventListener('click', reset);
+    apply(false);
+  }
+</script>

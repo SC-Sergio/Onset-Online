@@ -1,0 +1,1472 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-04T00:08:30.573Z",
+  "source": "github-rest-api",
+  "games": {
+    "zombie-panic": {
+      "repo": "SC-Sergio/Zombie-Panic-Online-Updates",
+      "ok": true,
+      "attemptedAt": "2026-12-04T00:08:30.573Z",
+      "syncedAt": "2026-12-04T00:08:30.573Z",
+      "stale": false,
+      "error": null,
+      "assetsPublished": true,
+      "releases": [
+        {
+          "tag": "v1.0.0-rc15",
+          "version": "1.0.0-rc15",
+          "name": "Zombie Panic Online V1.0-RC15",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-12-03T15:48:51Z",
+          "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/tag/v1.0.0-rc15",
+          "notes": "## Zombie Panic Online 1.0.0-rc15\n\n**Pulido a partir de la primera campaña completa jugada por tres personas.**\n\n- **Bonus de los niveles 9 y 17**: ya se puede salir por la puerta EXIT de cada uno, en cualquier orden. Antes nadie podía salir y había que votar el reinicio.\n- **Al salir por tu EXIT** sigues viendo la partida: la cámara pasa a un compañero que sigue jugando (← / → o DISPARAR para cambiar) y lo oyes desde donde está.\n- **Panorámico extendido y exploración libre**: puertas, vecinos, monstruos y héroes ya no desaparecen ni se cortan en la parte ancha de la imagen.\n- **Sonido**: cada jugador oye sus propios disparos y golpes a volumen completo; los de los demás, según la distancia.\n- **HUD** con iconos y cantidades mucho más grandes, y la puntuación y los vecinos rescatados (VEC) de cada jugador, también P3 y P4.\n- **Mapa del nivel** para cada uno: **M** abre y **N** cierra (mando: **R3** abre, **L3** cierra). Solo lo ve quien lo abre.\n- Pantalla de **selección de héroe** más clara, y aviso de quién debe pulsar un botón en la pantalla de contraseña.\n- **Menos tirones**: la grabación y los guardados ya no paran el juego cada minuto, y la imagen se dibuja aparte de la emulación.\n- **Fin de partida**: si alguien cierra, los demás ven «Pn cerró la partida» como un final normal. Las campañas terminadas aparecen como COMPLETADA.\n- Tus **partidas guardadas** de RC11 a RC14 siguen funcionando.\n\nTodos debéis actualizar a 1.0.0-rc15 para jugar juntos. Si notáis un tirón o un fallo, pulsad F10: el informe ahora dice qué parte tardó.",
+          "summary": "Pulido a partir de la primera campaña completa jugada por tres personas.",
+          "assets": [
+            {
+              "name": "ZombiePanicOnline-V1.0-RC15-Setup.exe",
+              "kind": "installer",
+              "size": 16566246,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc15/ZombiePanicOnline-V1.0-RC15-Setup.exe",
+              "sha256": "2a03b637def9782b1ce33b0ebb2e32728c9229c01cd253a4467ae39113f432f3",
+              "updatedAt": "2026-12-03T15:48:50Z"
+            },
+            {
+              "name": "ZombiePanicOnline-V1.0-RC15-Setup.exe.sha256",
+              "kind": "checksum",
+              "size": 105,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc15/ZombiePanicOnline-V1.0-RC15-Setup.exe.sha256",
+              "sha256": "14db32380f282d3485c9c3639e1528b79c9c816bbaf45be0f0bf81cf4644449b",
+              "updatedAt": "2026-12-03T15:48:48Z"
+            },
+            {
+              "name": "zpo-update.json",
+              "kind": "manifest",
+              "size": 2336,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc15/zpo-update.json",
+              "sha256": "4a1f6583ce37f942499fe53a91d6f1970a93aae559f92471c1cee09b8a21889d",
+              "updatedAt": "2026-12-03T15:48:48Z"
+            }
+          ],
+          "installer": {
+            "name": "ZombiePanicOnline-V1.0-RC15-Setup.exe",
+            "kind": "installer",
+            "size": 16566246,
+            "downloadCount": 2,
+            "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc15/ZombiePanicOnline-V1.0-RC15-Setup.exe",
+            "sha256": "2a03b637def9782b1ce33b0ebb2e32728c9229c01cd253a4467ae39113f432f3",
+            "updatedAt": "2026-12-03T15:48:50Z"
+          }
+        },
+        {
+          "tag": "v1.0.0-rc14",
+          "version": "1.0.0-rc14",
+          "name": "Zombie Panic Online V1.0-RC14",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-12-01T21:59:31Z",
+          "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/tag/v1.0.0-rc14",
+          "notes": "## Zombie Panic Online 1.0.0-rc14\n\n**Combate de cuatro jugadores sin perder munición, y AXEL y MIKA en el agua.**\n\n- Cuando los cuatro disparan sin parar en zonas muy llenas, el motor original se quedaba sin «hilos» (24): el disparo gastaba munición pero no salía, y además algunos enemigos o vecinos no aparecían. Ahora **nunca se gasta munición sin disparar**: si no cabe, el disparo sale en cuanto hay sitio (normalmente unos fotogramas después) y el juego reserva margen para que enemigos, vecinos y puertas sigan apareciendo.\n- **CAJA DE PANDORA**: con el motor lleno podía dejar al jugador congelado el resto del nivel. Corregido. El **SEÑUELO** ya no se gasta sin aparecer.\n- Corregido un caso del juego original que podía dejar un nivel **sin puerta de salida** si el motor estaba lleno justo cuando aparecía un vecino.\n- **MIKA nadando** ya tiene su pelo cobrizo, su pinza azul y su chaqueta índigo (antes se veía la gorra roja de Julie). **AXEL nadando** ya no tiene las ondas del agua pintadas de negro.\n- Tus **partidas guardadas** de RC11, RC12 y RC13 siguen funcionando (el cambio de la ROM es solo de arte).\n\nTodos debéis actualizar a 1.0.0-rc14 para jugar juntos. Pendiente: jefes después del nivel 8 sin comprobar con 4 jugadores.",
+          "summary": "Combate de cuatro jugadores sin perder munición, y AXEL y MIKA en el agua.",
+          "assets": [
+            {
+              "name": "ZombiePanicOnline-V1.0-RC14-Setup.exe",
+              "kind": "installer",
+              "size": 16524478,
+              "downloadCount": 5,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc14/ZombiePanicOnline-V1.0-RC14-Setup.exe",
+              "sha256": "8bf0953d6d16d1557e8bd64ea17659b265f0ef04187b78ec9247ab0666d4c398",
+              "updatedAt": "2026-12-01T21:59:30Z"
+            },
+            {
+              "name": "ZombiePanicOnline-V1.0-RC14-Setup.exe.sha256",
+              "kind": "checksum",
+              "size": 105,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc14/ZombiePanicOnline-V1.0-RC14-Setup.exe.sha256",
+              "sha256": "cff1bfa5b1d56b6bc279ba40dfdf570537bf44cdd27d05eb6360bd055d9e530e",
+              "updatedAt": "2026-12-01T21:59:29Z"
+            },
+            {
+              "name": "zpo-update.json",
+              "kind": "manifest",
+              "size": 2002,
+              "downloadCount": 7,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc14/zpo-update.json",
+              "sha256": "7106d5623525dd420375d4e05da52ada512ab5e4270f3a37a75ff89d17e06892",
+              "updatedAt": "2026-12-01T21:59:29Z"
+            }
+          ],
+          "installer": {
+            "name": "ZombiePanicOnline-V1.0-RC14-Setup.exe",
+            "kind": "installer",
+            "size": 16524478,
+            "downloadCount": 5,
+            "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc14/ZombiePanicOnline-V1.0-RC14-Setup.exe",
+            "sha256": "8bf0953d6d16d1557e8bd64ea17659b265f0ef04187b78ec9247ab0666d4c398",
+            "updatedAt": "2026-12-01T21:59:30Z"
+          }
+        },
+        {
+          "tag": "v1.0.0-rc13",
+          "version": "1.0.0-rc13",
+          "name": "Zombie Panic Online V1.0-RC13",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-12-01T18:54:22Z",
+          "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/tag/v1.0.0-rc13",
+          "notes": "## Zombie Panic Online 1.0.0-rc13\n\n**Combate para los cuatro jugadores.**\n\n- Los **POLOS** (y tomates, platos y cubiertos) ya funcionan con AXEL en cualquier puesto. Antes AXEL gastaba munición y hacía la animación, pero el polo no salía.\n- Las explosiones de las **latas de refresco** puntúan para quien las lanza.\n- **P3 y P4 cobran sus propias bonificaciones de fin de nivel** (destrucción masiva, no bazooka, desbrozadora, marcianos, Frankenstein, vampiro, aliens…) y sus bajas cuentan para las de equipo.\n- **Exploración libre**: más enemigos reaccionan a un jugador aislado y el sonido ambiental se oye cerca de cualquiera de los cuatro.\n- Tus **partidas guardadas** de RC11 y RC12 siguen funcionando (continúan con la misma cantidad de jugadores).\n\nTodos debéis actualizar a 1.0.0-rc13 para jugar juntos. Pendiente: las poses de AXEL y MIKA saltando a la piscina aún usan el arte original; jefes después del nivel 8 sin comprobar con 4 jugadores.",
+          "summary": "Combate para los cuatro jugadores.",
+          "assets": [
+            {
+              "name": "ZombiePanicOnline-V1.0-RC13-Setup.exe",
+              "kind": "installer",
+              "size": 16526021,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc13/ZombiePanicOnline-V1.0-RC13-Setup.exe",
+              "sha256": "3725009d93f49301ab21a620f60df0b40a77827242b9182fb0a943e7f376d8c8",
+              "updatedAt": "2026-12-01T18:54:21Z"
+            },
+            {
+              "name": "ZombiePanicOnline-V1.0-RC13-Setup.exe.sha256",
+              "kind": "checksum",
+              "size": 105,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc13/ZombiePanicOnline-V1.0-RC13-Setup.exe.sha256",
+              "sha256": "65a742a9454a833f95528c70b9ceb35940f0a087d1222566bc0bdb8a6b3ab188",
+              "updatedAt": "2026-12-01T18:54:18Z"
+            },
+            {
+              "name": "zpo-update.json",
+              "kind": "manifest",
+              "size": 1705,
+              "downloadCount": 6,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc13/zpo-update.json",
+              "sha256": "5fc52e738c395dbb1e5700956b567e4591bf938e2fef61018fcb58bfda2d59e5",
+              "updatedAt": "2026-12-01T18:54:18Z"
+            }
+          ],
+          "installer": {
+            "name": "ZombiePanicOnline-V1.0-RC13-Setup.exe",
+            "kind": "installer",
+            "size": 16526021,
+            "downloadCount": 2,
+            "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc13/ZombiePanicOnline-V1.0-RC13-Setup.exe",
+            "sha256": "3725009d93f49301ab21a620f60df0b40a77827242b9182fb0a943e7f376d8c8",
+            "updatedAt": "2026-12-01T18:54:21Z"
+          }
+        },
+        {
+          "tag": "v1.0.0-rc12",
+          "version": "1.0.0-rc12",
+          "name": "Zombie Panic Online V1.0-RC12",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-12-01T13:07:44Z",
+          "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/tag/v1.0.0-rc12",
+          "notes": "Zombie Panic Online V1.0 RC12 — AUDIO ESPACIAL y VOLVER A LA PARTIDA\n\nNovedades\n- Audio espacial: cada uno oye lo que pasa cerca de SU personaje. Tus disparos y acciones siempre a volumen completo;\n  los de tus amigos y los enemigos se atenúan con la distancia y suenan a la izquierda o a la derecha. La música no\n  cambia. CONFIGURACIÓN → AUDIO: volumen general, música, efectos, alcance y paneo; también se activa/desactiva con ESC.\n- Si a alguien se le corta la conexión (o se le cierra el juego), la partida queda EN ESPERA para todos hasta 3 minutos.\n  Vuelve solo, o desde el lanzador con «VOLVER A LA PARTIDA»: recupera su personaje exactamente donde estaba y todos\n  siguen desde el mismo momento. Nadie más puede quedarse con su personaje.\n- CONTINUAR PARTIDA muestra la compatibilidad de cada guardado, el respaldo anterior y el tiempo de juego.\n\nCompatibilidad\n- Vuestras partidas guardadas con RC11 se continúan tal cual en RC12 (comprobado: misma partida, mismos resultados).\n- Todos deben actualizar a RC12 para jugar juntos. Se conservan ROM, controles, apodos, ajustes, grabaciones, guardados\n  e informes.",
+          "summary": "Zombie Panic Online V1.0 RC12 — AUDIO ESPACIAL y VOLVER A LA PARTIDA",
+          "assets": [
+            {
+              "name": "ZombiePanicOnline-V1.0-RC12-Setup.exe",
+              "kind": "installer",
+              "size": 16516477,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc12/ZombiePanicOnline-V1.0-RC12-Setup.exe",
+              "sha256": "6e32bf7fb87181016d1afbc3ae77b7eb0429c2b60f9228972db2c98fdc91566c",
+              "updatedAt": "2026-12-01T13:07:43Z"
+            },
+            {
+              "name": "ZombiePanicOnline-V1.0-RC12-Setup.exe.sha256",
+              "kind": "checksum",
+              "size": 105,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc12/ZombiePanicOnline-V1.0-RC12-Setup.exe.sha256",
+              "sha256": "e60abd0059de3b4b03a1dab3f3f3fbd738e0d3b6dc0aa28fa30a775458c9709a",
+              "updatedAt": "2026-12-01T13:07:42Z"
+            },
+            {
+              "name": "zpo-update.json",
+              "kind": "manifest",
+              "size": 1878,
+              "downloadCount": 5,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc12/zpo-update.json",
+              "sha256": "cfcfb6269c6abb099dfc123c9880cc3c04d2f82584028413a45387eb712ec134",
+              "updatedAt": "2026-12-01T13:07:42Z"
+            }
+          ],
+          "installer": {
+            "name": "ZombiePanicOnline-V1.0-RC12-Setup.exe",
+            "kind": "installer",
+            "size": 16516477,
+            "downloadCount": 3,
+            "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc12/ZombiePanicOnline-V1.0-RC12-Setup.exe",
+            "sha256": "6e32bf7fb87181016d1afbc3ae77b7eb0429c2b60f9228972db2c98fdc91566c",
+            "updatedAt": "2026-12-01T13:07:43Z"
+          }
+        },
+        {
+          "tag": "v1.0.0-rc11",
+          "version": "1.0.0-rc11",
+          "name": "Zombie Panic Online V1.0-RC11",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-12-01T03:26:31Z",
+          "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/tag/v1.0.0-rc11",
+          "notes": "Zombie Panic Online V1.0 RC11 — correcciones de nuestra partida y GUARDAR Y CONTINUAR\n\nNovedades\n- Guardar partida (menú ESC del anfitrión), Guardar y salir, guardado automático al empezar cada nivel y cada 10 minutos.\n- CONTINUAR PARTIDA en el lanzador: el anfitrión elige la partida, abre una sala con el código de 7 cifras y cada amigo\n  entra con su mismo apodo para recuperar su héroe e inventario. Nadie tiene que enviar archivos.\n- El menú online pausa a todo el grupo.\n\nCorrecciones\n- Los trampolines ya no dejan atrapado a quien está lejos de los demás.\n- P3/P4 ya no se quedan sin disparar, sin usar objetos o atravesando su puerta después de saltar en un trampolín.\n- El bebé gigante del nivel 8 ya no aparece partido, duplicado o fuera de lugar en panorámico.\n- HUD sin textos superpuestos ni recortes.\n- Una conexión lenta o una pausa larga ya no corta la partida a los 5 segundos; si alguien se desconecta de verdad,\n  el lanzador dice quién y permite continuar desde el último guardado.\n- Más poses propias de AXEL y MIKA.\n\nTodos deben actualizar a RC11 para jugar juntos. Se conservan ROM, controles, apodos, ajustes, grabaciones e informes.",
+          "summary": "Zombie Panic Online V1.0 RC11 — correcciones de nuestra partida y GUARDAR Y CONTINUAR",
+          "assets": [
+            {
+              "name": "ZombiePanicOnline-V1.0-RC11-Setup.exe",
+              "kind": "installer",
+              "size": 16475780,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc11/ZombiePanicOnline-V1.0-RC11-Setup.exe",
+              "sha256": "99ca7d5e931cb02405275d64005b8b1fb98d9f0ba0b9bb90d6cbac73ab4f13fc",
+              "updatedAt": "2026-12-01T03:26:30Z"
+            },
+            {
+              "name": "ZombiePanicOnline-V1.0-RC11-Setup.exe.sha256",
+              "kind": "checksum",
+              "size": 105,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc11/ZombiePanicOnline-V1.0-RC11-Setup.exe.sha256",
+              "sha256": "994eabc16649e5bee96c3c0c7cec006a472dc43c92bc0e0640bd3c8db0fbe939",
+              "updatedAt": "2026-12-01T03:26:28Z"
+            },
+            {
+              "name": "zpo-update.json",
+              "kind": "manifest",
+              "size": 1921,
+              "downloadCount": 5,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc11/zpo-update.json",
+              "sha256": "89a66eea4238cbd6f8ecc7a619a2ad1a8ecfc3ed71647718e637fadbdf04c8c8",
+              "updatedAt": "2026-12-01T03:26:28Z"
+            }
+          ],
+          "installer": {
+            "name": "ZombiePanicOnline-V1.0-RC11-Setup.exe",
+            "kind": "installer",
+            "size": 16475780,
+            "downloadCount": 2,
+            "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc11/ZombiePanicOnline-V1.0-RC11-Setup.exe",
+            "sha256": "99ca7d5e931cb02405275d64005b8b1fb98d9f0ba0b9bb90d6cbac73ab4f13fc",
+            "updatedAt": "2026-12-01T03:26:30Z"
+          }
+        },
+        {
+          "tag": "v1.0.0-rc10",
+          "version": "1.0.0-rc10",
+          "name": "Zombie Panic Online V1.0-RC10",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-11-30T21:24:19Z",
+          "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/tag/v1.0.0-rc10",
+          "notes": "## Zombie Panic Online V1.0 RC10\n\n**Todos debéis tener RC10 para jugar juntos** (no se conecta con RC9).\n\n**Novedades**\n- **EXPLORACIÓN LIBRE — BETA EXPERIMENTAL** (en CREAR PARTIDA): cada jugador con su propia cámara, explorando zonas\n  distintas del mismo mapa. Vecinos, enemigos y objetivos se comparten. Todos los invitados deben aceptar la beta.\n  - Los enemigos persiguen a cualquiera de los cuatro jugadores, también a P3/P4 aunque estén lejos.\n  - Cada jugador recibe su propia salida cerca de él; un aviso te dice si tienes que salir del agua para abrirla.\n  - Flechas de colores en el borde de la pantalla para saber dónde están tus compañeros.\n- **Campo de juego PANORÁMICO** (opción de sala, recomendada): el mundo se activa a lo ancho de una pantalla panorámica,\n  así los enemigos, vecinos y objetos ya no aparecen de golpe en los laterales del PANORÁMICO EXTENDIDO.\n- Reinicio de nivel por votación comprobado también en exploración libre.\n\n**Correcciones**\n- Jefe del nivel 8 (el bebé gigante): con 3 o 4 jugadores, los 2000 puntos ya no se los lleva el jugador 2 por error\n  cuando el último en tocar al jefe es el jugador 3 o 4.\n- La sala muestra completa la modalidad elegida aunque Windows use escalado del 150 %.\n- Si tu PC va justo en exploración libre, la imagen se estrecha un poco en lugar de perder tu cámara.\n\n**Cooperativo clásico** sigue siendo el modo recomendado y no cambia si eliges el campo de juego ORIGINAL.\n\nLa primera vez que abras el juego tras actualizar se vuelve a preparar tu ROM (unos segundos). Se conservan controles,\nROM, nombre, preferencias de vídeo, audio y grabaciones. Las grabaciones de RC9 se reproducen con RC9.",
+          "summary": "Todos debéis tener RC10 para jugar juntos (no se conecta con RC9).",
+          "assets": [
+            {
+              "name": "ZombiePanicOnline-V1.0-RC10-Setup.exe",
+              "kind": "installer",
+              "size": 16415204,
+              "downloadCount": 5,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc10/ZombiePanicOnline-V1.0-RC10-Setup.exe",
+              "sha256": "899ea9b8f699847cc41c1f36554087c222809f0bd4141c9c4a0d46b07a02d9da",
+              "updatedAt": "2026-11-30T21:24:18Z"
+            },
+            {
+              "name": "ZombiePanicOnline-V1.0-RC10-Setup.exe.sha256",
+              "kind": "checksum",
+              "size": 105,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc10/ZombiePanicOnline-V1.0-RC10-Setup.exe.sha256",
+              "sha256": "b3837b8c302a4492bc2d26260381bb223d368fec8230364c7e9565aaeaa4185b",
+              "updatedAt": "2026-11-30T21:24:16Z"
+            },
+            {
+              "name": "zpo-update.json",
+              "kind": "manifest",
+              "size": 2442,
+              "downloadCount": 11,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc10/zpo-update.json",
+              "sha256": "54fc535aae162894794b512f98beca84041ceeaeece005faa8ef747bc2f62940",
+              "updatedAt": "2026-11-30T21:24:16Z"
+            }
+          ],
+          "installer": {
+            "name": "ZombiePanicOnline-V1.0-RC10-Setup.exe",
+            "kind": "installer",
+            "size": 16415204,
+            "downloadCount": 5,
+            "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc10/ZombiePanicOnline-V1.0-RC10-Setup.exe",
+            "sha256": "899ea9b8f699847cc41c1f36554087c222809f0bd4141c9c4a0d46b07a02d9da",
+            "updatedAt": "2026-11-30T21:24:18Z"
+          }
+        },
+        {
+          "tag": "v1.0.0-rc9",
+          "version": "1.0.0-rc9",
+          "name": "Zombie Panic Online V1.0-RC9",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-11-30T10:54:01Z",
+          "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/tag/v1.0.0-rc9",
+          "notes": "## Zombie Panic Online V1.0 RC9\n\n**Todos debéis tener RC9 para jugar juntos** (no se conecta con RC8: cambian las puertas y la versión de red).\n\n**Novedades**\n- **Puerta EXIT fantasma corregida**: cuando varias puertas aparecían juntas, la de un jugador podía quedarse abierta tras\n  salir. Ahora cada puerta sirve a un solo jugador y siempre se cierra (probado con todos los órdenes de salida de 3 y 4\n  jugadores, incluida nuestra partida real del nivel 2).\n- **Panorámico extendido de verdad** (Configuración → Vídeo, o F6 en partida): más escenario real a izquierda y derecha,\n  con sus enemigos reales, sin estirar nada. Solo cambia lo que ves en tu PC.\n- **Sin HUD duplicado**: el marcador original de la consola (arriba) ya no se superpone al HUD de 4 jugadores. Se puede\n  volver a mostrar: ESC → «HUD original de la consola», o Configuración → Vídeo.\n- Imagen de juego dibujada por un renderer propio que reproduce exactamente la del juego (comprobado píxel a píxel).\n\n**Sigue en pruebas (no disponible todavía)**: exploración libre con cámara propia para cada jugador. Funciona en el\nlaboratorio (vistas independientes, puertas individuales, sincronización entre 2–4 procesos), pero falta probarla en\npartidas reales antes de ofrecerla.\n\nLa primera vez que abras el juego tras actualizar se vuelve a preparar tu ROM (unos segundos). Tus controles, ROM,\nnombre, volumen, preferencias de vídeo y grabaciones se conservan. Las grabaciones de RC8 se reproducen con RC8.",
+          "summary": "Todos debéis tener RC9 para jugar juntos (no se conecta con RC8: cambian las puertas y la versión de red).",
+          "assets": [
+            {
+              "name": "ZombiePanicOnline-V1.0-RC9-Setup.exe",
+              "kind": "installer",
+              "size": 16409406,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc9/ZombiePanicOnline-V1.0-RC9-Setup.exe",
+              "sha256": "c2a1fb156110b401d504cb4a2ccd7f81de247248c58c3cefad3965fd29b269b6",
+              "updatedAt": "2026-11-30T10:54:00Z"
+            },
+            {
+              "name": "ZombiePanicOnline-V1.0-RC9-Setup.exe.sha256",
+              "kind": "checksum",
+              "size": 104,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc9/ZombiePanicOnline-V1.0-RC9-Setup.exe.sha256",
+              "sha256": "e9bd6e7d00353a1b4c4e7e17e0a994e9d258de9193690c5d55e6285a964284cc",
+              "updatedAt": "2026-11-30T10:53:59Z"
+            },
+            {
+              "name": "zpo-update.json",
+              "kind": "manifest",
+              "size": 2244,
+              "downloadCount": 5,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc9/zpo-update.json",
+              "sha256": "b5deae0bad84ac9fa6809ee6ad29c372f8948b7c120f9e1840034c8c74b06e88",
+              "updatedAt": "2026-11-30T10:53:59Z"
+            }
+          ],
+          "installer": {
+            "name": "ZombiePanicOnline-V1.0-RC9-Setup.exe",
+            "kind": "installer",
+            "size": 16409406,
+            "downloadCount": 2,
+            "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc9/ZombiePanicOnline-V1.0-RC9-Setup.exe",
+            "sha256": "c2a1fb156110b401d504cb4a2ccd7f81de247248c58c3cefad3965fd29b269b6",
+            "updatedAt": "2026-11-30T10:54:00Z"
+          }
+        },
+        {
+          "tag": "v1.0.0-rc8",
+          "version": "1.0.0-rc8",
+          "name": "Zombie Panic Online V1.0-RC8",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-11-30T06:28:24Z",
+          "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/tag/v1.0.0-rc8",
+          "notes": "## Zombie Panic Online V1.0 RC8\n\nActualización basada en nuestra primera partida real a tres. **Todos debéis tener RC8 para jugar juntos** (no se conecta con RC7/RC7.1).\n\n**Novedades**\n- **Imagen grande**: nueva ventana de juego acelerada. Modo *Panorámico HD* (por defecto) con la imagen lo más grande posible y modo *Clásico* 4:3. ESC abre el menú, F11 pantalla completa, F6 cambia de modo.\n- **HUD de 4 jugadores igualados** con vuestros nombres: vida, vidas, arma, munición, objeto, llaves y puntuación.\n- **P3 y P4 ya no se salen de la pantalla**: la cámara sigue a todo el grupo.\n- **Nombre del jugador**: Configuración → General.\n- **Código de sala de 7 cifras**: el anfitrión lo dicta; los demás lo escriben en *Unirse a partida → Buscar sala*. La invitación larga sigue disponible.\n- **Reiniciar nivel**: ESC → Reiniciar nivel; en línea se vota y se reinicia a la vez en todos los PCs.\n- **Armas compartidas** (opción de la sala): lo que recoge uno lo recibe todo el equipo. Llaves, objetos, botiquines y vidas no se duplican.\n- **Controles**: Configuración → Controles (teclado, mando con dibujo y remapeo, prueba en vivo). Mandos Xbox, PlayStation y Switch. Con mando, ahora **A/✕ dispara** (se puede volver a la distribución SNES).\n- **Axel y Mika** ya no se convierten en Zeke/Julie en ciertas poses (la transformación en monstruo se mantiene).\n\n**Aún no disponible**: exploración libre con cámara propia por jugador y panorámico extendido. Puede quedar a veces una puerta EXIT visible tras salir un jugador (no bloquea el nivel).\n\nLa primera vez que abras el juego tras actualizar se vuelve a preparar tu ROM (unos segundos). Tus controles, ROM, volumen y grabaciones se conservan.",
+          "summary": "Actualización basada en nuestra primera partida real a tres. Todos debéis tener RC8 para jugar juntos (no se conecta con RC7/RC7.1).",
+          "assets": [
+            {
+              "name": "ZombiePanicOnline-V1.0-RC8-Setup.exe",
+              "kind": "installer",
+              "size": 16386335,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc8/ZombiePanicOnline-V1.0-RC8-Setup.exe",
+              "sha256": "90f71173a4467f930aa05ad5b553624a174421b2b8e71ccc6190d10c3ffe246f",
+              "updatedAt": "2026-11-30T06:28:23Z"
+            },
+            {
+              "name": "ZombiePanicOnline-V1.0-RC8-Setup.exe.sha256",
+              "kind": "checksum",
+              "size": 104,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc8/ZombiePanicOnline-V1.0-RC8-Setup.exe.sha256",
+              "sha256": "549f4b22fba9a4bd4237979a32d65a54a0e27adc4192b6d579c9abd67147cd2b",
+              "updatedAt": "2026-11-30T06:28:21Z"
+            },
+            {
+              "name": "zpo-update.json",
+              "kind": "manifest",
+              "size": 2467,
+              "downloadCount": 4,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc8/zpo-update.json",
+              "sha256": "eeda515f2a3d02424ded286fa12610de0d22b2eb3edf40488e5bd019514a9b2c",
+              "updatedAt": "2026-11-30T06:28:21Z"
+            }
+          ],
+          "installer": {
+            "name": "ZombiePanicOnline-V1.0-RC8-Setup.exe",
+            "kind": "installer",
+            "size": 16386335,
+            "downloadCount": 2,
+            "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc8/ZombiePanicOnline-V1.0-RC8-Setup.exe",
+            "sha256": "90f71173a4467f930aa05ad5b553624a174421b2b8e71ccc6190d10c3ffe246f",
+            "updatedAt": "2026-11-30T06:28:23Z"
+          }
+        },
+        {
+          "tag": "v1.0.0-rc7.1",
+          "version": "1.0.0-rc7.1",
+          "name": "Zombie Panic Online V1.0-RC7.1",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-11-29T07:47:00Z",
+          "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/tag/v1.0.0-rc7.1",
+          "notes": "Zombie Panic Online V1.0 RC7.1 — Actualizaciones automáticas\n\n- Nueva opción ACTUALIZACIONES en el lanzador: versión instalada, versión disponible y novedades.\n- Al abrir el lanzador se comprueba solo si hay una versión nueva (punto verde en el botón).\n- ACTUALIZAR AHORA descarga, verifica (SHA-256 y firma digital), instala y vuelve a abrir el lanzador.\n- Se conservan tu ROM, controles, configuración, grabaciones e informes.\n- Nunca se actualiza durante una partida ni con una sala abierta.\n- Si algo falla, se recupera sola la versión anterior; también puedes volver a ella a mano.\n\nEl juego, los personajes, la campaña y el modo online son los mismos que en RC7 (RC7 y RC7.1 pueden jugar juntos).\nSi vienes de RC7, instala esta versión una vez a mano; a partir de aquí, las siguientes llegarán por ACTUALIZACIONES.",
+          "summary": "Zombie Panic Online V1.0 RC7.1 — Actualizaciones automáticas",
+          "assets": [
+            {
+              "name": "ZombiePanicOnline-V1.0-RC7.1-Setup.exe",
+              "kind": "installer",
+              "size": 15377841,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc7.1/ZombiePanicOnline-V1.0-RC7.1-Setup.exe",
+              "sha256": "7f36042ee846530bb8899d28ff51c51d01824e8d8b34d7840c06deef3944794c",
+              "updatedAt": "2026-11-29T07:47:00Z"
+            },
+            {
+              "name": "ZombiePanicOnline-V1.0-RC7.1-Setup.exe.sha256",
+              "kind": "checksum",
+              "size": 106,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc7.1/ZombiePanicOnline-V1.0-RC7.1-Setup.exe.sha256",
+              "sha256": "78c5bb3152171ef2692f4f2bdcf996394d47d8f5572d9f7d4e6cdd244e0312bb",
+              "updatedAt": "2026-11-29T07:46:58Z"
+            },
+            {
+              "name": "zpo-update.json",
+              "kind": "manifest",
+              "size": 1577,
+              "downloadCount": 8,
+              "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc7.1/zpo-update.json",
+              "sha256": "abf03497320b95308f4d0062d7cf83bfb1847e7f0bb7868e52deb4358643cd92",
+              "updatedAt": "2026-11-29T07:46:58Z"
+            }
+          ],
+          "installer": {
+            "name": "ZombiePanicOnline-V1.0-RC7.1-Setup.exe",
+            "kind": "installer",
+            "size": 15377841,
+            "downloadCount": 2,
+            "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc7.1/ZombiePanicOnline-V1.0-RC7.1-Setup.exe",
+            "sha256": "7f36042ee846530bb8899d28ff51c51d01824e8d8b34d7840c06deef3944794c",
+            "updatedAt": "2026-11-29T07:47:00Z"
+          }
+        }
+      ]
+    },
+    "bomberman-64": {
+      "repo": "SC-Sergio/BombermanN64-Online-Releases",
+      "ok": true,
+      "attemptedAt": "2026-12-04T00:08:30.573Z",
+      "syncedAt": "2026-12-04T00:08:30.573Z",
+      "stale": false,
+      "error": null,
+      "assetsPublished": true,
+      "releases": [
+        {
+          "tag": "v0.6.0-preview.3",
+          "version": "0.6.0-preview.3",
+          "name": "v0.6.0-preview.3 (Sala de espera rediseñada)",
+          "channel": "preview",
+          "prerelease": false,
+          "publishedAt": "2026-12-03T15:50:38Z",
+          "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/tag/v0.6.0-preview.3",
+          "notes": "# Bomberman 64 Online Multiplayer — v0.6.0-preview.3 (Fase 7 · Vista previa)\n\n> **Estado:** vista previa publicada (2026-12-03). Solo cambia el launcher: el juego y sus reglas son los mismos que en 0.6.0-preview.2.\n> **Gameplay:** `enhanced-0.6.0` · **Protocolo de salas:** 2 · **Emulador:** Gopher64 v1.2.4 (descargado y verificado por SHA-256).\n> Se puede jugar en la misma sala con quien siga en 0.6.0-preview.2, aunque conviene que todos actualicéis.\n\nCorrige lo visto en el playtest de 0.6.0-preview.2: al crear la sala había demasiado texto y, cuando un amigo se unía, no se veía dónde estaban los jugadores.\n\n## Correcciones\n\n- **Scroll del launcher:** la rueda del ratón no bajaba en las pantallas largas, así que lo que quedaba bajo el borde de la ventana era inalcanzable. En la Sala de espera eso escondía justo a los jugadores. También pasaba en Configuración → Controles y Vídeo.\n- **Inicio:** el botón «Jugar 3D» ya no se sale de «Accesos rápidos».\n- **Configuración → Red:** el selector de retraso ya no se sale del panel.\n\n## Sala de espera nueva\n\n- **Código de sala arriba**, con «Copiar código» y «Copiar invitación», y cuatro datos de un vistazo: jugadores, listos, conexión y retraso.\n- **Jugadores P1–P4 en tarjetas grandes** justo debajo: color de la plaza, anfitrión o invitado, «Tú», LISTO / NO LISTO, ping y ruta. Los avisos de ROM o versión solo aparecen si hay un problema. La tarjeta de quien acaba de entrar se ilumina.\n- **Barra de inicio siempre visible:** dice qué falta («Falta que estén listos: …») o «¡Todo listo!», con el botón «¡Iniciar batalla!» (anfitrión) o «¡Estoy listo!» (invitado).\n- **Reglas más claras:** Battle Clásico y Battle Mejorado como dos tarjetas, perfiles, pestañas y un resumen corto.\n- **Menos texto:** la invitación completa, el servidor, el ping, Tailscale y la telemetría van plegados en «Opciones de este PC y detalles de conexión».",
+          "summary": "Estado: vista previa publicada (2026-12-03). Solo cambia el launcher: el juego y sus reglas son los mismos que en 0.6.0-preview.2.",
+          "assets": [
+            {
+              "name": "Bomberman64-Online-v0.6.0-preview.3-Setup.exe",
+              "kind": "installer",
+              "size": 4725139,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.3/Bomberman64-Online-v0.6.0-preview.3-Setup.exe",
+              "sha256": "95070b2a403086e887596c09f7d8a97cc55a8d31182a9a2f88b61a93eabc09fa",
+              "updatedAt": "2026-12-03T15:50:37Z"
+            },
+            {
+              "name": "Bomberman64-Online-v0.6.0-preview.3-Setup.exe.sig",
+              "kind": "signature",
+              "size": 496,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.3/Bomberman64-Online-v0.6.0-preview.3-Setup.exe.sig",
+              "sha256": "df1255283ec7fa2529ba573118b61967bb3b8358115d8b49a630ad3989b0d8cf",
+              "updatedAt": "2026-12-03T15:50:36Z"
+            },
+            {
+              "name": "latest.json",
+              "kind": "manifest",
+              "size": 1437,
+              "downloadCount": 4,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.3/latest.json",
+              "sha256": "456fd919535ca539109763b0bee28f3cf191694bbc4cacbd7e374892e3f53305",
+              "updatedAt": "2026-12-03T15:50:36Z"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "kind": "checksum",
+              "size": 309,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.3/SHA256SUMS.txt",
+              "sha256": "f1ba03e820a2815bd700931974a601bfcb0d583e3fe4ffdda9369d37b4081455",
+              "updatedAt": "2026-12-03T15:50:36Z"
+            }
+          ],
+          "installer": {
+            "name": "Bomberman64-Online-v0.6.0-preview.3-Setup.exe",
+            "kind": "installer",
+            "size": 4725139,
+            "downloadCount": 3,
+            "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.3/Bomberman64-Online-v0.6.0-preview.3-Setup.exe",
+            "sha256": "95070b2a403086e887596c09f7d8a97cc55a8d31182a9a2f88b61a93eabc09fa",
+            "updatedAt": "2026-12-03T15:50:37Z"
+          }
+        },
+        {
+          "tag": "v0.6.0-preview.2",
+          "version": "0.6.0-preview.2",
+          "name": "v0.6.0-preview.2 (Fase 7: correcciones del playtest)",
+          "channel": "preview",
+          "prerelease": false,
+          "publishedAt": "2026-12-03T15:22:13Z",
+          "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/tag/v0.6.0-preview.2",
+          "notes": "# Bomberman 64 Online Multiplayer — v0.6.0-preview.2 (Fase 7 · Vista previa)\n\n> **Estado:** vista previa publicada (2026-12-03). Probada en laboratorio de un solo PC; el playtest entre PCs reales está pendiente.\n> **Gameplay:** `enhanced-0.6.0` · **Protocolo de salas:** 2 · **Emulador:** Gopher64 v1.2.4 (descargado y verificado por SHA-256).\n> Todos los jugadores de una sala deben usar esta misma versión.\n\nCorrige lo encontrado en el primer playtest real por Internet de 0.6.0-preview.1.\n\n## Correcciones\n\n- **Botones superpuestos:** Single Battle / Team Battle / Options ya no aparecen encima de Stage Select ni de la batalla. El panel de empate perdía 3 ranuras de sprite en cada uso; ahora hay una guardia en el runtime.\n- **Ventana del juego minimizada en online:** congelaba esa instancia y la partida divergía. El launcher la restaura sola en menos de medio segundo.\n- **Falso «relay DERP»:** un dispositivo inactivo de la tailnet (p. ej. un móvil) subía el retardo de todos. Ahora solo cuenta la ruta hacia el anfitrión, y cada plaza muestra la suya.\n- **Mando Nintendo / Switch (BDA NSW Wired):** la A impresa no entraba en BOMBAS/PODERES/REGLAS. Hay una plantilla Nintendo con detección automática, y Start también confirma.\n- **Teclado:** WASD ya no mueve a la vez la cruceta y el stick (WASD = stick, J/K = A/B, Intro = Start).\n- **CPU Tryhard:** ya no se tira al vacío en los escenarios con abismos (Islas Celestiales: 8 caídas en 5 rondas → 0).\n- **Launcher:** textos que se salían de las tarjetas, «2f» repetido y el rojo «Servidor sin conexión» durante una partida P2P.\n\n## Novedades\n\n- **Unirse solo con el código de sala**, sin pegar la invitación. Las invitaciones `BM64://` siguen funcionando.\n- **HUD único del launcher** sobre la partida: P1–P4 con color, nombre o CPU con su nivel, bomba especial, potenciadores, victorias y escenario. Se puede desactivar.\n- **Expulsar invitados** desde la sala (solo el anfitrión, con confirmación).\n- **Diagnóstico Sencillo / Avanzado:** «Todo listo para jugar» o solo lo que hay que arreglar.\n- **CPU Tryhard v4.6:**\n  - comprueba una ruta de escape antes de plantar;\n  - evita las casillas ocupadas y los bordes.\n  - Sin trampas: misma velocidad, mismas bombas y solo información visible.\n- **Telemetría:** id de partida compartido entre PCs para cruzar los diagnósticos; métricas de memoria de vídeo.\n\n## Pruebas\n\n- **Automáticas:** Rust 124/124 (con la ROM legítima local), Vitest 33/33, TypeScript OK.\n- **En vivo (1 PC, entradas normales):**\n  - menús sin botones superpuestos tras empates y revanchas;\n  - BOMBAS/PODERES con Start y con A (9/9);\n  - HUD del juego oculto con el HUD del launcher activo.\n- **Benchmark de IA:** 7 escenarios × 5 rondas (v3 frente a v4) y series repetidas de las variantes.\n  - v4 se suicida un 29 % menos que v3.\n  - v4.6 elimina las caídas al vacío.\n- **Actualizador:** prueba de extremo a extremo en una instalación aislada. Se rechazan 8 tipos de fallo (manifiesto inválido, versión anterior, versión mínima, sin hash, hash erróneo, firma ajena, paquete corrupto y descarga cortada). La actualización correcta conserva los ajustes.\n- **Pendiente (próximo playtest entre PCs reales):**\n  - unirse con código;\n  - ruta directa / DERP;\n  - mando Nintendo físico;\n  - HUD del launcher en partida;\n  - memoria de vídeo en pantalla completa.\n\n## Limitaciones conocidas\n\nVer `LIMITACIONES_CONOCIDAS.md`. Lo principal:\n\n- todavía no hay pruebas entre PCs reales con esta versión;\n- el crecimiento de memoria de vídeo en pantalla completa sigue en estudio;\n- en Rock Garden, Tryhard se suicida algo más por ronda que la v4 de laboratorio, a cambio de presionar más.\n\n## Actualizar desde el launcher\n\nConfiguración → Actualizaciones → **Buscar actualizaciones** → instalar 0.6.0-preview.2. Cierra Gopher64 antes de actualizar.\n\n## Instalación manual\n\n1. Ejecuta `Bomberman64-Online-v0.6.0-preview.2-Setup.exe`.\n   - SmartScreen puede avisar: el instalador no tiene firma Authenticode comercial.\n   - La firma minisign del actualizador sí se verifica.\n2. Se conservan los ajustes, los perfiles de mando y la ruta de la ROM. Usa tu propia ROM legítima de Bomberman 64 (USA).\n\n## Integridad (SHA-256)\n\n```text\nef965119c95a48159b97e61898b45ecd9a5533f05336cad127073145675e090d  Bomberman64-Online-v0.6.0-preview.2-Setup.exe\n6fd314397ac0cdb86d73ce0d1fecd477b0695f140a08c2cb87ef45fba27bea2f  Bomberman64-Online-v0.6.0-preview.2-Setup.exe.sig\n8c4fbab678289939b2bd0e672ab53bb280767e5a841719721d2e0c0548c5afeb  latest.json\n```",
+          "summary": "Estado: vista previa publicada (2026-12-03). Probada en laboratorio de un solo PC; el playtest entre PCs reales está pendiente.",
+          "assets": [
+            {
+              "name": "Bomberman64-Online-v0.6.0-preview.2-Setup.exe",
+              "kind": "installer",
+              "size": 4721447,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.2/Bomberman64-Online-v0.6.0-preview.2-Setup.exe",
+              "sha256": "ef965119c95a48159b97e61898b45ecd9a5533f05336cad127073145675e090d",
+              "updatedAt": "2026-12-03T15:22:11Z"
+            },
+            {
+              "name": "Bomberman64-Online-v0.6.0-preview.2-Setup.exe.sig",
+              "kind": "signature",
+              "size": 496,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.2/Bomberman64-Online-v0.6.0-preview.2-Setup.exe.sig",
+              "sha256": "6fd314397ac0cdb86d73ce0d1fecd477b0695f140a08c2cb87ef45fba27bea2f",
+              "updatedAt": "2026-12-03T15:22:10Z"
+            },
+            {
+              "name": "latest.json",
+              "kind": "manifest",
+              "size": 1359,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.2/latest.json",
+              "sha256": "8c4fbab678289939b2bd0e672ab53bb280767e5a841719721d2e0c0548c5afeb",
+              "updatedAt": "2026-12-03T15:22:10Z"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "kind": "checksum",
+              "size": 309,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.2/SHA256SUMS.txt",
+              "sha256": "1bcf672278401061609c6082d60510ff4787d10a834ce96d003b9c679f75e646",
+              "updatedAt": "2026-12-03T15:22:10Z"
+            }
+          ],
+          "installer": {
+            "name": "Bomberman64-Online-v0.6.0-preview.2-Setup.exe",
+            "kind": "installer",
+            "size": 4721447,
+            "downloadCount": 3,
+            "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.2/Bomberman64-Online-v0.6.0-preview.2-Setup.exe",
+            "sha256": "ef965119c95a48159b97e61898b45ecd9a5533f05336cad127073145675e090d",
+            "updatedAt": "2026-12-03T15:22:11Z"
+          }
+        },
+        {
+          "tag": "v0.6.0-preview.1",
+          "version": "0.6.0-preview.1",
+          "name": "v0.6.0-preview.1 (Fase 6 — Menús originales ampliados y corrección del congelamiento en Rotación)",
+          "channel": "preview",
+          "prerelease": false,
+          "publishedAt": "2026-12-02T23:37:05Z",
+          "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/tag/v0.6.0-preview.1",
+          "notes": "# Bomberman 64 Online Multiplayer — v0.6.0-preview.1 (Fase 6 · Vista previa)\n\n> **Estado:** vista previa publicada. Se ofrece como actualización desde el launcher (canales Estable y Beta / Preview).\n> **Gameplay:** `enhanced-0.5.0` · **Protocolo de salas:** 2 · **Emulador:** Gopher64 v1.2.4 (descargado y verificado por SHA-256).\n> Todos los jugadores de una sala deben usar esta misma versión.\n\n## Novedades\n\n- **Menús originales ampliados, sin menú oculto `[L]`:** todo se configura en las pantallas originales del juego.\n  - **Player Select:** cinco rayitas de CPU (Fácil, Normal, Difícil, Experto, Tryhard).\n  - **Stage Select unificado:** los 10 escenarios originales y una página con los 6 propios, Aleatorio y Rotación, con miniaturas.\n  - **Battle Options:** nueva fila BOMBAS | PODERES | REGLAS (bombas especiales, potenciadores, modalidades, balance y perfiles).\n- **Paneles de empate y fin de partida:** REPETIR RONDA / REVANCHA, cambiar escenario, jugadores y CPU, reglas o volver al menú Battle.\n- **Team Battle 2v2 por el camino original,** con Team Select y el marcador por equipos.\n- **D-pad** en Battle Options y nombres de escenario correctos en el HUD.\n\n## Correcciones\n\n- **Congelamiento intermitente al terminar una ronda en Rotación:** el desmontaje de objetos podía entrar en un bucle cuando el contador de objetos vivos se desincronizaba.\n  - `destroy` y `relink` ya no operan sobre objetos que no están vivos.\n  - El contador se corrige antes del desmontaje.\n  - Hay red de seguridad y recuperación controlada, con telemetría.\n- **Elegir un escenario original** en Stage Select carga exactamente ese escenario.\n\n## Pruebas\n\n- **Automáticas:**\n  - Rust (106, con la ROM legítima local), Vitest (27/27) y TypeScript: PASS.\n  - 12 pruebas que ejecutan el código original del juego en un intérprete MIPS.\n- **Estabilidad local:** 55 min (Rotación ×3, Caos Extremo + Tryhard, Equipos, 16:9 pantalla completa) sin congelamientos.\n- **Online de laboratorio** (2–4 instancias en un PC, con y sin latencia simulada de 60 ms, Team Battle 2v2):\n  - estado idéntico en todas las instancias en el mismo fotograma;\n  - 0 desincronizaciones.\n- **Pendiente:**\n  - partida por Internet entre PCs distintos;\n  - mandos físicos.\n\n## Actualizar desde el launcher\n\nConfiguración → Actualizaciones → **Buscar actualizaciones** → instalar 0.6.0-preview.1.\nSi tienes **0.2.0-preview.4**, cambia antes el canal a **Beta / Preview**. Cierra Gopher64 antes de actualizar.\n\n## Instalación manual\n\n1. Ejecuta `Bomberman64-Online-v0.6.0-preview.1-Setup.exe`.\n   - SmartScreen puede avisar: el instalador no tiene firma Authenticode comercial.\n   - La firma minisign del actualizador sí se verifica.\n2. Se conservan los ajustes, los perfiles de mando y la ruta de la ROM. Usa tu propia ROM legítima de Bomberman 64 (USA).\n\n## Integridad (SHA-256)\n\n- `Bomberman64-Online-v0.6.0-preview.1-Setup.exe` (4 641 132 B): `364436fb0e255ddb4bc948c346490088024fa2346c4bb52af55a655ae5064719`\n- `Bomberman64-Online-v0.6.0-preview.1-Setup.exe.sig` (496 B): `82ad4c0725be6919d455a27b918d293c2d045e3d4644335f04279686dfde2498`\n\n## Limitaciones conocidas\n\n- Sin validación por Internet entre PCs con esta versión.\n- En línea, los menús y el reparto de equipos los maneja el anfitrión (P1).\n- Las opciones del menú principal (gráficos, mandos) siguen en el launcher.",
+          "summary": "Estado: vista previa publicada. Se ofrece como actualización desde el launcher (canales Estable y Beta / Preview).",
+          "assets": [
+            {
+              "name": "Bomberman64-Online-v0.6.0-preview.1-Setup.exe",
+              "kind": "installer",
+              "size": 4641132,
+              "downloadCount": 4,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.1/Bomberman64-Online-v0.6.0-preview.1-Setup.exe",
+              "sha256": "364436fb0e255ddb4bc948c346490088024fa2346c4bb52af55a655ae5064719",
+              "updatedAt": "2026-12-02T23:37:04Z"
+            },
+            {
+              "name": "Bomberman64-Online-v0.6.0-preview.1-Setup.exe.sig",
+              "kind": "signature",
+              "size": 496,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.1/Bomberman64-Online-v0.6.0-preview.1-Setup.exe.sig",
+              "sha256": "82ad4c0725be6919d455a27b918d293c2d045e3d4644335f04279686dfde2498",
+              "updatedAt": "2026-12-02T23:37:03Z"
+            },
+            {
+              "name": "latest.json",
+              "kind": "manifest",
+              "size": 1497,
+              "downloadCount": 7,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.1/latest.json",
+              "sha256": "a3021744bb7827b214a3333ab48996f0804fbe7b7c16d71b827669beca49ba94",
+              "updatedAt": "2026-12-02T23:37:03Z"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "kind": "checksum",
+              "size": 306,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.1/SHA256SUMS.txt",
+              "sha256": "415fbab71846b7ccb5d02b31013ac12826f22a706c9ca3c5996a1327fc0df8f2",
+              "updatedAt": "2026-12-02T23:37:03Z"
+            }
+          ],
+          "installer": {
+            "name": "Bomberman64-Online-v0.6.0-preview.1-Setup.exe",
+            "kind": "installer",
+            "size": 4641132,
+            "downloadCount": 4,
+            "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.1/Bomberman64-Online-v0.6.0-preview.1-Setup.exe",
+            "sha256": "364436fb0e255ddb4bc948c346490088024fa2346c4bb52af55a655ae5064719",
+            "updatedAt": "2026-12-02T23:37:04Z"
+          }
+        },
+        {
+          "tag": "v0.4.0-preview.1",
+          "version": "0.4.0-preview.1",
+          "name": "v0.4.0-preview.1 (Fase 4 - Escenarios, Potenciadores y Ruleta)",
+          "channel": "preview",
+          "prerelease": true,
+          "publishedAt": "2026-12-01T17:03:21Z",
+          "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/tag/v0.4.0-preview.1",
+          "notes": "Fase 4 (enhanced-0.3.0): 2 nuevos escenarios 3D propios (Fortaleza Volcanica y Glaciar Extremo), 3 potenciadores nuevos (Escudo, Anticongelacion, Antigravedad), Ruleta de Arsenal, Torneo multirronda, selector visual de arenas, perfiles inteligentes de rendimiento y optimizacion MIPS.\n\nSHA-256 del instalador: 438e80e95b7ab253c9234cf18f1cb9a4443bc3985f9b48d9383654465b3670f6",
+          "summary": "Fase 4 (enhanced-0.3.0): 2 nuevos escenarios 3D propios (Fortaleza Volcanica y Glaciar Extremo), 3 potenciadores nuevos (Escudo, Anticongelacion, Antigravedad), Ruleta de Arsenal, Torneo multirronda, selector visual de…",
+          "assets": [
+            {
+              "name": "Bomberman64-Online-v0.4.0-preview.1-Setup.exe",
+              "kind": "installer",
+              "size": 4519117,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.4.0-preview.1/Bomberman64-Online-v0.4.0-preview.1-Setup.exe",
+              "sha256": "438e80e95b7ab253c9234cf18f1cb9a4443bc3985f9b48d9383654465b3670f6",
+              "updatedAt": "2026-12-01T17:03:19Z"
+            },
+            {
+              "name": "Bomberman64-Online-v0.4.0-preview.1-Setup.exe.sig",
+              "kind": "signature",
+              "size": 496,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.4.0-preview.1/Bomberman64-Online-v0.4.0-preview.1-Setup.exe.sig",
+              "sha256": "4285443eb24d56589c07cc00d81915b10355331220b32bd0509cb82ca43e38f2",
+              "updatedAt": "2026-12-01T17:03:18Z"
+            },
+            {
+              "name": "latest.json",
+              "kind": "manifest",
+              "size": 1456,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.4.0-preview.1/latest.json",
+              "sha256": "c38589169ad7ea1aa1d59e88fb64042b3284e81d0b45ea92f6978310001d23db",
+              "updatedAt": "2026-12-01T17:03:18Z"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "kind": "checksum",
+              "size": 309,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.4.0-preview.1/SHA256SUMS.txt",
+              "sha256": "0cc8c4c6e0695605bbcb8ee8d7e37ad3b36f676dc2dc4a3a2bef46bf1b069d4a",
+              "updatedAt": "2026-12-01T17:03:18Z"
+            }
+          ],
+          "installer": {
+            "name": "Bomberman64-Online-v0.4.0-preview.1-Setup.exe",
+            "kind": "installer",
+            "size": 4519117,
+            "downloadCount": 3,
+            "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.4.0-preview.1/Bomberman64-Online-v0.4.0-preview.1-Setup.exe",
+            "sha256": "438e80e95b7ab253c9234cf18f1cb9a4443bc3985f9b48d9383654465b3670f6",
+            "updatedAt": "2026-12-01T17:03:19Z"
+          }
+        },
+        {
+          "tag": "v0.3.0-preview.2",
+          "version": "0.3.0-preview.2",
+          "name": "v0.3.0-preview.2 (Fase 3D — Battle Mejorado, Bomba de Rebote y Perfiles)",
+          "channel": "preview",
+          "prerelease": true,
+          "publishedAt": "2026-12-01T14:22:25Z",
+          "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/tag/v0.3.0-preview.2",
+          "notes": "Fase 3D (enhanced-0.2.0): Bomba de Rebote completa, 6 bombas auditadas con identidad visual 3D mejorada, 4 modos de obtencion, balance determinista, CPU Tryhard v2, perfiles de partida, diagnostico battle_enhanced.json y UI reorganizada.\n\nSHA-256 del instalador: 564d51bc76523f8e1acd3414a7db6f02c21dac1772651bca6f87f9938bbd24c6",
+          "summary": "Fase 3D (enhanced-0.2.0): Bomba de Rebote completa, 6 bombas auditadas con identidad visual 3D mejorada, 4 modos de obtencion, balance determinista, CPU Tryhard v2, perfiles de partida, diagnostico battleenhanced.json y…",
+          "assets": [
+            {
+              "name": "Bomberman64-Online-v0.3.0-preview.2-Setup.exe",
+              "kind": "installer",
+              "size": 4433666,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.3.0-preview.2/Bomberman64-Online-v0.3.0-preview.2-Setup.exe",
+              "sha256": "564d51bc76523f8e1acd3414a7db6f02c21dac1772651bca6f87f9938bbd24c6",
+              "updatedAt": "2026-12-01T14:22:21Z"
+            },
+            {
+              "name": "Bomberman64-Online-v0.3.0-preview.2-Setup.exe.sig",
+              "kind": "signature",
+              "size": 496,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.3.0-preview.2/Bomberman64-Online-v0.3.0-preview.2-Setup.exe.sig",
+              "sha256": "04a6559d5c7fcd20d0cb25fb97e93d47f313d967adaf603fd0da7ad1a40306e2",
+              "updatedAt": "2026-12-01T14:22:20Z"
+            },
+            {
+              "name": "latest.json",
+              "kind": "manifest",
+              "size": 1409,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.3.0-preview.2/latest.json",
+              "sha256": "82d95ca1844728f97b801778f0d00f0e831b7ff5b6f8f5a047cf59d98dfb3c5b",
+              "updatedAt": "2026-12-01T14:22:23Z"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "kind": "checksum",
+              "size": 309,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.3.0-preview.2/SHA256SUMS.txt",
+              "sha256": "ebef6e69d562d041faf3d6c314a6c8f57a3c3bb5dd7cbd208c7a7d568dfccd77",
+              "updatedAt": "2026-12-01T14:22:20Z"
+            }
+          ],
+          "installer": {
+            "name": "Bomberman64-Online-v0.3.0-preview.2-Setup.exe",
+            "kind": "installer",
+            "size": 4433666,
+            "downloadCount": 3,
+            "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.3.0-preview.2/Bomberman64-Online-v0.3.0-preview.2-Setup.exe",
+            "sha256": "564d51bc76523f8e1acd3414a7db6f02c21dac1772651bca6f87f9938bbd24c6",
+            "updatedAt": "2026-12-01T14:22:21Z"
+          }
+        },
+        {
+          "tag": "v0.3.0-preview.1",
+          "version": "0.3.0-preview.1",
+          "name": "v0.3.0-preview.1 (Fase 3C: Battle Mejorado, CPU Tryhard, 5 nuevas bombas y Panorámico 3P/4P)",
+          "channel": "preview",
+          "prerelease": true,
+          "publishedAt": "2026-12-01T10:44:17Z",
+          "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/tag/v0.3.0-preview.1",
+          "notes": "Fase 3C (0.3.0-preview.1): Battle Mejorado real con parche MIPS reversible y CIC-6102 CRC, 5 dificultades de CPU (Facil..Tryhard) por plaza, 5 bombas nuevas (Electrica, Perforante, Hielo, Racimo, Gravedad), panoramico 16:9 HD validado en 3P/4P y avisos automaticos de shaders.\n\nSHA-256 del instalador: 0744c2122440cd9dbc952641df8e591a90a0123678ed90d206ddf4fde96c8ff6",
+          "summary": "Fase 3C (0.3.0-preview.1): Battle Mejorado real con parche MIPS reversible y CIC-6102 CRC, 5 dificultades de CPU (Facil..Tryhard) por plaza, 5 bombas nuevas (Electrica, Perforante, Hielo, Racimo, Gravedad), panoramico…",
+          "assets": [
+            {
+              "name": "Bomberman64-Online-v0.3.0-preview.1-Setup.exe",
+              "kind": "installer",
+              "size": 4428037,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.3.0-preview.1/Bomberman64-Online-v0.3.0-preview.1-Setup.exe",
+              "sha256": "0744c2122440cd9dbc952641df8e591a90a0123678ed90d206ddf4fde96c8ff6",
+              "updatedAt": "2026-12-01T10:44:15Z"
+            },
+            {
+              "name": "Bomberman64-Online-v0.3.0-preview.1-Setup.exe.sig",
+              "kind": "signature",
+              "size": 496,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.3.0-preview.1/Bomberman64-Online-v0.3.0-preview.1-Setup.exe.sig",
+              "sha256": "0833d3a267bd7ed590df0327c41a2fee6c56a90d361251de4edd03e24ad1798f",
+              "updatedAt": "2026-12-01T10:44:14Z"
+            },
+            {
+              "name": "latest.json",
+              "kind": "manifest",
+              "size": 1448,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.3.0-preview.1/latest.json",
+              "sha256": "9bdef858bf65fc90ba0a91661d5c62cf6a56e66f39ce14ba8c00839ac664f35b",
+              "updatedAt": "2026-12-01T10:44:13Z"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "kind": "checksum",
+              "size": 309,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.3.0-preview.1/SHA256SUMS.txt",
+              "sha256": "45e652e8eff867dba998202c6326c928362e8e2a34511a0084c93b46d4a9b5d8",
+              "updatedAt": "2026-12-01T10:44:14Z"
+            }
+          ],
+          "installer": {
+            "name": "Bomberman64-Online-v0.3.0-preview.1-Setup.exe",
+            "kind": "installer",
+            "size": 4428037,
+            "downloadCount": 3,
+            "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.3.0-preview.1/Bomberman64-Online-v0.3.0-preview.1-Setup.exe",
+            "sha256": "0744c2122440cd9dbc952641df8e591a90a0123678ed90d206ddf4fde96c8ff6",
+            "updatedAt": "2026-12-01T10:44:15Z"
+          }
+        },
+        {
+          "tag": "v0.2.0-preview.5",
+          "version": "0.2.0-preview.5",
+          "name": "v0.2.0-preview.5 (Hotfix Fase 3A/3B: netplay, shaders, mandos, HD y actualizador)",
+          "channel": "preview",
+          "prerelease": true,
+          "publishedAt": "2026-12-01T05:02:18Z",
+          "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/tag/v0.2.0-preview.5",
+          "notes": "Fase 3A/3B: optimizacion de netplay (latencia inteligente + delay individual + ruta Tailscale), precalentamiento de shaders y fix single-threaded RDP, correccion de mandos SDL/XInput, perfiles graficos 1x/2x/4x/8x independientes, panoramico 16:9 sincronizado (Experimental), telemetria real y actualizador corregido para previews.\n\nSHA-256 del instalador: 8501042afb24c6c0ab4fd1f08b22bd4e2701ce13a997edf8d0e1bab516a23156",
+          "summary": "Fase 3A/3B: optimizacion de netplay (latencia inteligente + delay individual + ruta Tailscale), precalentamiento de shaders y fix single-threaded RDP, correccion de mandos SDL/XInput, perfiles graficos 1x/2x/4x/8x…",
+          "assets": [
+            {
+              "name": "Bomberman64-Online-v0.2.0-preview.5-Setup.exe",
+              "kind": "installer",
+              "size": 4377991,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.2.0-preview.5/Bomberman64-Online-v0.2.0-preview.5-Setup.exe",
+              "sha256": "8501042afb24c6c0ab4fd1f08b22bd4e2701ce13a997edf8d0e1bab516a23156",
+              "updatedAt": "2026-12-01T04:46:44Z"
+            },
+            {
+              "name": "Bomberman64-Online-v0.2.0-preview.5-Setup.exe.sig",
+              "kind": "signature",
+              "size": 496,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.2.0-preview.5/Bomberman64-Online-v0.2.0-preview.5-Setup.exe.sig",
+              "sha256": "2a468d53a8be70b591540c6f276e8b921d1a5f16a9fc6b8e5e335f539a1545f4",
+              "updatedAt": "2026-12-01T04:46:43Z"
+            },
+            {
+              "name": "latest.json",
+              "kind": "manifest",
+              "size": 1497,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.2.0-preview.5/latest.json",
+              "sha256": "c76f0cf62055e9bf2ed7184b16782999cc81b99d07d7f5cb164b8fac8e6bb882",
+              "updatedAt": "2026-12-01T04:46:43Z"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "kind": "checksum",
+              "size": 309,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.2.0-preview.5/SHA256SUMS.txt",
+              "sha256": "1901d8575ab166ae3912d48f270e250a40026477c3dd569d292780a4ab746ce0",
+              "updatedAt": "2026-12-01T04:46:43Z"
+            }
+          ],
+          "installer": {
+            "name": "Bomberman64-Online-v0.2.0-preview.5-Setup.exe",
+            "kind": "installer",
+            "size": 4377991,
+            "downloadCount": 3,
+            "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.2.0-preview.5/Bomberman64-Online-v0.2.0-preview.5-Setup.exe",
+            "sha256": "8501042afb24c6c0ab4fd1f08b22bd4e2701ce13a997edf8d0e1bab516a23156",
+            "updatedAt": "2026-12-01T04:46:44Z"
+          }
+        },
+        {
+          "tag": "v0.2.0-preview.4",
+          "version": "0.2.0-preview.4",
+          "name": "v0.2.0-preview.4 (hotfix conexión entre amigos)",
+          "channel": "preview",
+          "prerelease": false,
+          "publishedAt": "2026-12-01T03:12:54Z",
+          "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/tag/v0.2.0-preview.4",
+          "notes": "Hotfix: invitaciones BM64:// con la IP de Tailscale del anfitrión, servidor automático al crear la sala, pasos de conexión reales al unirse y emulador Gopher64 autoinstalado (descarga oficial + SHA-256). No incluye ROM: cada jugador aporta la suya.\n\nSHA-256 del instalador: 2c9ea6df828409b17bbd425b699c77d2393ebf7b3d693b5e8df313f463a96187",
+          "summary": "Hotfix: invitaciones BM64:// con la IP de Tailscale del anfitrión, servidor automático al crear la sala, pasos de conexión reales al unirse y emulador Gopher64 autoinstalado (descarga oficial + SHA-256). No incluye ROM:…",
+          "assets": [
+            {
+              "name": "Bomberman64-Online-v0.2.0-preview.4-Setup.exe",
+              "kind": "installer",
+              "size": 4246795,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.2.0-preview.4/Bomberman64-Online-v0.2.0-preview.4-Setup.exe",
+              "sha256": "2c9ea6df828409b17bbd425b699c77d2393ebf7b3d693b5e8df313f463a96187",
+              "updatedAt": "2026-12-01T03:12:53Z"
+            },
+            {
+              "name": "Bomberman64-Online-v0.2.0-preview.4-Setup.exe.sig",
+              "kind": "signature",
+              "size": 496,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.2.0-preview.4/Bomberman64-Online-v0.2.0-preview.4-Setup.exe.sig",
+              "sha256": "74ba7bc29b57008cc51e2939207491a32973cf2638b5b996e4ee357946c8ec05",
+              "updatedAt": "2026-12-01T03:12:52Z"
+            },
+            {
+              "name": "latest.json",
+              "kind": "manifest",
+              "size": 1064,
+              "downloadCount": 25,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.2.0-preview.4/latest.json",
+              "sha256": "86b27eeb24a0319f09355bdfc1908d9bae038d92f463b3c73ddcc105602e15a9",
+              "updatedAt": "2026-12-01T03:12:52Z"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "kind": "checksum",
+              "size": 309,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.2.0-preview.4/SHA256SUMS.txt",
+              "sha256": "21c93d05193c87a909c8e0056b02808e1ab2aae2dc103319432e31b1f6374e74",
+              "updatedAt": "2026-12-01T03:12:52Z"
+            }
+          ],
+          "installer": {
+            "name": "Bomberman64-Online-v0.2.0-preview.4-Setup.exe",
+            "kind": "installer",
+            "size": 4246795,
+            "downloadCount": 2,
+            "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.2.0-preview.4/Bomberman64-Online-v0.2.0-preview.4-Setup.exe",
+            "sha256": "2c9ea6df828409b17bbd425b699c77d2393ebf7b3d693b5e8df313f463a96187",
+            "updatedAt": "2026-12-01T03:12:53Z"
+          }
+        }
+      ]
+    },
+    "bmfmo": {
+      "repo": "SC-Sergio/BMFMO-Online-Releases",
+      "ok": true,
+      "attemptedAt": "2026-12-04T00:08:30.573Z",
+      "syncedAt": "2026-12-04T00:08:30.573Z",
+      "stale": false,
+      "error": null,
+      "assetsPublished": true,
+      "releases": [
+        {
+          "tag": "v0.3.8-rc",
+          "version": "0.3.8-rc",
+          "name": "BMFMO Online 0.3.8 RC",
+          "channel": "rc",
+          "prerelease": true,
+          "publishedAt": "2026-12-01T07:01:58Z",
+          "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/tag/v0.3.8-rc",
+          "notes": "```text\nBIKER MICE FROM MARS ONLINE — 0.3.8 RC EXPERIMENTAL «MOTO RATONES ONLINE: CADA UNO VE SU MOTO» (2026-12-01)\n0.3.8 RC EXPERIMENTAL — CORRIGE LA TERCERA PRUEBA CON TRES EQUIPOS (30-11)\n=========================================================================\n\nCÁMARA: CADA JUGADOR VE SU PROPIA MOTO\n- En la cuenta atrás, los invitados veían la moto de P1 y a veces la suya quedaba fuera de la pantalla. El juego\n  original acerca la cámara a P1 antes de la salida (y espera a que llegue); ahora, durante la cuenta atrás, la\n  cámara de P2 y P3 se desliza hasta SU moto antes de la salida.\n- En carrera, la cámara de los invitados subía y bajaba con los saltos y rampas de P1 (y temblaba con los golpes\n  de P1): usaba la altura y el temblor de P1. Ahora usa los del propio jugador. Ya no se conduce «a ciegas».\n- Si alguien se desconecta y vuelve, Netplay envía el juego del anfitrión a todos: la cámara vuelve a tu moto en\n  menos de un segundo y el HUD se redibuja completo con TUS datos.\n\nHUD: VIDA, OBJETO Y MUNICIÓN DE P2 Y P3\n- Al empezar cada carrera, el HUD de P2 no dibujaba el marco del objeto, la barra de vida ni la munición (y el de\n  P3 dependía del azar). Ahora los tres ven su HUD completo desde la salida.\n\nTIENDA\n- «PRESS RACE WHEN DONE» ya no queda pegado a «P1 READY · P2 READY · P3 SHOP»: hay una línea de separación.\n- En la pantalla de compra, el nombre/precio del artículo de OTRO jugador (por ejemplo «SHOOTING STAR 1» o «V8»)\n  podía aparecer encima del panel. Ya no: cada uno ve solo su compra. Precios, dinero y mejoras no cambian.\n\nSINCRONIZACIÓN Y DIAGNÓSTICO\n- El aviso «Desincronización detectada» podía ser FALSO en sesiones largas (más de ~18 minutos) si un jugador\n  dejaba de enviar datos (por ejemplo al desconectarse): se comparaban momentos distintos del juego. Corregido.\n- Una desincronización REAL se sigue detectando igual, y ahora queda en el historial aunque luego vuelva el verde\n  («Sincronización verificada · hubo 1 aviso de desincronización»), con el jugador y el momento.\n- El diagnóstico muestra la «Cámara observada»: qué corredor está siguiendo de verdad tu cámara, medido en el juego.\n\nCOMPATIBILIDAD\n- Nueva ROM parcheada (CRC32 C4CA4B39) y nuevo núcleo (1.63 5a40cd5-bmfmo5): los TRES debéis tener 0.3.8\n  (botón «Actualizar ahora»). Tu configuración, controles, nombre y copia del juego se conservan.\n- Sigue pendiente la prueba real con tres computadores.\n```\n\n---\n**Proyecto de aficionados experimental, gratuito y NO oficial.** Sin afiliación con los titulares de *Biker Mice from\nMars*. **No incluye el juego**: cada jugador necesita su propia copia legítima (edición USA); el parche se aplica en su\nPC. Sin ROMs, ROMs parcheadas ni partidas guardadas.\n\n- **Primera instalación**: descarga `BMFMO-Online-Setup-v0.3.8-rc.exe` y comprueba su SHA-256 con `SHA256SUMS-v0.3.8-rc.txt`. El instalador NO tiene\n  firma Authenticode (SmartScreen puede avisar).\n- **Actualizaciones**: desde 0.3.5 RC el lanzador avisa solo («Nueva versión disponible» → «Actualizar ahora») y\n  verifica la firma Ed25519 del manifiesto y el SHA-256 antes de instalar. No hace falta cuenta de GitHub.\n- Guías: `GUIA_ACTUALIZACIONES_BMFMO.txt`, `GUIA_PRUEBA_TRES_EQUIPOS.txt`. Licencias y fuentes de terceros:\n  `BMFMO-Online-Licencias-y-Fuentes-v0.3.8-rc.zip`, `RetroArch-1.22.2-source.tar.gz` (GPLv3).\n- SHA-256 del instalador: `0da1bca01b1ac1c7d91a07a7e57de2cee0135e62a0fd8f1dc4f964ca1308b0e6`",
+          "summary": "En la cuenta atrás, los invitados veían la moto de P1 y a veces la suya quedaba fuera de la pantalla. El juego",
+          "assets": [
+            {
+              "name": "BMFMO-Online-Licencias-y-Fuentes-v0.3.8-rc.zip",
+              "kind": "license",
+              "size": 61656,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.8-rc/BMFMO-Online-Licencias-y-Fuentes-v0.3.8-rc.zip",
+              "sha256": "40a459c517fc58488e25423d15f0ca0628bbe931244488ec1e352323d8954dc5",
+              "updatedAt": "2026-12-01T07:01:46Z"
+            },
+            {
+              "name": "BMFMO-Online-Setup-v0.3.8-rc.exe",
+              "kind": "installer",
+              "size": 65943665,
+              "downloadCount": 6,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.8-rc/BMFMO-Online-Setup-v0.3.8-rc.exe",
+              "sha256": "0da1bca01b1ac1c7d91a07a7e57de2cee0135e62a0fd8f1dc4f964ca1308b0e6",
+              "updatedAt": "2026-12-01T07:01:54Z"
+            },
+            {
+              "name": "bmfmo-update-manifest.json",
+              "kind": "manifest",
+              "size": 3508,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.8-rc/bmfmo-update-manifest.json",
+              "sha256": "903fd2719479cb5452441e4a2198208922a0621bc8270e5bc175c3fafae6fa03",
+              "updatedAt": "2026-12-01T07:01:46Z"
+            },
+            {
+              "name": "bmfmo-update-manifest.json.sig",
+              "kind": "signature",
+              "size": 206,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.8-rc/bmfmo-update-manifest.json.sig",
+              "sha256": "7d1725734a678ab256e407c4b76843c01b5eb424ceb3329e1dbc7cea2e6e9b8f",
+              "updatedAt": "2026-12-01T07:01:46Z"
+            },
+            {
+              "name": "GUIA_ACTUALIZACIONES_BMFMO.txt",
+              "kind": "doc",
+              "size": 4021,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.8-rc/GUIA_ACTUALIZACIONES_BMFMO.txt",
+              "sha256": "54d698f06e3189d261f84ee995f3f9079444753c7f71c4be93cd376b3837489d",
+              "updatedAt": "2026-12-01T07:01:46Z"
+            },
+            {
+              "name": "GUIA_PRUEBA_TRES_EQUIPOS.txt",
+              "kind": "doc",
+              "size": 12902,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.8-rc/GUIA_PRUEBA_TRES_EQUIPOS.txt",
+              "sha256": "a94a1621f9cf6ed0d87e88daef6bb12ba3d78b7ac3e5de09eff6476494fb528f",
+              "updatedAt": "2026-12-01T07:01:46Z"
+            },
+            {
+              "name": "NOTAS_DE_VERSION-v0.3.8-rc.txt",
+              "kind": "doc",
+              "size": 2508,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.8-rc/NOTAS_DE_VERSION-v0.3.8-rc.txt",
+              "sha256": "71dde218397d3b8dca0632a090abe164b43a4c74da3d483f5d70e90fa22ca9c7",
+              "updatedAt": "2026-12-01T07:01:46Z"
+            },
+            {
+              "name": "RetroArch-1.22.2-source.tar.gz",
+              "kind": "source",
+              "size": 71629881,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.8-rc/RetroArch-1.22.2-source.tar.gz",
+              "sha256": "245ef18c8fa8fbd9fbb5eb25cf43e17c6aace2f95c1ed99873cbd794012bb232",
+              "updatedAt": "2026-12-01T07:01:53Z"
+            },
+            {
+              "name": "SHA256SUMS-v0.3.8-rc.txt",
+              "kind": "checksum",
+              "size": 796,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.8-rc/SHA256SUMS-v0.3.8-rc.txt",
+              "sha256": "94057fc33cb068d1f3bf65de2ef8b44aa782178bf350b3c1662ae4e6f1b55f80",
+              "updatedAt": "2026-12-01T07:01:47Z"
+            }
+          ],
+          "installer": {
+            "name": "BMFMO-Online-Setup-v0.3.8-rc.exe",
+            "kind": "installer",
+            "size": 65943665,
+            "downloadCount": 6,
+            "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.8-rc/BMFMO-Online-Setup-v0.3.8-rc.exe",
+            "sha256": "0da1bca01b1ac1c7d91a07a7e57de2cee0135e62a0fd8f1dc4f964ca1308b0e6",
+            "updatedAt": "2026-12-01T07:01:54Z"
+          }
+        },
+        {
+          "tag": "v0.3.7-rc",
+          "version": "0.3.7-rc",
+          "name": "BMFMO Online 0.3.7 RC",
+          "channel": "rc",
+          "prerelease": true,
+          "publishedAt": "2026-11-30T21:51:38Z",
+          "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/tag/v0.3.7-rc",
+          "notes": "```text\nBIKER MICE FROM MARS ONLINE — 0.3.7 RC EXPERIMENTAL «MOTO RATONES ONLINE» (2026-11-30)\n0.3.7 RC EXPERIMENTAL — SOLO CAMBIA EL LANZADOR (EL JUEGO ES IGUAL A 0.3.6)\n==========================================================================\n\nNUEVO NOMBRE Y NUEVA IMAGEN: MOTO RATONES ONLINE\n- El lanzador se presenta ahora como «Moto Ratones Online»: logotipo nuevo (la rueda de moto con orejas de\n  ratón y el rayo), barra lateral, pantalla de carga, Acerca de, asistente y título de la ventana.\n- Portada renovada: «MOTO RATONES ONLINE» en grande, un planeta rojo de fondo, estelas de velocidad y una franja\n  de bandera a cuadros. Todo el arte es original del proyecto.\n- El programa sigue llamándose BMFMO-Online.exe por dentro y se instala en la misma carpeta: tu configuración,\n  tus controles, tu nombre y tu copia del juego se conservan.\n\nACTUALIZACIONES SIEMPRE A LA VISTA\n- En Inicio hay una tarjeta «Actualizaciones» con tu versión instalada, la última disponible, el estado\n  («Al día» o «¡Nueva versión!») y los botones «Buscar actualizaciones», «Actualizar ahora» y «Ver detalles».\n- Abajo en la barra lateral, un acceso fijo muestra tu versión y el estado («Al día» o «Actualizar a …»); la\n  entrada «Actualizaciones» del menú sigue en su sitio.\n- Si vienes de la 0.2.0: esa versión no tenía actualizador. Instala esta 0.3.7 una sola vez a mano; a partir de\n  aquí las nuevas versiones llegan con «Actualizar ahora».\n\nEL JUEGO NO CAMBIA\n- Misma ROM parcheada (CRC32 FF5C4A04), mismo núcleo (1.63 5a40cd5-bmfmo4), mismo Netplay y mismo protocolo de\n  sala que 0.3.6. La sala exige la MISMA versión a todos: actualizad todos a 0.3.7 con «Actualizar ahora».\n- Sigue pendiente la prueba real con tres computadores.\n```\n\n---\n**Proyecto de aficionados experimental, gratuito y NO oficial.** Sin afiliación con los titulares de *Biker Mice from\nMars*. **No incluye el juego**: cada jugador necesita su propia copia legítima (edición USA); el parche se aplica en su\nPC. Sin ROMs, ROMs parcheadas ni partidas guardadas.\n\n- **Primera instalación**: descarga `BMFMO-Online-Setup-v0.3.7-rc.exe` y comprueba su SHA-256 con `SHA256SUMS-v0.3.7-rc.txt`. El instalador NO tiene\n  firma Authenticode (SmartScreen puede avisar).\n- **Actualizaciones**: desde 0.3.5 RC el lanzador avisa solo («Nueva versión disponible» → «Actualizar ahora») y\n  verifica la firma Ed25519 del manifiesto y el SHA-256 antes de instalar. No hace falta cuenta de GitHub.\n- Guías: `GUIA_ACTUALIZACIONES_BMFMO.txt`, `GUIA_PRUEBA_TRES_EQUIPOS.txt`. Licencias y fuentes de terceros:\n  `BMFMO-Online-Licencias-y-Fuentes-v0.3.7-rc.zip`, `RetroArch-1.22.2-source.tar.gz` (GPLv3).\n- SHA-256 del instalador: `db2d2a1023647c69edc886f300836b59a0183d6554ca397aa883e9f465b72a79`",
+          "summary": "El lanzador se presenta ahora como «Moto Ratones Online»: logotipo nuevo (la rueda de moto con orejas de",
+          "assets": [
+            {
+              "name": "BMFMO-Online-Licencias-y-Fuentes-v0.3.7-rc.zip",
+              "kind": "license",
+              "size": 59682,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.7-rc/BMFMO-Online-Licencias-y-Fuentes-v0.3.7-rc.zip",
+              "sha256": "26bb7034d26308f2486e54ecb8234f65ecb7013b00b22ecfd160ccc1183d697a",
+              "updatedAt": "2026-11-30T21:51:28Z"
+            },
+            {
+              "name": "BMFMO-Online-Setup-v0.3.7-rc.exe",
+              "kind": "installer",
+              "size": 65932318,
+              "downloadCount": 4,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.7-rc/BMFMO-Online-Setup-v0.3.7-rc.exe",
+              "sha256": "db2d2a1023647c69edc886f300836b59a0183d6554ca397aa883e9f465b72a79",
+              "updatedAt": "2026-11-30T21:51:34Z"
+            },
+            {
+              "name": "bmfmo-update-manifest.json",
+              "kind": "manifest",
+              "size": 2790,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.7-rc/bmfmo-update-manifest.json",
+              "sha256": "358737e8d91bcacfa29f45dc8aeeb0f0d7bbb447509afc301bd0d418ba3332a8",
+              "updatedAt": "2026-11-30T21:51:28Z"
+            },
+            {
+              "name": "bmfmo-update-manifest.json.sig",
+              "kind": "signature",
+              "size": 206,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.7-rc/bmfmo-update-manifest.json.sig",
+              "sha256": "b3d29ac8933fcb7626db29e948138bdd82d7bc858e545677a6dd9de58fad0507",
+              "updatedAt": "2026-11-30T21:51:28Z"
+            },
+            {
+              "name": "GUIA_ACTUALIZACIONES_BMFMO.txt",
+              "kind": "doc",
+              "size": 4021,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.7-rc/GUIA_ACTUALIZACIONES_BMFMO.txt",
+              "sha256": "54d698f06e3189d261f84ee995f3f9079444753c7f71c4be93cd376b3837489d",
+              "updatedAt": "2026-11-30T21:51:29Z"
+            },
+            {
+              "name": "GUIA_PRUEBA_TRES_EQUIPOS.txt",
+              "kind": "doc",
+              "size": 11143,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.7-rc/GUIA_PRUEBA_TRES_EQUIPOS.txt",
+              "sha256": "ab0b5ecfe7f496f31350ebbf7388b29b1cdec6be1f53f146e4d7c3a7afadbe80",
+              "updatedAt": "2026-11-30T21:51:29Z"
+            },
+            {
+              "name": "NOTAS_DE_VERSION-v0.3.7-rc.txt",
+              "kind": "doc",
+              "size": 1798,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.7-rc/NOTAS_DE_VERSION-v0.3.7-rc.txt",
+              "sha256": "73528339298ac446a390a38d92f8585fd7b31019a3d771d60550a84c77d490d4",
+              "updatedAt": "2026-11-30T21:51:29Z"
+            },
+            {
+              "name": "RetroArch-1.22.2-source.tar.gz",
+              "kind": "source",
+              "size": 71629881,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.7-rc/RetroArch-1.22.2-source.tar.gz",
+              "sha256": "245ef18c8fa8fbd9fbb5eb25cf43e17c6aace2f95c1ed99873cbd794012bb232",
+              "updatedAt": "2026-11-30T21:51:34Z"
+            },
+            {
+              "name": "SHA256SUMS-v0.3.7-rc.txt",
+              "kind": "checksum",
+              "size": 796,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.7-rc/SHA256SUMS-v0.3.7-rc.txt",
+              "sha256": "1ced18c142c6735b04d66f266629b7dcf59aa112f098de122d7a5eb4ac28645a",
+              "updatedAt": "2026-11-30T21:51:29Z"
+            }
+          ],
+          "installer": {
+            "name": "BMFMO-Online-Setup-v0.3.7-rc.exe",
+            "kind": "installer",
+            "size": 65932318,
+            "downloadCount": 4,
+            "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.7-rc/BMFMO-Online-Setup-v0.3.7-rc.exe",
+            "sha256": "db2d2a1023647c69edc886f300836b59a0183d6554ca397aa883e9f465b72a79",
+            "updatedAt": "2026-11-30T21:51:34Z"
+          }
+        },
+        {
+          "tag": "v0.3.6-rc",
+          "version": "0.3.6-rc",
+          "name": "BMFMO Online 0.3.6 RC — Identidad P1/P2/P3, controles y nombres (experimental)",
+          "channel": "rc",
+          "prerelease": true,
+          "publishedAt": "2026-11-30T05:53:24Z",
+          "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/tag/v0.3.6-rc",
+          "notes": "```text\nBIKER MICE FROM MARS ONLINE — 0.3.6 RC EXPERIMENTAL «CADA UNO CONTROLA SU PROPIO CORREDOR» (2026-11-30)\n0.3.6 RC EXPERIMENTAL — PENDIENTE DE VALIDACIÓN CON TRES EQUIPOS\n=================================================================\n\nCORRIGE LA PRUEBA DEL 29-11 (P2 Y P3 CRUZADOS)\n- Causa encontrada: RetroArch daba el puesto de jugador 2/3 según QUIÉN ABRÍA ANTES el juego, no según el\n  puesto de la sala. Si P3 entraba primero, el mando de P2 movía a P3 y al revés (con la cámara del otro).\n- Ahora cada equipo pide a RetroArch EXACTAMENTE el mando de su puesto (P1, P2 o P3). El orden de entrada ya\n  no importa (probado con 3 RetroArch: P2 primero, P3 primero, a la vez, P2 tarde, reconexiones).\n- La sala COMPRUEBA antes de jugar que el juego de cada uno recibió su puesto («mando Netplay P2 ✓»). Si algo no\n  coincide, muestra «ERROR CRÍTICO — EL DISPOSITIVO ASIGNADO NO CORRESPONDE A TU PUESTO», cierra los tres\n  juegos solo y podéis volver a iniciar sin cerrar nada a mano.\n- El anfitrión abre su juego primero y los invitados entran cuando ya está escuchando (sin esperas fijas).\n- Un invitado que pierde la conexión puede pulsar «Reconectar mi juego» y vuelve con su mismo puesto.\n\nSIN PAUSAS NI REINICIOS ACCIDENTALES (MODO 3 JUGADORES)\n- El error «Netplay core reset out of order!» lo provoca un reinicio del juego del ANFITRIÓN. En RetroArch la\n  tecla H reiniciaba el juego, la I pasaba a espectador, R rebobinaba, F4 cargaba estados… sin avisar. En 3P\n  ahora solo quedan F1 (menú) y Esc (salir); el botón Guide/Home del mando ya no abre el menú.\n- Nadie puede pausar la partida de los tres (antes, abrir el menú pausaba a todos).\n\nCONTROLES\n- Nueva sección Controles mejorada: detectar mandos, elegir el tuyo, probar botones en tiempo real, asignar\n  botones del mando, stick izquierdo como cruceta, zona muerta, «Solo mando», «Solo teclado» o «Mando y\n  teclado» (los dos mueven a TU jugador). Tus controles anteriores se conservan.\n\nNOMBRES\n- «Nombre del jugador» en Jugar (2–20 caracteres). Tus amigos te ven así en la sala, en RetroArch\n  («P2 Psickerito») y en el indicador sobre el juego. Ya no aparecéis todos como «Jugador».\n- Los nombres DENTRO de las pantallas del juego (selector, tienda, resultados) todavía no: llegarán en una\n  versión posterior.\n\nDIAGNÓSTICO\n- El informe muestra tu puesto de sala frente al mando Netplay que recibiste, la cadena de entrada, tu mando y\n  perfil de botones, pausas/reinicios vistos y, en los invitados, la ruta Tailscale al anfitrión (directa o\n  DERP, RTT y jitter) y los puertos.\n\nEL JUEGO NO CAMBIA\n- Misma ROM parcheada (CRC32 FF5C4A04) y mismo núcleo (1.63 5a40cd5-bmfmo4) que 0.3.4/0.3.5. La sala exige la\n  MISMA versión a los tres: actualizad todos a 0.3.6 con «Actualizar ahora».\n\nLIMITACIONES CONOCIDAS\n- NO probado todavía entre tres computadores ni con vuestros mandos físicos (Xbox 360, 8BitDo): es lo que\n  hay que comprobar en la próxima prueba (ver GUIA_PRUEBA_TRES_EQUIPOS.txt).\n- El instalador no tiene firma Authenticode (SmartScreen puede avisar si lo instaláis a mano).\n- 4 a 6 jugadores: no disponible. Proyecto de aficionados, gratuito y NO oficial; no incluye el juego.\n```\n\n---\n**Proyecto de aficionados experimental, gratuito y NO oficial.** Sin afiliación con los titulares de *Biker Mice from\nMars*. **No incluye el juego**: cada jugador necesita su propia copia legítima (edición USA); el parche se aplica en su\nPC. Sin ROMs, ROMs parcheadas ni partidas guardadas.\n\n- **Primera instalación**: descarga `BMFMO-Online-Setup-v0.3.6-rc.exe` y comprueba su SHA-256 con `SHA256SUMS-v0.3.6-rc.txt`. El instalador NO tiene\n  firma Authenticode (SmartScreen puede avisar).\n- **Actualizaciones**: desde 0.3.5 RC el lanzador avisa solo («Nueva versión disponible» → «Actualizar ahora») y\n  verifica la firma Ed25519 del manifiesto y el SHA-256 antes de instalar. No hace falta cuenta de GitHub.\n- Guías: `GUIA_ACTUALIZACIONES_BMFMO.txt`, `GUIA_PRUEBA_TRES_EQUIPOS.txt`. Licencias y fuentes de terceros:\n  `BMFMO-Online-Licencias-y-Fuentes-v0.3.6-rc.zip`, `RetroArch-1.22.2-source.tar.gz` (GPLv3).\n- SHA-256 del instalador: `00e261fb442e7b7c716c74734e95325d9daef8253ac52f3dd4bbec7c6e2768a4`",
+          "summary": "Causa encontrada: RetroArch daba el puesto de jugador 2/3 según QUIÉN ABRÍA ANTES el juego, no según el",
+          "assets": [
+            {
+              "name": "BMFMO-Online-Licencias-y-Fuentes-v0.3.6-rc.zip",
+              "kind": "license",
+              "size": 59682,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.6-rc/BMFMO-Online-Licencias-y-Fuentes-v0.3.6-rc.zip",
+              "sha256": "2b444ab0fc993a828c87fb49052a0b1bc6670ed76edc86bde4259da1489c6422",
+              "updatedAt": "2026-11-30T05:53:13Z"
+            },
+            {
+              "name": "BMFMO-Online-Setup-v0.3.6-rc.exe",
+              "kind": "installer",
+              "size": 65896346,
+              "downloadCount": 5,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.6-rc/BMFMO-Online-Setup-v0.3.6-rc.exe",
+              "sha256": "00e261fb442e7b7c716c74734e95325d9daef8253ac52f3dd4bbec7c6e2768a4",
+              "updatedAt": "2026-11-30T05:53:21Z"
+            },
+            {
+              "name": "bmfmo-update-manifest.json",
+              "kind": "manifest",
+              "size": 4269,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.6-rc/bmfmo-update-manifest.json",
+              "sha256": "7f80d7b91177fde0e57d99314b9eb03b837e2fe8752726ff72a0b59b2beed417",
+              "updatedAt": "2026-11-30T05:53:13Z"
+            },
+            {
+              "name": "bmfmo-update-manifest.json.sig",
+              "kind": "signature",
+              "size": 206,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.6-rc/bmfmo-update-manifest.json.sig",
+              "sha256": "9ab8665de071e14286d3c2745b95f302de640360b6883fc65312bca2294883e9",
+              "updatedAt": "2026-11-30T05:53:13Z"
+            },
+            {
+              "name": "GUIA_ACTUALIZACIONES_BMFMO.txt",
+              "kind": "doc",
+              "size": 4021,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.6-rc/GUIA_ACTUALIZACIONES_BMFMO.txt",
+              "sha256": "54d698f06e3189d261f84ee995f3f9079444753c7f71c4be93cd376b3837489d",
+              "updatedAt": "2026-11-30T05:53:13Z"
+            },
+            {
+              "name": "GUIA_PRUEBA_TRES_EQUIPOS.txt",
+              "kind": "doc",
+              "size": 11143,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.6-rc/GUIA_PRUEBA_TRES_EQUIPOS.txt",
+              "sha256": "ab0b5ecfe7f496f31350ebbf7388b29b1cdec6be1f53f146e4d7c3a7afadbe80",
+              "updatedAt": "2026-11-30T05:53:14Z"
+            },
+            {
+              "name": "NOTAS_DE_VERSION-v0.3.6-rc.txt",
+              "kind": "doc",
+              "size": 3277,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.6-rc/NOTAS_DE_VERSION-v0.3.6-rc.txt",
+              "sha256": "27b436c31930529d97746668230f5b009bc0c9bbda6cb333f16149b59a4c73c0",
+              "updatedAt": "2026-11-30T05:53:14Z"
+            },
+            {
+              "name": "RetroArch-1.22.2-source.tar.gz",
+              "kind": "source",
+              "size": 71629881,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.6-rc/RetroArch-1.22.2-source.tar.gz",
+              "sha256": "245ef18c8fa8fbd9fbb5eb25cf43e17c6aace2f95c1ed99873cbd794012bb232",
+              "updatedAt": "2026-11-30T05:53:20Z"
+            },
+            {
+              "name": "SHA256SUMS-v0.3.6-rc.txt",
+              "kind": "checksum",
+              "size": 796,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.6-rc/SHA256SUMS-v0.3.6-rc.txt",
+              "sha256": "7b9492a73bdfd2a91d4352640a20d9c91c0e3c5ebdd58d378c8a319e16f1206f",
+              "updatedAt": "2026-11-30T05:53:14Z"
+            }
+          ],
+          "installer": {
+            "name": "BMFMO-Online-Setup-v0.3.6-rc.exe",
+            "kind": "installer",
+            "size": 65896346,
+            "downloadCount": 5,
+            "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.6-rc/BMFMO-Online-Setup-v0.3.6-rc.exe",
+            "sha256": "00e261fb442e7b7c716c74734e95325d9daef8253ac52f3dd4bbec7c6e2768a4",
+            "updatedAt": "2026-11-30T05:53:21Z"
+          }
+        },
+        {
+          "tag": "v0.3.5-rc",
+          "version": "0.3.5-rc",
+          "name": "BMFMO Online 0.3.5 RC — Auto-Updater Experimental",
+          "channel": "rc",
+          "prerelease": true,
+          "publishedAt": "2026-11-29T07:09:46Z",
+          "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/tag/v0.3.5-rc",
+          "notes": "```text\nBIKER MICE FROM MARS ONLINE — 0.3.5 RC EXPERIMENTAL «ACTUALIZACIONES DESDE EL LANZADOR» (2026-11-29)\n0.3.5 RC EXPERIMENTAL — PENDIENTE DE VALIDACIÓN CON TRES EQUIPOS\n=================================================================\n\nNOVEDADES\n- Nueva sección «Actualizaciones» en el lanzador: versión instalada, última versión disponible, canal,\n  fecha, tamaño, notas de versión, «Buscar actualizaciones» y «Descargar e instalar» con barra de progreso.\n- Al abrir BMFMO Online se comprueba en segundo plano si hay una versión nueva (se puede desactivar) y,\n  si la hay, aparece arriba el aviso «Nueva versión disponible» con «Actualizar ahora», «Ver novedades»\n  y «Más tarde». Nunca descarga ni instala nada sin tu confirmación.\n- Las actualizaciones llegan desde el repositorio público de distribución\n  https://github.com/SC-Sergio/BMFMO-Online-Releases (no necesitas cuenta de GitHub ni Tailscale para\n  descargarlas; Tailscale sigue siendo necesario para jugar).\n- Seguridad: solo se instalan versiones descritas por un manifiesto firmado por el propietario (Ed25519)\n  y cuyo instalador coincide en tamaño y huella SHA-256. HTTPS con certificados verificados.\n- No se puede actualizar con una sala abierta o una carrera en curso. Tus preferencias, controles, copia\n  del juego y diagnósticos se conservan.\n- Si la sala rechaza a alguien por versión distinta, el lanzador ofrece buscar actualizaciones.\n\nEL JUEGO NO CAMBIA\n- Misma ROM parcheada (CRC32 FF5C4A04), mismo núcleo (1.63 5a40cd5-bmfmo4) y mismo protocolo que 0.3.4.\n  La sala sigue exigiendo que todos tengáis la MISMA versión: instalad todos la 0.3.5.\n\nLIMITACIONES CONOCIDAS\n- El instalador no tiene firma Authenticode: Windows SmartScreen puede avisar al instalarlo a mano.\n  (La firma del manifiesto protege las actualizaciones automáticas; no sustituye a Authenticode.)\n- NO probado entre tres computadores; 4 a 6 jugadores: no disponible.\n- Proyecto de aficionados, gratuito y NO oficial. No incluye el juego: cada jugador necesita su propia\n  copia legítima.\n```\n\n---\n**Proyecto de aficionados experimental, gratuito y NO oficial.** Sin afiliación con los titulares de *Biker Mice from\nMars*. **No incluye el juego**: cada jugador necesita su propia copia legítima (edición USA); el parche se aplica en su\nPC. Sin ROMs, ROMs parcheadas ni partidas guardadas.\n\n- **Primera instalación**: descarga `BMFMO-Online-Setup-v0.3.5-rc.exe` y comprueba su SHA-256 con `SHA256SUMS-v0.3.5-rc.txt`. El instalador NO tiene\n  firma Authenticode (SmartScreen puede avisar).\n- **Actualizaciones**: desde 0.3.5 RC el lanzador avisa solo («Nueva versión disponible» → «Actualizar ahora») y\n  verifica la firma Ed25519 del manifiesto y el SHA-256 antes de instalar. No hace falta cuenta de GitHub.\n- Guías: `GUIA_ACTUALIZACIONES_BMFMO.txt`, `GUIA_PRUEBA_TRES_EQUIPOS.txt`. Licencias y fuentes de terceros:\n  `BMFMO-Online-Licencias-y-Fuentes-v0.3.5-rc.zip`, `RetroArch-1.22.2-source.tar.gz` (GPLv3).\n- SHA-256 del instalador: `231b48bf99843195aa54ea3518efb6dac176c99bd5281b7db93e9e48a8209e8e`",
+          "summary": "Nueva sección «Actualizaciones» en el lanzador: versión instalada, última versión disponible, canal,",
+          "assets": [
+            {
+              "name": "BMFMO-Online-Licencias-y-Fuentes-v0.3.5-rc.zip",
+              "kind": "license",
+              "size": 59682,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.5-rc/BMFMO-Online-Licencias-y-Fuentes-v0.3.5-rc.zip",
+              "sha256": "0bafafd63f7dae898f8dd64a85f18660adb67c7a022697b7f9e3469df8574765",
+              "updatedAt": "2026-11-29T07:09:35Z"
+            },
+            {
+              "name": "BMFMO-Online-Setup-v0.3.5-rc.exe",
+              "kind": "installer",
+              "size": 65863580,
+              "downloadCount": 5,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.5-rc/BMFMO-Online-Setup-v0.3.5-rc.exe",
+              "sha256": "231b48bf99843195aa54ea3518efb6dac176c99bd5281b7db93e9e48a8209e8e",
+              "updatedAt": "2026-11-29T07:09:42Z"
+            },
+            {
+              "name": "bmfmo-update-manifest.json",
+              "kind": "manifest",
+              "size": 3095,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.5-rc/bmfmo-update-manifest.json",
+              "sha256": "9cf0a8dd49c414856266211019e67328a8606afb8076a17f73afda21252560d3",
+              "updatedAt": "2026-11-29T07:09:35Z"
+            },
+            {
+              "name": "bmfmo-update-manifest.json.sig",
+              "kind": "signature",
+              "size": 206,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.5-rc/bmfmo-update-manifest.json.sig",
+              "sha256": "47c2fb0f7fc4ef580a40e849e4ac0f9d550c0bfc6b913bdeefded05190386158",
+              "updatedAt": "2026-11-29T07:09:35Z"
+            },
+            {
+              "name": "GUIA_ACTUALIZACIONES_BMFMO.txt",
+              "kind": "doc",
+              "size": 4021,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.5-rc/GUIA_ACTUALIZACIONES_BMFMO.txt",
+              "sha256": "54d698f06e3189d261f84ee995f3f9079444753c7f71c4be93cd376b3837489d",
+              "updatedAt": "2026-11-29T07:09:35Z"
+            },
+            {
+              "name": "GUIA_PRUEBA_TRES_EQUIPOS.txt",
+              "kind": "doc",
+              "size": 9895,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.5-rc/GUIA_PRUEBA_TRES_EQUIPOS.txt",
+              "sha256": "e451b1118cabdab997b076456de8cd2f28f47400fa11362d195aa30370a92737",
+              "updatedAt": "2026-11-29T07:09:35Z"
+            },
+            {
+              "name": "NOTAS_DE_VERSION-v0.3.5-rc.txt",
+              "kind": "doc",
+              "size": 2103,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.5-rc/NOTAS_DE_VERSION-v0.3.5-rc.txt",
+              "sha256": "5df8bb752ea56625d89ef2e75463e9c767f42b1f5e7e72e12a1d923c6f021ccd",
+              "updatedAt": "2026-11-29T07:09:35Z"
+            },
+            {
+              "name": "RetroArch-1.22.2-source.tar.gz",
+              "kind": "source",
+              "size": 71629881,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.5-rc/RetroArch-1.22.2-source.tar.gz",
+              "sha256": "245ef18c8fa8fbd9fbb5eb25cf43e17c6aace2f95c1ed99873cbd794012bb232",
+              "updatedAt": "2026-11-29T07:09:41Z"
+            },
+            {
+              "name": "SHA256SUMS-v0.3.5-rc.txt",
+              "kind": "checksum",
+              "size": 796,
+              "downloadCount": 2,
+              "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.5-rc/SHA256SUMS-v0.3.5-rc.txt",
+              "sha256": "f6f356d346611632f3ebfbe2efce2310ebb8af169968466168e8ce7c4f86d689",
+              "updatedAt": "2026-11-29T07:09:35Z"
+            }
+          ],
+          "installer": {
+            "name": "BMFMO-Online-Setup-v0.3.5-rc.exe",
+            "kind": "installer",
+            "size": 65863580,
+            "downloadCount": 5,
+            "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.5-rc/BMFMO-Online-Setup-v0.3.5-rc.exe",
+            "sha256": "231b48bf99843195aa54ea3518efb6dac176c99bd5281b7db93e9e48a8209e8e",
+            "updatedAt": "2026-11-29T07:09:42Z"
+          }
+        }
+      ]
+    },
+    "pvz": {
+      "repo": "SC-Sergio/PvZ-Coop-Online-Updates",
+      "ok": true,
+      "attemptedAt": "2026-12-04T00:08:30.573Z",
+      "syncedAt": "2026-12-04T00:08:30.573Z",
+      "stale": false,
+      "error": null,
+      "assetsPublished": false,
+      "releases": [
+        {
+          "tag": "1.1.0-RC21",
+          "version": "1.1.0-RC21",
+          "name": "PvZ Co-op Online 1.1.0-RC21 (Playtest)",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-12-03T21:03:28Z",
+          "url": "https://github.com/SC-Sergio/PvZ-Coop-Online-Updates/releases/tag/1.1.0-RC21",
+          "notes": "**PvZ Co-op Online 1.1.0-RC21 — versión de pruebas (playtest) / playtest release candidate.** Versión candidata de pruebas para jugar con amigos; **no** es la versión final de 1.1.0 / playable playtest release candidate; **not** the final 1.1.0 release.\n\n* **Desde RC20 / from RC20:** abre el launcher y pulsa **ACTUALIZAR**; se conservan progreso, monedas, guardados, teclas y configuración / open the launcher and press **UPDATE**; progress, coins, saves, keys and settings are preserved.\n* **Instalación nueva / clean install:** instalador / installer (sin firma digital: Windows puede mostrar SmartScreen / not code-signed). Necesitas tu propia copia legal de Plants vs. Zombies GOTY / you need your own legal PvZ GOTY copy.\n* **Compatibilidad de red 42** (la misma que RC20; se recomienda que todos actualicen a RC21) / **network compatibility 42** (same as RC20; everyone should update to RC21). Metadatos del actualizador **v8** (anti-rollback activo respecto a RC20 v7) / updater metadata **v8** (anti-rollback active over RC20 v7).\n\n## Cambios / Changes\n* **BUG-04 — resultado de la partida al reabrir la sala / match result when the room reopens:** si la sala se reabría en el mismo instante en que terminaba la partida, el resultado se perdía; ahora se conserva (probado con 3 y 4 jugadores en cadenas de partidas) / when the room reopened in the same frame the match ended, the result was lost; it is now kept (tested with 3 and 4 players over chained matches).\n* **Selector de frecuencia de refresco (DSP-09) / refresh-rate selector:** nuevo botón FRECUENCIA en PANTALLA y en OPCIONES › IMAGEN para pantalla completa exclusiva; solo ofrece las frecuencias que tu monitor informa, pide confirmación y vuelve sola a la anterior a los 15 s; se guarda en tu equipo y nunca viaja por la red / new REFRESH button for exclusive fullscreen; it only offers the rates your monitor reports, asks for confirmation and reverts by itself after 15 s; stored locally, never sent over the network.\n* **Logros originales traducidos / original achievements translated:** nombres, descripciones y aviso de logro en español, inglés, japonés y portugués / names, descriptions and the achievement toast in Spanish, English, Japanese and Portuguese.\n* **Jefes de la saga / saga bosses:** un único catálogo para todos los jefes de campaña; los 11 revisados en el motor (aparición, fases, derrota, final y recompensa) sin cambios de equilibrio / one catalogue for every campaign boss; all 11 checked in-engine (entrance, phases, defeat, finale and reward) with no balance changes.\n* **Interfaz / UI:** etiqueta japonesa de OPCIONES › IMAGEN que se cortaba, corregida / the clipped Japanese label in OPTIONS › VIDEO is fixed.\n* **Correcciones anteriores preservadas / earlier fixes preserved:** BUG-01, BUG-02, BUG-03, BUG-05 y BUG-06.\n\n## Validación / Validation\n* **Verificado antes de publicar / verified before release:** compilación Release neutra (`test-hooks=OFF`), CTest 7/7, verificación del paquete (PASS) y del instalador (11 PASS + 1 SKIP), Microsoft Defender sin amenazas, y ensayo de actualización `RC20 -> RC21` sobre una instalación RC20 hecha con el Setup publicado (guardados intactos, anti-rollback v8 > v7). En la fase 28: 11/11 jefes y 15/15 minijuegos en el motor, interfaz a 6 tamaños (132/132), BUG-04 con 3 y 4 jugadores.\n* **Pendiente / pending:** batería Full de 39 etapas; **Movimiento fluido sigue desactivado** (TST-04: en pantalla completa exclusiva a 240 Hz aún no cumple el criterio de regularidad); Mega Jardín pospuesto / 39-stage Full suite; **smooth motion stays off** (TST-04 still fails the steadiness criterion in exclusive fullscreen at 240 Hz); Mega Garden postponed.",
+          "summary": "PvZ Co-op Online 1.1.0-RC21 — versión de pruebas (playtest) / playtest release candidate. Versión candidata de pruebas para jugar con amigos; no es la versión final de 1.1.0 / playable playtest release candidate; not…",
+          "assets": [],
+          "installer": null
+        },
+        {
+          "tag": "1.1.0-RC20",
+          "version": "1.1.0-RC20",
+          "name": "PvZ Co-op Online 1.1.0-RC20 (Playtest)",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-12-01T08:03:08Z",
+          "url": "https://github.com/SC-Sergio/PvZ-Coop-Online-Updates/releases/tag/1.1.0-RC20",
+          "notes": "**PvZ Co-op Online 1.1.0-RC20 — versión de pruebas (playtest) / playtest release candidate.** Versión candidata de pruebas para jugar con amigos; **no** es la versión final de 1.1.0 (la batería Full de 39 etapas y el cierre de la fase 26 siguen pendientes) / playable playtest release candidate; **not** the final 1.1.0 release (the 39-stage Full suite and phase 26 closure remain pending).\n\n* **Desde RC19 / from RC19:** abre el launcher y pulsa **ACTUALIZAR**; se conservan progreso, monedas, guardados, teclas y configuración / open the launcher and press **UPDATE**; progress, coins, saves, keys and settings are preserved.\n* **Instalación nueva / clean install:** instalador / installer (sin firma digital: Windows puede mostrar SmartScreen / not code-signed). Necesitas tu propia copia legal de Plants vs. Zombies GOTY / you need your own legal PvZ GOTY copy.\n* **Compatibilidad de red 42** (todos los jugadores deben actualizar a RC20; incompatible con RC19 compatibilidad 41) / **network compatibility 42** (all players must update to RC20; incompatible with RC19 compatibility 41). Metadatos del actualizador **v7** (anti-rollback activo respecto a RC19 v6) / updater metadata **v7** (anti-rollback active over RC19 v6).\n\n## Correcciones incluidas / Included Fixes\n* **BUG-05 — La Injertora visible en el jardín y retrato correcto en barra de vida / La Injertora visible in garden and correct health-bar portrait:** corregida la visualización del cuerpo y las fases de La Injertora en el jardín y la asociación de retrato/nombre en su barra de vida (dejando de mostrar al Rey Topo; también corregido el retrato del Custodio) / fixed La Injertora's in-garden body rendering and health-bar portrait/name mapping (no longer shows Rey Topo; Custodio portrait also fixed).\n* **BUG-06 — Minijuego y niveles de cinta transportadora / Conveyor belt minigame & campaign levels:** corregida la selección y colocación de cartas de la cinta transportadora (ratón, atajos, cancelación, casillas inválidas y sincronización cooperativa en jardines separados y Mega) manteniendo la autoridad del anfitrión / fixed conveyor belt packet selection and planting (mouse, hotkeys, cancel, invalid tiles, and co-op sync across separate gardens and Mega) while preserving host authority.\n* **BUG-03 — Reintentar tras derrota en cooperativo / Co-op retry after defeat:** corregida la secuencia derrota -> LISTO -> reintentar manteniendo la economía cooperativa y sincronización sin bloqueos / fixed defeat -> READY -> retry loop preserving co-op economy and sync.\n* **Correcciones de RC19 preservadas / RC19 fixes preserved:** sonido del Excavador/zombis en bucle (BUG-01), recuperación acotada de reconexión/resincronización (BUG-02) e icono de interfaz del modo Abisal V4 / looping Digger/zombie audio (BUG-01), bounded reconnect/resync recovery (BUG-02), and Abyssal V4 UI icon.\n\n## Validación realizada y pendiente / Completed & Pending Validation\n* **Verificado antes de publicar / verified before release:** compilación Release neutra (`test-hooks=OFF`, sin rutas locales personales), CTest 7/7, verificación de paquete e instalador (11/11), pruebas funcionales dirigidas de BUG-05, BUG-06, BUG-03, BUG-01 y BUG-02 en 1p/2p/3p y prueba de actualización `RC19 -> RC20` con conservación de guardados y anti-rollback v7 > v6.\n* **Pendiente para cierre de 1.1.0 / pending for final 1.1.0:** batería Full de 39 etapas, fase 26 completa, BUG-04, TST-04, bordillo visual de Mega y respaldo artístico de fase 25.",
+          "summary": "PvZ Co-op Online 1.1.0-RC20 — versión de pruebas (playtest) / playtest release candidate. Versión candidata de pruebas para jugar con amigos; no es la versión final de 1.1.0 (la batería Full de 39 etapas y el cierre de…",
+          "assets": [],
+          "installer": null
+        },
+        {
+          "tag": "1.1.0-RC19",
+          "version": "1.1.0-RC19",
+          "name": "PvZ Co-op Online 1.1.0-RC19 (hotfix RC18.1)",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-11-30T01:51:04Z",
+          "url": "https://github.com/SC-Sergio/PvZ-Coop-Online-Updates/releases/tag/1.1.0-RC19",
+          "notes": "**PvZ Co-op Online 1.1.0-RC19 — corrección urgente (hotfix RC18.1) / urgent fix (hotfix RC18.1).** Versión candidata jugable, no es la versión final de 1.1.0 / playable release candidate, not the final 1.1.0.\n\n* **Desde RC18 / from RC18:** abre el launcher y pulsa ACTUALIZAR; se conservan progreso, monedas, guardados, teclas y configuración / open the launcher and press UPDATE; progress, coins, saves, keys and settings are kept.\n* **Instalación nueva / clean install:** instalador / installer (sin firma digital: Windows puede mostrar SmartScreen / not code-signed). Necesitas tu propia copia legal de Plants vs. Zombies GOTY / you need your own legal PvZ GOTY copy.\n* Compatibilidad de red **41** (sin cambios: RC18 y RC19 pueden jugar juntos, pero conviene que todos actualicen) / network compatibility **41** (unchanged: RC18 and RC19 can play together, but everyone should update). Metadatos del actualizador v6 / updater metadata v6.\n* «RC18.1» no es un número de versión válido para el actualizador del launcher, por eso esta corrección se publica como **RC19** / \"RC18.1\" is not a valid launcher-updater version, so this fix ships as **RC19**.\n\n## Correcciones / Fixes\n* **Sonido infinito del zombi minero / endless Digger sound.** El Excavador (zombi de la pala) tomaba el sonido en bucle del minero al lanzar una planta y nunca lo soltaba: seguía sonando al terminar el nivel, al cerrar la sala y en los menús hasta cerrar el juego. Ahora suena una sola vez, y todo sonido en bucle de un zombi se detiene al morir, al terminar o reiniciar el nivel, al volver a la sala o al menú y al resincronizar / The Excavator took the Digger's looping sound when throwing a plant and never released it, so it kept playing after the level, the room and in menus until the game was closed. It now plays once, and every zombie loop stops on death, level end/restart, back to room/menu and on resync.\n* **Bloqueo en «RECONECTANDO: SINCRONIZANDO EL ESTADO DEL EQUIPO» / freeze on \"RECONNECTING: SYNCING TEAM STATE\".** La espera ya tiene límite: si el anfitrión no entrega el estado del equipo, el juego reintenta con una reconexión limpia (hasta 3 veces) y, si no se recupera, sale de la partida de forma controlada con un aviso claro; el anfitrión también reinicia por sí mismo una recuperación atascada. Al terminar bien aparece «SINCRONIZACION COMPLETADA» / The wait is now bounded: clean reconnection retries (up to 3), then a controlled exit with a clear message; the host also restarts a stuck recovery itself. A successful resync shows \"SYNC COMPLETE\".\n\nSin contenido nuevo; el resto de RC18 no cambia (Mega con la presentación anterior, Movimiento fluido desactivado, Abisal V4) / No new content; everything else is RC18.",
+          "summary": "PvZ Co-op Online 1.1.0-RC19 — corrección urgente (hotfix RC18.1) / urgent fix (hotfix RC18.1). Versión candidata jugable, no es la versión final de 1.1.0 / playable release candidate, not the final 1.1.0.",
+          "assets": [],
+          "installer": null
+        },
+        {
+          "tag": "1.1.0-RC18",
+          "version": "1.1.0-RC18",
+          "name": "PvZ Co-op Online 1.1.0-RC18",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-11-29T12:51:27Z",
+          "url": "https://github.com/SC-Sergio/PvZ-Coop-Online-Updates/releases/tag/1.1.0-RC18",
+          "notes": "**PvZ Co-op Online 1.1.0-RC18** — versión candidata jugable / playable release candidate. No es la versión final de 1.1.0 / not the final 1.1.0.\n\n* **Instalación nueva / clean install:** instalador / installer (sin firma digital: Windows puede mostrar SmartScreen / not code-signed). Necesitas tu propia copia legal de Plants vs. Zombies GOTY / you need your own legal PvZ GOTY copy.\n* **Desde RC17 / from RC17:** abre el launcher y pulsa ACTUALIZAR; se conservan progreso, guardados, teclas y configuración / open the launcher and press UPDATE; progress, saves, keys and settings are kept.\n* Compatibilidad de red **41**: todos en la sala necesitan RC18 / network compatibility 41: everyone in a room needs RC18. Metadatos del actualizador v5 / updater metadata v5.\n\n## Novedades / What's new\n* Jardín Zen 2.0: jardines temáticos (patio de los koi de día y de luna), decoraciones nuevas, compras seguras, visitas cooperativas con su interfaz, pantallas 4:3 y salpicadura del Regador / Zen Garden 2.0: themed gardens, new decorations, safe purchases, co-op visits, 4:3 screens, Sprinkler splash.\n* **Gargantúa Abisal V4:** la anatomía y las animaciones del Gargantúa original con 12 accesorios propios (maza, hombreras, brazales, grebas, ojos y runas); misma vida, daño, velocidad y ataques. Sin casco todavía; el icono de menús sigue siendo el anterior / Abyssal Gargantuar V4: retail anatomy and animations with 12 original accessories; same stats; no helmet yet; menu icon unchanged.\n* Controles personalizables (Opciones → CONTROLES) / rebindable controls (Options → CONTROLS).\n* 327 líneas de historia con voz en español / 327 voiced story lines in Spanish.\n* Excavador y Custodio corregidos, 24 demostraciones de plantas en el almanaque, correcciones de campaña, jefes y Marchitez / Excavator and Custodian fixed, 24 plant demos, campaign/boss/Withering fixes.\n* Economía y nivel de perfil 1-50 (valores en evaluación), Yo, Zombi infinito, cinta en el Mega Jardín, pantalla panorámica en más pantallas, launcher nuevo / economy and profile level 1-50 (values under evaluation), endless I, Zombie, Mega conveyor, more widescreen screens, new launcher.\n\n## Limitaciones conocidas / Known limitations\n* **Mega Jardín:** los cinco escenarios (día, noche, piscina, niebla, tejado; 9×10 y 9×15) conservan la presentación anterior; los laterales ilustrados nuevos llegarán después / the five Mega stages keep the previous presentation; new illustrated sides come later.\n* **Movimiento fluido** desactivado (todavía no cumple nuestras medidas); se usa la presentación clásica / Smooth motion disabled (does not meet our measurements yet); classic presentation.\n* No probado en monitores físicos de 60/120/144/165 Hz, VRR, escalado 125/150 % ni entre redes domésticas distintas / not tested on physical 60/120/144/165 Hz monitors, VRR, 125/150 % scaling, or between different home networks.",
+          "summary": "PvZ Co-op Online 1.1.0-RC18 — versión candidata jugable / playable release candidate. No es la versión final de 1.1.0 / not the final 1.1.0.",
+          "assets": [],
+          "installer": null
+        },
+        {
+          "tag": "1.1.0-RC17",
+          "version": "1.1.0-RC17",
+          "name": "PvZ Co-op Online 1.1.0-RC17",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-11-26T17:48:54Z",
+          "url": "https://github.com/SC-Sergio/PvZ-Coop-Online-Updates/releases/tag/1.1.0-RC17",
+          "notes": "Paquete firmado para el actualizador del launcher.\n\n**Código fuente correspondiente (LGPL-3.0-or-later; GPLv3 §6 d).** En esta misma release:\n* archivo / file: fuente completa y scripts de compilación e instalación de esta versión (commit `b539f7aac26ab6e0fe8f01bf7dc2238b30412567`). Instrucciones en archivo / file.\n* archivo / file: fuentes originales de las bibliotecas incluidas (SDL2, mpg123, libdatachannel, libjuice, usrsctp, OpenSSL y demás).\n* archivo / file: hashes SHA-256.\nLicencias y avisos: `LICENSE`, `COPYING` y `THIRD_PARTY_NOTICES.md` (en el paquete y en la fuente). Plants vs. Zombies no está incluido: cada jugador usa su propia copia legal.\n\n**Corresponding Source (LGPL-3.0-or-later; GPLv3 section 6 d).** The three files above, in this release: the complete source and build/install scripts of this version (commit `b539f7aac26ab6e0fe8f01bf7dc2238b30412567`) and the original sources of the bundled libraries.",
+          "summary": "Paquete firmado para el actualizador del launcher.",
+          "assets": [],
+          "installer": null
+        },
+        {
+          "tag": "1.1.0-RC16",
+          "version": "1.1.0-RC16",
+          "name": "PvZ Co-op Online 1.1.0-RC16",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-11-26T09:33:32Z",
+          "url": "https://github.com/SC-Sergio/PvZ-Coop-Online-Updates/releases/tag/1.1.0-RC16",
+          "notes": "Paquete firmado para el actualizador del launcher.\n\n**Código fuente correspondiente (LGPL-3.0-or-later; GPLv3 §6 d).** En esta misma release:\n* archivo / file: fuente completa y scripts de compilación e instalación de esta versión (commit `70b856d4c35af1f216080ea583e2bf89239b6d75`). Instrucciones en archivo / file.\n* archivo / file: fuentes originales de las bibliotecas incluidas (SDL2, mpg123, libdatachannel, libjuice, usrsctp, OpenSSL y demás).\n* archivo / file: hashes SHA-256.\nLicencias y avisos: `LICENSE`, `COPYING` y `THIRD_PARTY_NOTICES.md` (en el paquete y en la fuente). Plants vs. Zombies no está incluido: cada jugador usa su propia copia legal.\n\n**Corresponding Source (LGPL-3.0-or-later; GPLv3 section 6 d).** The three files above, in this release: the complete source and build/install scripts of this version (commit `70b856d4c35af1f216080ea583e2bf89239b6d75`) and the original sources of the bundled libraries.",
+          "summary": "Paquete firmado para el actualizador del launcher.",
+          "assets": [],
+          "installer": null
+        },
+        {
+          "tag": "1.1.0-RC15",
+          "version": "1.1.0-RC15",
+          "name": "PvZ Co-op Online 1.1.0-RC15",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-11-26T04:35:02Z",
+          "url": "https://github.com/SC-Sergio/PvZ-Coop-Online-Updates/releases/tag/1.1.0-RC15",
+          "notes": "Paquete firmado para el actualizador del launcher.\n\n**Código fuente correspondiente (LGPL-3.0-or-later; GPLv3 §6 d).** En esta misma release:\n* archivo / file: fuente completa y scripts de compilación e instalación de esta versión (commit `d7a69f41c44665d2e4d3d0a787dfa7d517ec0d49`). Instrucciones en archivo / file.\n* archivo / file: fuentes originales de las bibliotecas incluidas (SDL2, mpg123, libdatachannel, libjuice, usrsctp, OpenSSL y demás).\n* archivo / file: hashes SHA-256.\nLicencias y avisos: `LICENSE`, `COPYING` y `THIRD_PARTY_NOTICES.md` (en el paquete y en la fuente). Plants vs. Zombies no está incluido: cada jugador usa su propia copia legal.\n\n**Corresponding Source (LGPL-3.0-or-later; GPLv3 section 6 d).** The three files above, in this release: the complete source and build/install scripts of this version (commit `d7a69f41c44665d2e4d3d0a787dfa7d517ec0d49`) and the original sources of the bundled libraries.",
+          "summary": "Paquete firmado para el actualizador del launcher.",
+          "assets": [],
+          "installer": null
+        },
+        {
+          "tag": "1.1.0-RC13",
+          "version": "1.1.0-RC13",
+          "name": "PvZ Co-op Online 1.1.0-RC13",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-11-26T04:11:46Z",
+          "url": "https://github.com/SC-Sergio/PvZ-Coop-Online-Updates/releases/tag/1.1.0-RC13",
+          "notes": "Paquete firmado para el actualizador del launcher.\n\n**Código fuente correspondiente (LGPL-3.0-or-later; GPLv3 §6 d).** En esta misma release:\n* archivo / file: fuente completa y scripts de compilación e instalación de esta versión (commit `8874abc887748bf06f7bc9358c40e2274a4042f0`). Instrucciones en archivo / file.\n* archivo / file: fuentes originales de las bibliotecas incluidas (SDL2, mpg123, libdatachannel, libjuice, usrsctp, OpenSSL y demás).\n* archivo / file: hashes SHA-256.\nLicencias y avisos: `LICENSE`, `COPYING` y `THIRD_PARTY_NOTICES.md` (en el paquete y en la fuente). Plants vs. Zombies no está incluido: cada jugador usa su propia copia legal.\n\n**Corresponding Source (LGPL-3.0-or-later; GPLv3 section 6 d).** The three files above, in this release: the complete source and build/install scripts of this version (commit `8874abc887748bf06f7bc9358c40e2274a4042f0`) and the original sources of the bundled libraries.",
+          "summary": "Paquete firmado para el actualizador del launcher.",
+          "assets": [],
+          "installer": null
+        }
+      ]
+    }
+  }
+}

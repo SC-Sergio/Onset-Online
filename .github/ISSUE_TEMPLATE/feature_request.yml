@@ -1,0 +1,30 @@
+name: Solicitar una función
+description: Propón una mejora para un proyecto existente o para el sitio web.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: project
+    attributes:
+      label: Proyecto
+      options:
+        - Zombie Panic Online
+        - Bomberman 64 Online Multiplayer
+        - Biker Mice from Mars Online
+        - Plants vs. Zombies Online
+        - GoldenEye 007 Online
+        - Sitio web de Onset Online
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: ¿Qué te gustaría?
+      description: Explica la función y qué problema resuelve.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto adicional
+      description: Ejemplos, referencias o cómo lo usarías con tus amigos.

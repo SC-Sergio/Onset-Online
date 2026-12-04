@@ -1,0 +1,64 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import Logo from './Logo.astro';
+import type { Locale } from '../data/games.ts';
+import { sortedGames } from '../data/games.ts';
+import { t, url, gameUrl } from '../i18n/utils.ts';
+import { site } from '../config/site.ts';
+import { syncStatus } from '../lib/catalog.ts';
+import { formatDateTime } from '../lib/format.ts';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const sync = syncStatus();
+const year = new Date().getFullYear();
+---
+<footer class="relative mt-10 border-t border-[var(--line)] bg-[rgb(4_6_11/0.7)]">
+  <div class="hairline absolute top-0 inset-x-0"></div>
+  <div class="wrap py-14 grid gap-12 lg:grid-cols-[1.3fr_2fr]">
+    <div class="flex flex-col gap-4 max-w-sm">
+      <a href={url('home', lang)} class="self-start"><Logo idSuffix="ftr" size={38} /></a>
+      <p class="font-display text-lg font-semibold">{t(lang, 'footer.tagline')}</p>
+      <p class="text-sm dim">{t(lang, 'legal.short')}</p>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
+      <div>
+        <h2 class="label">{t(lang, 'footer.platform')}</h2>
+        <ul class="flex flex-col gap-2.5">
+          {(['games', 'updates', 'downloads', 'community'] as const).map((k) => (
+            <li><a class="muted hover:text-white transition-colors" href={url(k, lang)}>{t(lang, `nav.${k}`)}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="label">{t(lang, 'footer.projects')}</h2>
+        <ul class="flex flex-col gap-2.5">
+          {sortedGames().map((g) => (
+            <li><a class="muted hover:text-white transition-colors" href={gameUrl(g.slug, lang)}>{g.name}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="label">{t(lang, 'footer.help')}</h2>
+        <ul class="flex flex-col gap-2.5">
+          {(['about', 'support', 'legal'] as const).map((k) => (
+            <li><a class="muted hover:text-white transition-colors" href={url(k, lang)}>{t(lang, `nav.${k}`)}</a></li>
+          ))}
+          <li>
+            <a class="muted hover:text-white transition-colors" href={site.repoUrl} target="_blank" rel="noopener noreferrer">
+              {t(lang, 'footer.source')}<ArrowUpRight size={14} class="inline align-[-2px] ml-1" aria-hidden="true" /><span class="sr-only">{t(lang, 'a11y.external')}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap pb-10 flex flex-col gap-3 text-xs dim">
+    <div class="hairline mb-4"></div>
+    <p>{t(lang, 'footer.disclaimer')}</p>
+    <p class="flex flex-wrap gap-x-4 gap-y-1">
+      <span>© {year} Onset · {t(lang, 'footer.rights')}</span>
+      <span>{t(lang, 'footer.sync')}: <time datetime={sync.lastSuccess ?? sync.generatedAt}>{formatDateTime(sync.lastSuccess ?? sync.generatedAt, lang)}</time></span>
+    </p>
+  </div>
+</footer>

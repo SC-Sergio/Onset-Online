@@ -1,0 +1,74 @@
+---
+import { ShieldCheck, ArrowRight, Disc3, ListChecks } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DownloadPanel from '../components/DownloadPanel.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import type { Locale } from '../data/games.ts';
+import { getCatalog } from '../lib/catalog.ts';
+import { t, routePath, gameUrl, asset } from '../i18n/utils.ts';
+import { playersLabel } from '../lib/format.ts';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const catalog = getCatalog().sort((a, b) => Number(b.downloadsEnabled) - Number(a.downloadsEnabled) || a.game.order - b.game.order);
+---
+<BaseLayout lang={lang} alternates={{ es: routePath('downloads', 'es'), en: routePath('downloads', 'en') }} current="downloads" title={t(lang, 'downloads.title')} description={t(lang, 'downloads.subtitle')}>
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading as="h1" kicker={t(lang, 'nav.downloads')} title={t(lang, 'downloads.title')} text={t(lang, 'downloads.subtitle')} />
+
+      <div class="panel panel-pad flex flex-col md:flex-row gap-4 md:items-center mb-10 safety" data-reveal>
+        <span class="w-12 h-12 shrink-0 grid place-items-center rounded-xl text-[#04121a]" style="background:var(--brand-grad)"><ShieldCheck size={24} aria-hidden="true" /></span>
+        <div>
+          <h2 class="font-display font-bold text-lg">{t(lang, 'downloads.safety')}</h2>
+          <p class="muted text-sm mt-1">{t(lang, 'downloads.safetyText')}</p>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap gap-2 mb-10" aria-label={t(lang, 'nav.games')}>
+        {catalog.map((v) => (
+          <a href={`#dl-${v.game.id}`} class="chip !py-1.5 !px-3 hover:!text-white" style={`--accent:${v.game.theme.accent}`}>
+            <img src={asset(`art/${v.game.art.emblem}`)} alt="" width="20" height="20" class="w-5 h-5 rounded" />{v.game.name}
+          </a>
+        ))}
+      </nav>
+
+      <div class="flex flex-col gap-14">
+        {catalog.map((v) => {
+          const g = v.game;
+          return (
+            <section id={`dl-${g.id}`} aria-labelledby={`dlh-${g.id}`} class="scroll-mt-28" style={`--accent:${g.theme.accent};--accent2:${g.theme.accent2};--glow:${g.theme.glow}`} data-reveal>
+              <div class="flex flex-wrap items-center gap-4 mb-5">
+                <img src={asset(`art/${g.art.emblem}`)} alt="" width="56" height="56" class="w-14 h-14 rounded-xl ring-1 ring-white/15" loading="lazy" />
+                <div class="min-w-0 flex-1">
+                  <h2 id={`dlh-${g.id}`} class="font-display text-2xl md:text-3xl font-bold">{g.name}</h2>
+                  <p class="text-sm dim">{g.original.title} · {t(lang, `platform.${g.original.platform}`)} · {t(lang, 'game.players')}: {g.players.verified ? playersLabel(g.players.verified) : `${t(lang, 'game.playersPlanned')} ${playersLabel(g.players.planned)}`}</p>
+                </div>
+                <StatusBadge status={g.status} lang={lang} />
+              </div>
+              <DownloadPanel view={v} lang={lang} />
+              {v.downloadsEnabled && (
+                <div class="grid gap-4 md:grid-cols-2 mt-4">
+                  <div class="panel p-5">
+                    <h3 class="label inline-flex items-center gap-1.5"><Disc3 size={14} aria-hidden="true" />{t(lang, 'downloads.prereqs')}</h3>
+                    <ul class="flex flex-col gap-2 text-sm muted list-disc pl-5 marker:text-[var(--accent)]">{g.requirements.map((r) => <li>{r[lang]}</li>)}</ul>
+                  </div>
+                  <div class="panel p-5">
+                    <h3 class="label inline-flex items-center gap-1.5"><ListChecks size={14} aria-hidden="true" />{t(lang, 'downloads.howInstall')}</h3>
+                    <ol class="flex flex-col gap-2 text-sm muted list-decimal pl-5 marker:text-[var(--accent)] marker:font-bold">{g.install.map((s) => <li>{s[lang]}</li>)}</ol>
+                  </div>
+                </div>
+              )}
+              <a href={gameUrl(g.slug, lang)} class="inline-flex items-center gap-2 mt-4 font-display font-semibold text-sm group" style="color:var(--accent)">{t(lang, 'game.info')}<ArrowRight size={16} class="transition-transform group-hover:translate-x-1" aria-hidden="true" /></a>
+            </section>
+          );
+        })}
+      </div>
+      <p class="text-xs dim mt-14">{t(lang, 'downloads.statsNote')} {t(lang, 'legal.ownCopy')}</p>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .safety { border-color: rgb(34 211 238 / .3); background: radial-gradient(30rem 14rem at 0% 0%, rgb(34 211 238 / .1), transparent 70%), var(--glass), rgb(11 15 27 / .72); }
+</style>

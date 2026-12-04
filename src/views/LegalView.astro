@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import type { Locale, L10n } from '../data/games.ts';
+import { t, routePath } from '../i18n/utils.ts';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const sections: { id: string; title: L10n; body: L10n[] }[] = [
+  {
+    id: 'afiliacion',
+    title: { es: 'Proyecto independiente y sin afiliación', en: 'Independent, unaffiliated project' },
+    body: [
+      { es: 'Onset Online es un proyecto de aficionado, gratuito y sin ánimo de lucro. No está afiliado, patrocinado ni respaldado por Nintendo, Konami, PopCap Games, Electronic Arts ni por ningún otro titular de los videojuegos originales mencionados.', en: 'Onset Online is a free, non-profit hobby project. It is not affiliated with, sponsored or endorsed by Nintendo, Konami, PopCap Games, Electronic Arts or any other rights holder of the original games mentioned.' },
+    ],
+  },
+  {
+    id: 'marcas',
+    title: { es: 'Marcas registradas', en: 'Trademarks' },
+    body: [
+      { es: 'Plants vs. Zombies, Zombies Ate My Neighbors, Biker Mice from Mars, Bomberman, GoldenEye 007, Super Nintendo, Nintendo 64 y cualquier otro nombre citado son marcas de sus respectivos propietarios. Se mencionan únicamente para identificar el juego original con el que es compatible cada proyecto.', en: 'Plants vs. Zombies, Zombies Ate My Neighbors, Biker Mice from Mars, Bomberman, GoldenEye 007, Super Nintendo, Nintendo 64 and any other names cited are trademarks of their respective owners. They are mentioned only to identify the original game each project is compatible with.' },
+    ],
+  },
+  {
+    id: 'propiedad',
+    title: { es: 'Propiedad intelectual y arte', en: 'Intellectual property and art' },
+    body: [
+      { es: 'Las ilustraciones, emblemas, logotipo e interfaz de esta web son creaciones originales de Onset Online. No se usan portadas, personajes, capturas ni logotipos de los juegos originales. Las imágenes marcadas como «Arte conceptual» no son capturas de los juegos.', en: 'The illustrations, emblems, logo and interface of this site are original Onset Online creations. No box art, characters, screenshots or logos from the original games are used. Images labeled “Concept art” are not game screenshots.' },
+    ],
+  },
+  {
+    id: 'distribucion',
+    title: { es: 'Distribución de archivos', en: 'File distribution' },
+    body: [
+      { es: 'Onset Online no aloja instaladores: enlaza archivos publicados en repositorios públicos de GitHub del propio desarrollador. Esos paquetes contienen lanzadores, parches y código propio, además de componentes de terceros cuyas licencias permiten su redistribución.', en: 'Onset Online does not host installers: it links files published in the developer’s own public GitHub repositories. Those packages contain launchers, patches and original code, plus third-party components whose licenses allow redistribution.' },
+      { es: 'No se distribuyen ROMs, juegos comerciales completos, BIOS, archivos propietarios extraídos, savestates ni partidas guardadas. Para jugar necesitas tu propia copia legítima y compatible del juego original. Que un proyecto sea gratuito o independiente no lo convierte por sí mismo en legal en todas las jurisdicciones: revisa la normativa aplicable en tu país.', en: 'No ROMs, complete commercial games, BIOS, extracted proprietary files, savestates or saved games are distributed. To play you need your own legitimate, compatible copy of the original game. A project being free or independent does not by itself make it legal in every jurisdiction: check the rules that apply in your country.' },
+      { es: 'Una descarga solo se habilita en esta web después de revisar su repositorio público. Si no puede verificarse su contenido o procedencia, la descarga permanece deshabilitada.', en: 'A download is only enabled on this site after its public repository has been reviewed. If its content or origin cannot be verified, the download stays disabled.' },
+    ],
+  },
+  {
+    id: 'licencias',
+    title: { es: 'Licencias de terceros', en: 'Third-party licenses' },
+    body: [
+      { es: 'Cada repositorio de distribución publica sus avisos y licencias de terceros (por ejemplo GPL-3.0, LGPL-3.0, MIT, Apache-2.0, SIL OFL) y, cuando la licencia lo exige, el código fuente correspondiente. Esta web usa Astro, Tailwind CSS, Lucide y fuentes con licencia SIL OFL; el detalle está en el repositorio de la plataforma (docs/ASSET_LICENSES.md).', en: 'Each distribution repository publishes its third-party notices and licenses (for example GPL-3.0, LGPL-3.0, MIT, Apache-2.0, SIL OFL) and, where the license requires it, the corresponding source code. This site uses Astro, Tailwind CSS, Lucide and SIL OFL fonts; details are in the platform repository (docs/ASSET_LICENSES.md).' },
+    ],
+  },
+  {
+    id: 'privacidad',
+    title: { es: 'Privacidad', en: 'Privacy' },
+    body: [
+      { es: 'Esta web es estática: no tiene cuentas, formularios, cookies de seguimiento, publicidad ni analítica. Solo guarda tu idioma preferido en el almacenamiento local de tu navegador (clave «onset-lang»), que puedes borrar cuando quieras.', en: 'This site is static: it has no accounts, forms, tracking cookies, ads or analytics. It only stores your preferred language in your browser’s local storage (key “onset-lang”), which you can clear at any time.' },
+      { es: 'El sitio se aloja en GitHub Pages y las descargas se sirven desde GitHub; GitHub puede registrar datos técnicos como la dirección IP según su propia declaración de privacidad. Los reportes que publiques en GitHub Issues son públicos.', en: 'The site is hosted on GitHub Pages and downloads are served by GitHub; GitHub may log technical data such as IP addresses under its own privacy statement. Reports you post on GitHub Issues are public.' },
+    ],
+  },
+  {
+    id: 'contacto',
+    title: { es: 'Solicitudes de titulares de derechos', en: 'Requests from rights holders' },
+    body: [
+      { es: 'Si eres titular de derechos y consideras que algún contenido debe revisarse, abre una incidencia en el repositorio público de la plataforma. Se atenderá con prioridad.', en: 'If you are a rights holder and believe some content should be reviewed, open an issue in the platform’s public repository. It will be handled with priority.' },
+    ],
+  },
+];
+---
+<BaseLayout lang={lang} alternates={{ es: routePath('legal', 'es'), en: routePath('legal', 'en') }} current="legal" title={t(lang, 'legal.title')} description={t(lang, 'legal.subtitle')}>
+  <section class="section">
+    <div class="wrap grid gap-10 lg:grid-cols-[260px_1fr]">
+      <nav class="hidden lg:block" aria-label={t(lang, 'legal.title')}>
+        <ul class="sticky top-28 flex flex-col gap-1 border-l border-[var(--line)]">
+          {sections.map((s) => <li><a href={`#${s.id}`} class="block pl-4 py-1.5 text-sm muted hover:text-white -ml-px border-l border-transparent hover:border-[var(--color-cyan)] transition-colors">{s.title[lang]}</a></li>)}
+        </ul>
+      </nav>
+      <div class="max-w-3xl">
+        <SectionHeading as="h1" kicker={t(lang, 'nav.legal')} title={t(lang, 'legal.title')} text={t(lang, 'legal.subtitle')} />
+        <div class="flex flex-col gap-10">
+          {sections.map((s) => (
+            <section id={s.id} class="scroll-mt-28" aria-labelledby={`h-${s.id}`}>
+              <h2 id={`h-${s.id}`} class="font-display text-2xl font-bold mb-3">{s.title[lang]}</h2>
+              {s.body.map((p) => <p class="muted leading-relaxed mb-3">{p[lang]}</p>)}
+            </section>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

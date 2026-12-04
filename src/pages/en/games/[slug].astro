@@ -1,0 +1,9 @@
+---
+import GameView from '../../../views/GameView.astro';
+import { getCatalog, type GameView as GV } from '../../../lib/catalog.ts';
+export function getStaticPaths() {
+  return getCatalog().map((view) => ({ params: { slug: view.game.slug }, props: { view } }));
+}
+const { view } = Astro.props as { view: GV };
+---
+<GameView view={view} lang="en" />

@@ -1,0 +1,27 @@
+# build
+dist/
+.astro/
+# deps
+node_modules/
+# tests
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+# local caches
+.cache/
+# env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log

@@ -1,0 +1,32 @@
+---
+import { ArrowLeft, Gamepad2 } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Locale } from '../data/games.ts';
+import { t, url } from '../i18n/utils.ts';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+---
+<BaseLayout lang={lang} alternates={{ es: '/404/', en: '/404/' }} title={t(lang, '404.title')} noindex>
+  <section class="section min-h-[70svh] grid place-items-center">
+    <div class="wrap text-center flex flex-col items-center gap-6">
+      <p class="glitch font-display font-bold" aria-hidden="true" data-text="404">404</p>
+      <h1 class="h-section">{t(lang, '404.title')}</h1>
+      <p class="lead mx-auto">{t(lang, '404.text')}</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href={url('home', lang)} class="btn btn-primary"><ArrowLeft size={18} aria-hidden="true" />{t(lang, 'common.backHome')}</a>
+        <a href={url('games', lang)} class="btn btn-ghost"><Gamepad2 size={18} aria-hidden="true" />{t(lang, 'nav.games')}</a>
+      </div>
+      <p class="text-sm dim"><a class="underline" href={url('home', lang === 'es' ? 'en' : 'es')} lang={lang === 'es' ? 'en' : 'es'}>{lang === 'es' ? 'Page not found — go to the English home page' : 'Página no encontrada — ir al inicio en español'}</a></p>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .glitch { position: relative; font-size: clamp(6rem, 22vw, 13rem); line-height: .9; background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; background: inherit; -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @media (prefers-reduced-motion: no-preference) {
+    .glitch::before { animation: g1 3s infinite steps(1); clip-path: inset(0 0 60% 0); }
+    .glitch::after { animation: g2 3s infinite steps(1); clip-path: inset(55% 0 0 0); }
+  }
+  @keyframes g1 { 0%, 92% { transform: none; } 94% { transform: translate(-6px, -2px); } 97% { transform: translate(5px, 1px); } }
+  @keyframes g2 { 0%, 90% { transform: none; } 93% { transform: translate(6px, 2px); } 96% { transform: translate(-4px, 0); } }
+</style>

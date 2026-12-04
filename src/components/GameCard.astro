@@ -1,0 +1,91 @@
+---
+import { ArrowRight, Download, Users, Handshake, Swords } from '@lucide/astro';
+import StatusBadge from './StatusBadge.astro';
+import type { Locale } from '../data/games.ts';
+import type { GameView } from '../lib/catalog.ts';
+import { t, gameUrl, asset } from '../i18n/utils.ts';
+import { formatDate, playersLabel } from '../lib/format.ts';
+
+interface Props {
+  view: GameView;
+  lang: Locale;
+  headingLevel?: 'h2' | 'h3';
+  eager?: boolean;
+  delay?: number;
+}
+const { view, lang, headingLevel: H = 'h3', eager = false, delay = 0 } = Astro.props;
+const { game: g, latest, downloadsEnabled } = view;
+const style = `--accent:${g.theme.accent};--accent2:${g.theme.accent2};--glow:${g.theme.glow};--surface:${g.theme.surface};--d:${delay}`;
+const verified = g.players.verified;
+const playersMax = verified?.max ?? g.players.planned?.max ?? 0;
+const searchText = [g.name, g.launcherName ?? '', g.original.title, t('es', `platform.${g.original.platform}`), t('en', `platform.${g.original.platform}`), ...g.genres.flatMap((x) => [t('es', `genre.${x}`), t('en', `genre.${x}`)])]
+  .join(' ')
+  .toLowerCase();
+---
+<article
+  class="game-card h-full"
+  data-spot
+  data-reveal
+  style={style}
+  data-game-card
+  data-id={g.id}
+  data-name={g.name}
+  data-platform={g.original.platform}
+  data-genres={g.genres.join(' ')}
+  data-status={g.status}
+  data-coop={String(g.coop)}
+  data-competitive={String(g.competitive)}
+  data-players={playersMax}
+  data-updated={view.lastUpdated ?? ''}
+  data-order={g.order}
+  data-search={searchText}
+>
+  <div class="art">
+    <img class="art-key" src={asset(`art/${g.art.key}`)} alt="" width="1600" height="900" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <div class="absolute top-3 left-3 z-[3] flex flex-wrap gap-2">
+      <StatusBadge status={g.status} lang={lang} />
+    </div>
+    <img src={asset(`art/${g.art.emblem}`)} alt="" width="56" height="56" loading="lazy" decoding="async" class="absolute z-[3] right-4 bottom-1 w-14 h-14 rounded-xl ring-1 ring-white/15 shadow-xl shadow-black/50" />
+  </div>
+  <div class="p-5 pt-3 flex flex-col gap-4 flex-1">
+    <div class="flex flex-col gap-1.5">
+      <p class="text-[0.72rem] font-semibold uppercase tracking-[0.14em] dim">{t(lang, `platform.${g.original.platform}`)} · {g.original.year}</p>
+      <H class="h-card"><a class="card-link" href={gameUrl(g.slug, lang)}>{g.name}</a></H>
+      <p class="muted text-sm leading-relaxed line-clamp-2">{g.tagline[lang]}</p>
+    </div>
+    <ul class="flex flex-wrap gap-1.5" aria-label={t(lang, 'game.genre')}>
+      {g.coop && <li class="chip" style="color:var(--accent)"><Handshake aria-hidden="true" />{t(lang, 'mode.coop')}</li>}
+      {g.competitive && <li class="chip" style="color:var(--accent)"><Swords aria-hidden="true" />{t(lang, 'mode.competitive')}</li>}
+      {g.genres.slice(0, 2).map((x) => <li class="chip">{t(lang, `genre.${x}`)}</li>)}
+    </ul>
+    <dl class="stat-row">
+      <div class="stat">
+        <dt>{t(lang, 'game.players')}</dt>
+        <dd class="inline-flex items-center gap-1.5">
+          <Users size={14} aria-hidden="true" style="color:var(--accent)" />
+          {verified ? playersLabel(verified) : <span class="dim" title={`${t(lang, 'game.playersPlanned')}: ${playersLabel(g.players.planned)}`}>{playersLabel(g.players.planned)}*<span class="sr-only"> ({t(lang, 'game.playersPlanned')})</span></span>}
+        </dd>
+      </div>
+      <div class="stat">
+        <dt>{t(lang, 'game.version')}</dt>
+        <dd title={latest?.version}>{latest ? latest.version : <span class="dim">—</span>}</dd>
+      </div>
+      <div class="stat">
+        <dt>{t(lang, 'game.updated')}</dt>
+        <dd>{view.lastUpdated ? <time datetime={view.lastUpdated}>{formatDate(view.lastUpdated, lang, { year: undefined })}</time> : <span class="dim">—</span>}</dd>
+      </div>
+    </dl>
+    <div class="raise mt-auto flex flex-wrap gap-2">
+      <a href={gameUrl(g.slug, lang)} class="btn btn-ghost btn-sm flex-1" tabindex="-1" aria-hidden="true">
+        {t(lang, 'game.info')}<ArrowRight size={16} class="icon-shift" aria-hidden="true" />
+      </a>
+      {downloadsEnabled && view.downloadable?.installer ? (
+        <a href={gameUrl(g.slug, lang, '#descarga')} class="btn btn-accent btn-sm flex-1">
+          <Download size={16} aria-hidden="true" />{t(lang, 'game.download')}<span class="sr-only"> {g.name}</span>
+        </a>
+      ) : (
+        <span class="btn btn-sm flex-1 !whitespace-normal text-center" aria-disabled="true">{t(lang, 'game.notAvailable')}</span>
+      )}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,83 @@
+---
+import { Download, ArrowUpRight, ShieldCheck, TriangleExclamationPoint, Lock, Monitor, HardDrive, CalendarDays, FileArchive } from '@lucide/astro';
+import ChannelBadge from './ChannelBadge.astro';
+import CopyButton from './CopyButton.astro';
+import type { Locale } from '../data/games.ts';
+import type { GameView } from '../lib/catalog.ts';
+import { t } from '../i18n/utils.ts';
+import { formatBytes, formatDate, formatNumber } from '../lib/format.ts';
+
+interface Props { view: GameView; lang: Locale; headingLevel?: 'h2' | 'h3' }
+const { view, lang, headingLevel: H = 'h3' } = Astro.props;
+const { game: g, downloadable: r, downloadsEnabled } = view;
+const inst = r?.installer ?? null;
+const checksumAsset = r?.assets.find((a) => a.kind === 'checksum') ?? null;
+const ps = inst ? `Get-FileHash .\\${inst.name} -Algorithm SHA256` : '';
+---
+<div class="dl panel overflow-hidden" style={`--accent:${g.theme.accent};--accent2:${g.theme.accent2};--glow:${g.theme.glow}`} data-download-panel data-game={g.id}>
+  {downloadsEnabled && r && inst ? (
+    <div class="grid lg:grid-cols-[1.25fr_1fr]">
+      <div class="p-5 md:p-7 flex flex-col gap-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <ChannelBadge channel={r.channel} lang={lang} />
+          {r.channel !== 'stable' && <span class="chip !text-[var(--color-warn)]"><TriangleExclamationPoint aria-hidden="true" />{t(lang, 'downloads.experimentalWarn')}</span>}
+        </div>
+        <div>
+          <p class="label">{t(lang, 'downloads.latest')}</p>
+          <H class="font-display font-bold text-3xl md:text-4xl mono" style="color:var(--accent)">{r.version}</H>
+          {r.name !== r.tag && <p class="muted mt-1">{r.name}</p>}
+        </div>
+        <dl class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+          <div class="stat"><dt class="inline-flex items-center gap-1"><Monitor size={12} aria-hidden="true" />{t(lang, 'downloads.os')}</dt><dd class="!whitespace-normal">{g.distribution.os.join(', ')}</dd></div>
+          <div class="stat"><dt class="inline-flex items-center gap-1"><HardDrive size={12} aria-hidden="true" />{t(lang, 'downloads.size')}</dt><dd>{formatBytes(inst.size, lang)}</dd></div>
+          <div class="stat col-span-2 sm:col-span-1"><dt class="inline-flex items-center gap-1"><CalendarDays size={12} aria-hidden="true" />{t(lang, 'downloads.published')}</dt><dd><time datetime={r.publishedAt}>{formatDate(r.publishedAt, lang)}</time></dd></div>
+        </dl>
+        <div class="flex flex-wrap gap-3">
+          <a class="btn btn-accent" href={inst.url} rel="noopener" data-download-link>
+            <Download size={18} aria-hidden="true" />{t(lang, 'downloads.button')}
+          </a>
+          {g.distribution.showRepoLink && (
+            <a class="btn btn-ghost" href={r.url} target="_blank" rel="noopener noreferrer">{t(lang, 'downloads.release')}<ArrowUpRight size={16} aria-hidden="true" /><span class="sr-only">{t(lang, 'a11y.external')}</span></a>
+          )}
+        </div>
+        <p class="text-xs dim inline-flex items-start gap-1.5"><FileArchive size={14} class="shrink-0 mt-0.5" aria-hidden="true" /><span class="break-all">{t(lang, 'downloads.file')}: <span class="mono">{inst.name}</span>{checksumAsset && <> · <a class="underline hover:text-white" href={checksumAsset.url} rel="noopener">{checksumAsset.name}</a></>}</span></p>
+      </div>
+      <div class="p-5 md:p-7 flex flex-col gap-4 bg-black/25 border-t lg:border-t-0 lg:border-l border-[var(--line)]">
+        <div>
+          <p class="label inline-flex items-center gap-1.5"><ShieldCheck size={14} aria-hidden="true" class="text-[var(--color-ok)]" />{t(lang, 'downloads.sha')}</p>
+          {inst.sha256 ? (
+            <div class="flex flex-col gap-2">
+              <code class="hash mono" data-sha>{inst.sha256}</code>
+              <CopyButton value={inst.sha256} label={t(lang, 'downloads.copy')} done={t(lang, 'downloads.copied')} />
+            </div>
+          ) : <p class="text-sm dim">—</p>}
+        </div>
+        <div>
+          <p class="label">{t(lang, 'downloads.verify')}</p>
+          <code class="hash mono !text-[var(--muted)]">{ps}</code>
+        </div>
+        <p class="text-xs dim leading-relaxed inline-flex gap-1.5"><Lock size={14} class="shrink-0 mt-0.5" aria-hidden="true" />{t(lang, 'downloads.smartscreen')}</p>
+        {view.installerDownloads > 0 && (
+          <p class="text-xs dim leading-relaxed" data-stats>
+            <span class="text-[var(--muted)] font-semibold">{t(lang, 'downloads.count', { n: formatNumber(view.installerDownloads, lang) })}.</span> {t(lang, 'downloads.statsNote')}
+          </p>
+        )}
+      </div>
+    </div>
+  ) : (
+    <div class="p-5 md:p-7 flex flex-col sm:flex-row sm:items-center gap-4">
+      <span class="w-12 h-12 shrink-0 grid place-items-center rounded-xl border border-[var(--line-strong)] bg-white/5" aria-hidden="true"><Lock size={20} /></span>
+      <div class="flex-1">
+        <H class="font-display font-bold text-lg">{t(lang, 'downloads.disabled')}</H>
+        <p class="muted text-sm mt-1">{g.distribution.disabledReason?.[lang] ?? t(lang, 'game.changelogEmpty')}</p>
+        {view.latest && <p class="text-xs dim mt-2">{t(lang, 'game.version')}: <span class="mono">{view.latest.version}</span> · <ChannelBadge channel={view.latest.channel} lang={lang} class="!text-[0.62rem] align-middle" /></p>}
+      </div>
+      <span class="btn btn-sm" aria-disabled="true">{t(lang, 'game.notAvailable')}</span>
+    </div>
+  )}
+</div>
+<style>
+  .dl { border-color: color-mix(in oklab, var(--accent) 28%, var(--line)); }
+  .dl::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2), transparent); }
+  .hash { display: block; padding: .65rem .75rem; border-radius: 10px; background: rgb(0 0 0 / .4); border: 1px solid var(--line); font-size: .78rem; line-height: 1.5; word-break: break-all; color: var(--text); }
+</style>

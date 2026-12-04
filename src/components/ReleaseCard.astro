@@ -1,0 +1,79 @@
+---
+import { ArrowUpRight, ChevronDown, Download, CalendarDays } from '@lucide/astro';
+import ChannelBadge from './ChannelBadge.astro';
+import type { Game, Locale } from '../data/games.ts';
+import type { NormalizedRelease } from '../lib/releases.ts';
+import { t, gameUrl, asset } from '../i18n/utils.ts';
+import { formatDate, formatBytes } from '../lib/format.ts';
+import { renderMarkdown } from '../lib/markdown.ts';
+
+interface Props {
+  game: Game;
+  release: NormalizedRelease;
+  lang: Locale;
+  compact?: boolean;
+  showGame?: boolean;
+  downloads?: boolean;
+  delay?: number;
+}
+const { game: g, release: r, lang, compact = false, showGame = true, downloads = false, delay = 0 } = Astro.props;
+const style = `--accent:${g.theme.accent};--accent2:${g.theme.accent2};--glow:${g.theme.glow};--d:${delay}`;
+const linkOfficial = g.distribution.showRepoLink;
+const html = compact ? '' : renderMarkdown(r.notes);
+---
+<article
+  class="release panel overflow-hidden"
+  style={style}
+  data-release
+  data-game={g.id}
+  data-channel={r.channel}
+  data-reveal
+>
+  <span class="release-stripe" aria-hidden="true"></span>
+  <div class="p-5 md:p-6 flex flex-col gap-3">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+      {showGame && (
+        <a href={gameUrl(g.slug, lang)} class="inline-flex items-center gap-2 font-display font-semibold hover:text-white muted">
+          <img src={asset(`art/${g.art.emblem}`)} alt="" width="28" height="28" class="w-7 h-7 rounded-md" loading="lazy" />{g.name}
+        </a>
+      )}
+      <ChannelBadge channel={r.channel} lang={lang} />
+      <span class="inline-flex items-center gap-1.5 text-sm dim ml-auto"><CalendarDays size={14} aria-hidden="true" /><time datetime={r.publishedAt}>{formatDate(r.publishedAt, lang)}</time></span>
+    </div>
+    <h3 class="font-display text-xl md:text-[1.4rem] font-bold leading-tight">
+      <span class="mono text-[0.95em]" style="color:var(--accent)">{r.version}</span>
+      {r.name && r.name !== r.tag && <span class="block text-base font-semibold muted mt-1 font-sans">{r.name}</span>}
+    </h3>
+    {r.summary && <p class="muted text-sm leading-relaxed">{r.summary}</p>}
+
+    {!compact && r.notes && (
+      <details class="disclosure group">
+        <summary class="inline-flex items-center gap-2 text-sm font-semibold" style="color:var(--accent)">
+          <span class="group-open:hidden">{t(lang, 'updates.viewNotes')}</span>
+          <span class="hidden group-open:inline">{t(lang, 'updates.hideNotes')}</span>
+          <ChevronDown size={16} class="chev" aria-hidden="true" />
+        </summary>
+        <div class="prose-notes mt-4 max-h-[32rem] overflow-y-auto pr-2" set:html={html} />
+      </details>
+    )}
+
+    <div class="flex flex-wrap gap-2 pt-1">
+      {downloads && r.installer && (
+        <a class="btn btn-accent btn-sm" href={r.installer.url} rel="noopener" data-download-link>
+          <Download size={16} aria-hidden="true" />{t(lang, 'game.download')} <span class="opacity-75 font-sans font-medium">· {formatBytes(r.installer.size, lang)}</span>
+        </a>
+      )}
+      {linkOfficial && (
+        <a class="btn btn-ghost btn-sm" href={r.url} target="_blank" rel="noopener noreferrer">
+          {t(lang, 'game.officialNotes')}<ArrowUpRight size={15} aria-hidden="true" /><span class="sr-only">{t(lang, 'a11y.external')}</span>
+        </a>
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .release { transition: border-color .3s, transform .4s var(--ease-out); }
+  .release:hover { border-color: color-mix(in oklab, var(--accent) 40%, transparent); }
+  .release-stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--accent), var(--accent2)); box-shadow: 0 0 18px var(--glow); }
+</style>

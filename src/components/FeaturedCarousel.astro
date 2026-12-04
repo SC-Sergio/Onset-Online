@@ -1,0 +1,227 @@
+---
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, Users, Download } from '@lucide/astro';
+import StatusBadge from './StatusBadge.astro';
+import type { Locale } from '../data/games.ts';
+import type { GameView } from '../lib/catalog.ts';
+import { t, gameUrl, asset } from '../i18n/utils.ts';
+import { playersLabel, formatDate } from '../lib/format.ts';
+
+interface Props { views: GameView[]; lang: Locale }
+const { views, lang } = Astro.props;
+---
+<div class="carousel" data-carousel data-interval="7000" role="region" aria-roledescription="carousel" aria-label={t(lang, 'home.featuredTitle')}>
+  <div class="carousel-stage">
+    {views.map((v, i) => {
+      const g = v.game;
+      return (
+        <section
+          class="slide"
+          data-slide
+          data-active={i === 0 ? 'true' : 'false'}
+          aria-hidden={i === 0 ? undefined : 'true'}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} ${t(lang, 'common.of')} ${views.length}: ${g.name}`}
+          style={`--accent:${g.theme.accent};--accent2:${g.theme.accent2};--glow:${g.theme.glow};--surface:${g.theme.surface}`}
+          inert={i === 0 ? undefined : true}
+        >
+          <img class="slide-art" src={asset(`art/${g.art.key}`)} alt="" width="1600" height="900" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+          <div class="slide-shade" aria-hidden="true"></div>
+          <div class="slide-content">
+            <div class="flex flex-wrap items-center gap-2">
+              <StatusBadge status={g.status} lang={lang} />
+              <span class="chip">{t(lang, `platform.${g.original.platform}`)}</span>
+            </div>
+            <h3 class="slide-title">{g.name}</h3>
+            <p class="slide-tag">{g.tagline[lang]}</p>
+            <ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm muted">
+              <li class="inline-flex items-center gap-1.5"><Users size={15} aria-hidden="true" style="color:var(--accent)" />
+                {g.players.verified ? `${playersLabel(g.players.verified)} ${t(lang, 'game.players').toLowerCase()}` : `${t(lang, 'game.playersPlanned')}: ${playersLabel(g.players.planned)}`}
+              </li>
+              {v.latest && <li><span class="dim">{t(lang, 'game.version')}</span> <span class="font-semibold text-white">{v.latest.version}</span></li>}
+              {v.lastUpdated && <li><span class="dim">{t(lang, 'game.updated')}</span> <time class="text-white font-semibold" datetime={v.lastUpdated}>{formatDate(v.lastUpdated, lang)}</time></li>}
+            </ul>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a class="btn btn-accent" href={gameUrl(g.slug, lang)}>{t(lang, 'game.info')}<ArrowRight size={18} class="icon-shift" aria-hidden="true" /></a>
+              {v.downloadsEnabled && <a class="btn btn-ghost" href={gameUrl(g.slug, lang, '#descarga')}><Download size={18} aria-hidden="true" />{t(lang, 'game.download')}</a>}
+            </div>
+          </div>
+        </section>
+      );
+    })}
+  </div>
+
+  <div class="carousel-controls">
+    <div class="flex items-center gap-2">
+      <button type="button" class="ctrl" data-prev aria-label={t(lang, 'a11y.prev')}><ChevronLeft size={20} aria-hidden="true" /></button>
+      <button type="button" class="ctrl" data-next aria-label={t(lang, 'a11y.next')}><ChevronRight size={20} aria-hidden="true" /></button>
+      <button type="button" class="ctrl" data-toggle aria-label={t(lang, 'a11y.pause')} data-label-pause={t(lang, 'a11y.pause')} data-label-play={t(lang, 'a11y.play')}>
+        <Pause size={18} class="i-pause" aria-hidden="true" /><Play size={18} class="i-play hidden" aria-hidden="true" />
+      </button>
+    </div>
+    <div class="thumbs" role="tablist" aria-label={t(lang, 'home.featured')}>
+      {views.map((v, i) => (
+        <button
+          type="button"
+          role="tab"
+          class="thumb"
+          data-dot={i}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-label={`${t(lang, 'a11y.slide')} ${i + 1}: ${v.game.name}`}
+          style={`--accent:${v.game.theme.accent}`}
+        >
+          <img src={asset(`art/${v.game.art.emblem}`)} alt="" width="40" height="40" loading="lazy" />
+          <span class="thumb-name">{v.game.name}</span>
+          <span class="thumb-bar" aria-hidden="true"><span></span></span>
+        </button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .carousel { position: relative; }
+  .carousel-stage {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    aspect-ratio: 21 / 9;
+    min-height: 420px;
+    background: #05070d;
+    box-shadow: 0 40px 120px -50px rgb(0 0 0 / .9);
+  }
+  .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s var(--ease-out), visibility 0s linear .9s; }
+  .slide[data-active='true'] { opacity: 1; visibility: visible; transition: opacity .9s var(--ease-out); }
+  .slide-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 7.5s linear; }
+  .slide[data-active='true'] .slide-art { transform: scale(1); }
+  .slide-shade {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgb(4 6 11 / .94) 0%, rgb(4 6 11 / .75) 34%, rgb(4 6 11 / .1) 70%),
+      linear-gradient(0deg, rgb(4 6 11 / .85), transparent 45%);
+  }
+  .slide-content {
+    position: relative; z-index: 2; height: 100%;
+    display: flex; flex-direction: column; justify-content: flex-end; gap: .9rem;
+    padding: clamp(1.25rem, 4vw, 3.5rem);
+    max-width: 640px;
+  }
+  .slide-title { font-size: clamp(1.9rem, 4.4vw, 3.6rem); font-weight: 700; text-shadow: 0 4px 30px rgb(0 0 0 / .6); }
+  .slide-tag { font-size: clamp(1rem, 1.5vw, 1.2rem); color: var(--text); opacity: .88; max-width: 46ch; }
+  .slide[data-active='true'] .slide-content > * { animation: rise .8s var(--ease-out) both; }
+  .slide[data-active='true'] .slide-content > *:nth-child(2) { animation-delay: .06s; }
+  .slide[data-active='true'] .slide-content > *:nth-child(3) { animation-delay: .12s; }
+  .slide[data-active='true'] .slide-content > *:nth-child(4) { animation-delay: .18s; }
+  .slide[data-active='true'] .slide-content > *:nth-child(5) { animation-delay: .24s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+  .carousel-controls { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
+  .ctrl { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line-strong); background: rgb(255 255 255 / .04); color: var(--text); transition: background .2s, transform .2s; }
+  .ctrl:hover { background: rgb(255 255 255 / .1); transform: translateY(-1px); }
+  .thumbs { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .5rem; }
+  .thumb {
+    position: relative; display: flex; align-items: center; gap: .6rem; min-height: 56px; padding: .45rem .6rem; text-align: left;
+    border-radius: 12px; border: 1px solid var(--line); background: rgb(255 255 255 / .02); color: var(--muted);
+    font-family: var(--font-display); font-weight: 600; font-size: .85rem; overflow: hidden; transition: border-color .3s, background .3s, color .3s;
+  }
+  .thumb img { width: 36px; height: 36px; border-radius: 9px; flex: none; }
+  .thumb-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .thumb:hover { color: var(--text); background: rgb(255 255 255 / .05); }
+  .thumb[aria-selected='true'] { color: var(--text); border-color: color-mix(in oklab, var(--accent) 55%, transparent); background: color-mix(in oklab, var(--accent) 9%, transparent); }
+  .thumb-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgb(255 255 255 / .06); }
+  .thumb-bar span { display: block; height: 100%; width: 0; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  .thumb[aria-selected='true'] .thumb-bar span { width: 100%; }
+  [data-playing='true'] .thumb[aria-selected='true'] .thumb-bar span { animation: progress var(--interval, 7000ms) linear both; }
+  @keyframes progress { from { width: 0; } to { width: 100%; } }
+
+  @media (max-width: 1023px) {
+    .thumb-name { display: none; }
+    .thumb { justify-content: center; }
+  }
+  @media (max-width: 767px) {
+    .carousel-stage { aspect-ratio: auto; min-height: 560px; }
+    .slide-shade { background: linear-gradient(0deg, rgb(4 6 11 / .97) 0%, rgb(4 6 11 / .8) 45%, rgb(4 6 11 / .15) 80%); }
+    .slide-art { height: 62%; }
+    .carousel-controls { flex-direction: column-reverse; align-items: stretch; }
+    .carousel-controls > div:first-child { justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slide-art, .slide[data-active='true'] .slide-art { transform: none; transition: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]');
+    const interval = Number(root.dataset.interval) || 7000;
+    root.style.setProperty('--interval', `${interval}ms`);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let index = 0;
+    let timer: number | undefined;
+    let playing = !reduce;
+    let userPaused = reduce;
+
+    const show = (i: number, focus = false) => {
+      index = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        const on = k === index;
+        s.dataset.active = String(on);
+        if (on) { s.removeAttribute('aria-hidden'); s.removeAttribute('inert'); }
+        else { s.setAttribute('aria-hidden', 'true'); s.setAttribute('inert', ''); }
+      });
+      dots.forEach((d, k) => { d.setAttribute('aria-selected', String(k === index)); d.tabIndex = k === index ? 0 : -1; });
+      if (focus) dots[index]?.focus();
+      restart();
+    };
+    const stop = () => { if (timer) window.clearTimeout(timer); timer = undefined; };
+    const restart = () => {
+      stop();
+      root.dataset.playing = String(playing);
+      // reinicia la animación de progreso
+      const bar = dots[index]?.querySelector<HTMLElement>('.thumb-bar span');
+      if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+      if (playing) timer = window.setTimeout(() => show(index + 1), interval);
+    };
+    const setPlaying = (p: boolean) => {
+      playing = p;
+      if (toggle) {
+        toggle.setAttribute('aria-label', (p ? toggle.dataset.labelPause : toggle.dataset.labelPlay) ?? '');
+        toggle.querySelector('.i-pause')?.classList.toggle('hidden', !p);
+        toggle.querySelector('.i-play')?.classList.toggle('hidden', p);
+      }
+      restart();
+    };
+    root.querySelector('[data-prev]')?.addEventListener('click', () => show(index - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => show(index + 1));
+    toggle?.addEventListener('click', () => { userPaused = playing; setPlaying(!playing); });
+    dots.forEach((d, k) => {
+      d.addEventListener('click', () => show(k));
+      d.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1, true); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1, true); }
+      });
+    });
+    // pausa al interactuar o al salir de pantalla
+    const pauseTemp = () => { if (playing) { stop(); root.dataset.playing = 'false'; } };
+    const resume = () => { if (!userPaused) setPlaying(true); };
+    root.addEventListener('pointerenter', pauseTemp);
+    root.addEventListener('pointerleave', resume);
+    root.addEventListener('focusin', pauseTemp);
+    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget as Node)) resume(); });
+    new IntersectionObserver(([e]) => (e?.isIntersecting ? resume() : pauseTemp())).observe(root);
+    // gestos táctiles
+    let x0: number | null = null;
+    const stage = root.querySelector<HTMLElement>('.carousel-stage');
+    stage?.addEventListener('touchstart', (e) => { x0 = e.touches[0]?.clientX ?? null; }, { passive: true });
+    stage?.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = (e.changedTouches[0]?.clientX ?? x0) - x0;
+      if (Math.abs(dx) > 45) show(index + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    setPlaying(playing);
+  });
+</script>

@@ -1,0 +1,95 @@
+---
+import { RefreshCw, TriangleExclamationPoint, Info } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReleaseCard from '../components/ReleaseCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import type { Locale } from '../data/games.ts';
+import { getCatalog, releaseFeed, syncStatus } from '../lib/catalog.ts';
+import type { Channel } from '../lib/releases.ts';
+import { t, routePath, asset } from '../i18n/utils.ts';
+import { formatDateTime } from '../lib/format.ts';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const feed = releaseFeed();
+const catalog = getCatalog().filter((v) => v.releases.length > 0);
+const channels = (['stable', 'rc', 'beta', 'preview', 'prerelease'] as Channel[]).filter((c) => feed.some((f) => f.release.channel === c));
+const sync = syncStatus();
+const enabledIds = new Set(getCatalog().filter((v) => v.downloadsEnabled).map((v) => v.game.id));
+---
+<BaseLayout lang={lang} alternates={{ es: routePath('updates', 'es'), en: routePath('updates', 'en') }} current="updates" title={t(lang, 'updates.title')} description={t(lang, 'updates.subtitle')}>
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading as="h1" kicker={t(lang, 'nav.updates')} title={t(lang, 'updates.title')} text={t(lang, 'updates.subtitle')}>
+        <p class="inline-flex flex-wrap items-center gap-2 text-sm dim mt-1">
+          <RefreshCw size={14} aria-hidden="true" style="color:var(--color-cyan)" />{t(lang, 'updates.lastSync')}:
+          <time class="text-[var(--muted)] font-semibold" datetime={sync.lastSuccess ?? sync.generatedAt}>{formatDateTime(sync.lastSuccess ?? sync.generatedAt, lang)}</time>
+          · GitHub Releases
+        </p>
+        {sync.anyStale && <p class="inline-flex items-center gap-2 text-sm text-[var(--color-warn)]" data-stale><TriangleExclamationPoint size={16} aria-hidden="true" />{t(lang, 'updates.stale')}</p>}
+      </SectionHeading>
+
+      <div class="panel p-4 md:p-5 flex flex-col gap-4 mb-8" data-update-filters>
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label={t(lang, 'updates.game')}>
+          <span class="label !mb-0 mr-1 w-20">{t(lang, 'updates.game')}</span>
+          <button type="button" class="toggle-chip" data-filter-game="" aria-pressed="true">{t(lang, 'updates.allGames')}</button>
+          {catalog.map((v) => (
+            <button type="button" class="toggle-chip" data-filter-game={v.game.id} aria-pressed="false">
+              <img src={asset(`art/${v.game.art.emblem}`)} alt="" width="20" height="20" class="w-5 h-5 rounded" />{v.game.name}
+            </button>
+          ))}
+        </div>
+        <div class="hairline"></div>
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label={t(lang, 'updates.channel')}>
+          <span class="label !mb-0 mr-1 w-20">{t(lang, 'updates.channel')}</span>
+          <button type="button" class="toggle-chip" data-filter-channel="" aria-pressed="true">{t(lang, 'updates.allChannels')}</button>
+          {channels.map((c) => <button type="button" class="toggle-chip" data-filter-channel={c} aria-pressed="false">{t(lang, `channel.${c}`)}</button>)}
+        </div>
+        <p class="text-xs dim flex gap-2"><Info size={14} class="shrink-0 mt-0.5" aria-hidden="true" />{t(lang, 'updates.channelsHelp')}</p>
+      </div>
+
+      <p class="text-sm muted mb-4" aria-live="polite" data-update-count data-template={t(lang, 'updates.count', { n: '{n}', total: '{total}' })}></p>
+      <div class="timeline flex flex-col gap-4" data-update-list>
+        {feed.map((f) => <ReleaseCard game={f.game} release={f.release} lang={lang} downloads={enabledIds.has(f.game.id)} />)}
+      </div>
+      <p class="panel panel-pad text-center muted" data-update-empty hidden>{t(lang, 'updates.empty')}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const list = document.querySelector<HTMLElement>('[data-update-list]');
+  const empty = document.querySelector<HTMLElement>('[data-update-empty]');
+  const count = document.querySelector<HTMLElement>('[data-update-count]');
+  if (list && empty) {
+    const items = [...list.querySelectorAll<HTMLElement>('[data-release]')];
+    const gameBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-filter-game]')];
+    const chBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-filter-channel]')];
+    const params = new URLSearchParams(location.search);
+    let game = params.get('game') ?? '';
+    let channel = params.get('channel') ?? '';
+    if (!gameBtns.some((b) => b.dataset.filterGame === game)) game = '';
+    if (!chBtns.some((b) => b.dataset.filterChannel === channel)) channel = '';
+    const apply = (sync = true) => {
+      let n = 0;
+      for (const el of items) {
+        const ok = (!game || el.dataset.game === game) && (!channel || el.dataset.channel === channel);
+        el.hidden = !ok;
+        if (ok) { n++; el.classList.add('is-visible'); }
+      }
+      gameBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filterGame === game)));
+      chBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filterChannel === channel)));
+      empty.hidden = n > 0;
+      if (count) count.textContent = (count.dataset.template ?? '').replace('{n}', String(n)).replace('{total}', String(items.length));
+      if (sync) {
+        const p = new URLSearchParams();
+        if (game) p.set('game', game);
+        if (channel) p.set('channel', channel);
+        history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
+      }
+    };
+    gameBtns.forEach((b) => b.addEventListener('click', () => { game = b.dataset.filterGame ?? ''; apply(); }));
+    chBtns.forEach((b) => b.addEventListener('click', () => { channel = b.dataset.filterChannel ?? ''; apply(); }));
+    apply(false);
+  }
+</script>
