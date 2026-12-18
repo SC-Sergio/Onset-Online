@@ -4,7 +4,7 @@ import { watchErrors, PAGES_ES, PAGES_EN, GAMES } from './helpers.ts';
 test.describe('navegación y rutas', () => {
   test('el menú principal lleva a cada sección bajo /Onset-Online/', async ({ page }) => {
     await page.goto('');
-    for (const [label, path] of [['Juegos', '/Onset-Online/juegos/'], ['Novedades', '/Onset-Online/novedades/'], ['Descargas', '/Onset-Online/descargas/'], ['Comunidad', '/Onset-Online/comunidad/'], ['Sobre Onset', '/Onset-Online/sobre/']] as const) {
+    for (const [label, path] of [['Juegos', '/Onset-Online/juegos/'], ['Novedades', '/Onset-Online/novedades/'], ['Descargas', '/Onset-Online/descargas/'], ['Comunidad', '/Onset-Online/comunidad/'], ['Acerca de', '/Onset-Online/sobre/']] as const) {
       await page.getByRole('navigation', { name: 'Navegación principal' }).first().getByRole('link', { name: label, exact: true }).click();
       await expect(page).toHaveURL(new RegExp(`${path}$`));
       await expect(page.locator(`header a[aria-current="page"]`).first()).toHaveText(label);
@@ -149,6 +149,17 @@ test.describe('idioma', () => {
 });
 
 test.describe('páginas de juego y descargas', () => {
+  test('el launcher Retro Online Hub se descarga solo desde su repositorio público de releases', async ({ page }) => {
+    for (const path of ['', 'descargas/', 'en/', 'en/downloads/']) {
+      await page.goto(path);
+      const links = page.locator('[data-launcher-download] a[data-launcher-link]');
+      expect(await links.count(), path).toBeGreaterThan(0);
+      for (const a of await links.all()) {
+        expect(await a.getAttribute('href')).toMatch(/^https:\/\/github\.com\/SC-Sergio\/Retro-Online-Hub-Releases\/releases\/(latest|download\/v[^/]+\/Retro-Online-Hub_[^/]+_x64-setup\.exe)$/);
+      }
+    }
+  });
+
   test('descargas habilitadas apuntan solo a releases oficiales y no se inician solas', async ({ page }) => {
     const downloads: string[] = [];
     page.on('download', (d) => downloads.push(d.url()));
@@ -158,7 +169,7 @@ test.describe('páginas de juego y descargas', () => {
     for (const a of await links.all()) {
       expect(await a.getAttribute('href')).toMatch(/^https:\/\/github\.com\/SC-Sergio\/(Zombie-Panic-Online-Updates|BombermanN64-Online-Releases|BMFMO-Online-Releases)\/releases\/download\/[^/]+\/[^/]+\.exe$/);
     }
-    await expect(page.locator('[data-sha]')).toHaveCount(3);
+    await expect(page.locator('[data-download-panel] [data-sha]')).toHaveCount(3);
     for (const s of await page.locator('[data-sha]').all()) expect(await s.textContent()).toMatch(/^[a-f0-9]{64}$/);
     await page.waitForTimeout(500);
     expect(downloads).toEqual([]);

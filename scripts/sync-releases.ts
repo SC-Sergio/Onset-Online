@@ -11,6 +11,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { games } from '../src/data/games.ts';
+import { launcher } from '../src/config/site.ts';
 import { parseReleasesFile } from '../src/lib/releases.ts';
 import { syncReleases, type FetchLike } from '../src/lib/sync.ts';
 
@@ -29,6 +30,7 @@ async function main() {
     token: process.env.GITHUB_TOKEN?.trim() || undefined,
     offline: args.has('--offline'),
     log: (m) => console.log(m),
+    launcher: { repo: launcher.releasesRepo, installerPattern: launcher.installerPattern, excludeAssetPattern: launcher.excludeAssetPattern },
   });
   await writeFile(OUT, `${JSON.stringify(file, null, 2)}\n`, 'utf8');
   console.log(`Releases written to src/data/releases.json (${failures} failure(s)).`);

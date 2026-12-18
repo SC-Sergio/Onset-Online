@@ -22,7 +22,7 @@ const enabledIds = new Set(getCatalog().filter((v) => v.downloadsEnabled).map((v
     <div class="wrap">
       <SectionHeading as="h1" kicker={t(lang, 'nav.updates')} title={t(lang, 'updates.title')} text={t(lang, 'updates.subtitle')}>
         <p class="inline-flex flex-wrap items-center gap-2 text-sm dim mt-1">
-          <RefreshCw size={14} aria-hidden="true" style="color:var(--color-cyan)" />{t(lang, 'updates.lastSync')}:
+          <RefreshCw size={14} aria-hidden="true" style="color:var(--color-ember)" />{t(lang, 'updates.lastSync')}:
           <time class="text-[var(--muted)] font-semibold" datetime={sync.lastSuccess ?? sync.generatedAt}>{formatDateTime(sync.lastSuccess ?? sync.generatedAt, lang)}</time>
           · GitHub Releases
         </p>

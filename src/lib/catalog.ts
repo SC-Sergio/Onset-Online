@@ -66,6 +66,26 @@ export function releaseFeed(file: ReleasesFile = releasesFile()): FeedItem[] {
     .sort((a, b) => Date.parse(b.release.publishedAt) - Date.parse(a.release.publishedAt));
 }
 
+export interface LauncherView {
+  snapshot: RepoSnapshot | null;
+  latest: NormalizedRelease | null;
+  /** Release con instalador y su archivo de sumas SHA-256, si existe. */
+  downloadable: NormalizedRelease | null;
+  checksums: string | null;
+}
+
+export function getLauncher(file: ReleasesFile = releasesFile()): LauncherView {
+  const snapshot = file.launcher ?? null;
+  const releases = snapshot?.releases ?? [];
+  const downloadable = latestDownloadable(releases);
+  return {
+    snapshot,
+    latest: latestRelease(releases),
+    downloadable,
+    checksums: downloadable?.assets.find((a) => a.kind === 'checksum')?.url ?? null,
+  };
+}
+
 export function syncStatus(file: ReleasesFile = releasesFile()) {
   const snaps = Object.values(file.games);
   const synced = snaps.map((s) => s.syncedAt).filter((x): x is string => !!x).sort();

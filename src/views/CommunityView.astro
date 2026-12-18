@@ -13,13 +13,13 @@ const { lang } = Astro.props;
 const cards = [
   { icon: Bug, title: t(lang, 'community.bug'), text: t(lang, 'community.bugText'), href: community.templates.bug, color: '#fb7185' },
   { icon: Lightbulb, title: t(lang, 'community.feature'), text: t(lang, 'community.featureText'), href: community.templates.feature, color: '#fbbf24' },
-  { icon: Gamepad2, title: t(lang, 'community.game'), text: t(lang, 'community.gameText'), href: community.templates.game, color: '#22d3ee' },
+  { icon: Gamepad2, title: t(lang, 'community.game'), text: t(lang, 'community.gameText'), href: community.templates.game, color: '#ff8a4c' },
   { icon: MessageCircleHeart, title: t(lang, 'community.feedback'), text: t(lang, 'community.feedbackText'), href: community.templates.feedback, color: '#a78bfa' },
 ];
 const perGame = getCatalog().filter((v) => v.game.distribution.showRepoLink && v.game.distribution.repo);
 const faq: FaqItem[] = [
   { q: { es: '¿Los juegos son gratuitos?', en: 'Are the games free?' }, a: { es: 'Sí. Todos los lanzadores son gratuitos. Lo que no se distribuye es el juego original: necesitas tu propia copia legítima.', en: 'Yes. Every launcher is free. What is not distributed is the original game: you need your own legitimate copy.' } },
-  { q: { es: '¿Por qué no se incluyen ROMs?', en: 'Why are ROMs not included?' }, a: { es: 'Porque son contenido con derechos de autor de sus propietarios. Onset Online solo distribuye software propio y componentes con licencias que lo permiten.', en: 'Because they are copyrighted content owned by their rights holders. Onset Online only distributes original software and components whose licenses allow it.' } },
+  { q: { es: '¿Por qué no se incluyen ROMs?', en: 'Why are ROMs not included?' }, a: { es: 'Porque son contenido con derechos de autor de sus propietarios. Retro Online Hub solo distribuye software propio y componentes con licencias que lo permiten.', en: 'Because they are copyrighted content owned by their rights holders. Retro Online Hub only distributes original software and components whose licenses allow it.' } },
   { q: { es: '¿Cómo sé que un instalador es auténtico?', en: 'How do I know an installer is authentic?' }, a: { es: 'Descárgalo solo desde los enlaces oficiales y compara su SHA-256 con el publicado en el Centro de descargas. Los lanzadores además verifican firmas criptográficas al actualizarse.', en: 'Download it only from the official links and compare its SHA-256 with the one published in the Download center. Launchers also verify cryptographic signatures when updating.' } },
   { q: { es: '¿Qué significan los estados Beta, Preview o Release candidate?', en: 'What do Beta, Preview or Release candidate mean?' }, a: { es: 'Son versiones jugables pero experimentales. Pueden contener errores y la compatibilidad entre versiones puede cambiar.', en: 'They are playable but experimental builds. They may contain bugs and compatibility between versions may change.' } },
   { q: { es: '¿Necesito cuenta de GitHub?', en: 'Do I need a GitHub account?' }, a: { es: 'No para descargar ni para leer. Solo para publicar reportes o propuestas.', en: 'Not to download or read. Only to post reports or proposals.' } },
@@ -46,7 +46,7 @@ const faq: FaqItem[] = [
 
       <div class="grid gap-5 lg:grid-cols-2 mt-14">
         <div class="panel panel-pad flex flex-col gap-4" data-reveal>
-          <h2 class="font-display text-2xl font-bold inline-flex items-center gap-2"><MessagesSquare size={22} aria-hidden="true" class="text-[var(--color-cyan)]" />{t(lang, 'community.discussions')}</h2>
+          <h2 class="font-display text-2xl font-bold inline-flex items-center gap-2"><MessagesSquare size={22} aria-hidden="true" class="text-[var(--color-ember)]" />{t(lang, 'community.discussions')}</h2>
           <p class="muted">{t(lang, 'community.discussionsText')}</p>
           {community.discussions.enabled ? (
             <a class="btn btn-primary self-start" href={community.discussions.url} target="_blank" rel="noopener noreferrer">{t(lang, 'community.open')}<ArrowUpRight size={16} aria-hidden="true" /></a>

@@ -11,7 +11,7 @@ const sections: { id: string; title: L10n; body: L10n[] }[] = [
     id: 'afiliacion',
     title: { es: 'Proyecto independiente y sin afiliación', en: 'Independent, unaffiliated project' },
     body: [
-      { es: 'Onset Online es un proyecto de aficionado, gratuito y sin ánimo de lucro. No está afiliado, patrocinado ni respaldado por Nintendo, Konami, PopCap Games, Electronic Arts ni por ningún otro titular de los videojuegos originales mencionados.', en: 'Onset Online is a free, non-profit hobby project. It is not affiliated with, sponsored or endorsed by Nintendo, Konami, PopCap Games, Electronic Arts or any other rights holder of the original games mentioned.' },
+      { es: 'Retro Online Hub es un proyecto de aficionado, gratuito y sin ánimo de lucro. No está afiliado, patrocinado ni respaldado por Nintendo, Konami, PopCap Games, Electronic Arts ni por ningún otro titular de los videojuegos originales mencionados.', en: 'Retro Online Hub is a free, non-profit hobby project. It is not affiliated with, sponsored or endorsed by Nintendo, Konami, PopCap Games, Electronic Arts or any other rights holder of the original games mentioned.' },
     ],
   },
   {
@@ -25,14 +25,14 @@ const sections: { id: string; title: L10n; body: L10n[] }[] = [
     id: 'propiedad',
     title: { es: 'Propiedad intelectual y arte', en: 'Intellectual property and art' },
     body: [
-      { es: 'Las ilustraciones, emblemas, logotipo e interfaz de esta web son creaciones originales de Onset Online. No se usan portadas, personajes, capturas ni logotipos de los juegos originales. Las imágenes marcadas como «Arte conceptual» no son capturas de los juegos.', en: 'The illustrations, emblems, logo and interface of this site are original Onset Online creations. No box art, characters, screenshots or logos from the original games are used. Images labeled “Concept art” are not game screenshots.' },
+      { es: 'Las ilustraciones, emblemas, logotipo e interfaz de esta web son creaciones originales de Retro Online Hub. No se usan portadas, personajes, capturas ni logotipos de los juegos originales. Las imágenes marcadas como «Arte conceptual» no son capturas de los juegos.', en: 'The illustrations, emblems, logo and interface of this site are original Retro Online Hub creations. No box art, characters, screenshots or logos from the original games are used. Images labeled “Concept art” are not game screenshots.' },
     ],
   },
   {
     id: 'distribucion',
     title: { es: 'Distribución de archivos', en: 'File distribution' },
     body: [
-      { es: 'Onset Online no aloja instaladores: enlaza archivos publicados en repositorios públicos de GitHub del propio desarrollador. Esos paquetes contienen lanzadores, parches y código propio, además de componentes de terceros cuyas licencias permiten su redistribución.', en: 'Onset Online does not host installers: it links files published in the developer’s own public GitHub repositories. Those packages contain launchers, patches and original code, plus third-party components whose licenses allow redistribution.' },
+      { es: 'Retro Online Hub no aloja instaladores: enlaza archivos publicados en repositorios públicos de GitHub del propio desarrollador. Esos paquetes contienen lanzadores, parches y código propio, además de componentes de terceros cuyas licencias permiten su redistribución.', en: 'Retro Online Hub does not host installers: it links files published in the developer’s own public GitHub repositories. Those packages contain launchers, patches and original code, plus third-party components whose licenses allow redistribution.' },
       { es: 'No se distribuyen ROMs, juegos comerciales completos, BIOS, archivos propietarios extraídos, savestates ni partidas guardadas. Para jugar necesitas tu propia copia legítima y compatible del juego original. Que un proyecto sea gratuito o independiente no lo convierte por sí mismo en legal en todas las jurisdicciones: revisa la normativa aplicable en tu país.', en: 'No ROMs, complete commercial games, BIOS, extracted proprietary files, savestates or saved games are distributed. To play you need your own legitimate, compatible copy of the original game. A project being free or independent does not by itself make it legal in every jurisdiction: check the rules that apply in your country.' },
       { es: 'Una descarga solo se habilita en esta web después de revisar su repositorio público. Si no puede verificarse su contenido o procedencia, la descarga permanece deshabilitada.', en: 'A download is only enabled on this site after its public repository has been reviewed. If its content or origin cannot be verified, the download stays disabled.' },
     ],
@@ -66,7 +66,7 @@ const sections: { id: string; title: L10n; body: L10n[] }[] = [
     <div class="wrap grid gap-10 lg:grid-cols-[260px_1fr]">
       <nav class="hidden lg:block" aria-label={t(lang, 'legal.title')}>
         <ul class="sticky top-28 flex flex-col gap-1 border-l border-[var(--line)]">
-          {sections.map((s) => <li><a href={`#${s.id}`} class="block pl-4 py-1.5 text-sm muted hover:text-white -ml-px border-l border-transparent hover:border-[var(--color-cyan)] transition-colors">{s.title[lang]}</a></li>)}
+          {sections.map((s) => <li><a href={`#${s.id}`} class="block pl-4 py-1.5 text-sm muted hover:text-white -ml-px border-l border-transparent hover:border-[var(--color-ember)] transition-colors">{s.title[lang]}</a></li>)}
         </ul>
       </nav>
       <div class="max-w-3xl">

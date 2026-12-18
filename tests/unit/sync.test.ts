@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { syncReleases, type FetchLike } from '../../src/lib/sync.ts';
 import { parseReleasesFile } from '../../src/lib/releases.ts';
 import { games } from '../../src/data/games.ts';
-import { release } from './fixtures.ts';
+import { asset, release } from './fixtures.ts';
 
 const res = (status: number, body: unknown, headers: Record<string, string> = {}) => ({
   ok: status >= 200 && status < 300,
@@ -74,5 +74,32 @@ describe('syncReleases', () => {
     const { file } = await syncReleases(games, parseReleasesFile(null), { ...opts, fetchImpl, offline: true });
     expect(fetchImpl).not.toHaveBeenCalled();
     expect(Object.values(file.games).every((s) => s.error === 'offline mode')).toBe(true);
+  });
+});
+
+describe('syncReleases · launcher', () => {
+  const launcher = { repo: 'SC-Sergio/Retro-Online-Hub-Releases', installerPattern: '^Retro-Online-Hub_.*_x64-setup\\.exe$', excludeAssetPattern: '\\.sig$|^latest\\.json$' };
+  const hubRelease = () =>
+    release('v0.2.0', '2026-12-18T00:00:00Z', {
+      assets: [asset('Retro-Online-Hub_0.2.0_x64-setup.exe', 9_000_000), asset('Retro-Online-Hub_0.2.0_x64-setup.exe.sig', 400), asset('latest.json', 900), asset('SHA256SUMS.txt', 120)],
+    });
+
+  it('syncs the launcher repo separately, keeps the installer and drops updater files', async () => {
+    const fetchImpl = vi.fn<FetchLike>(async (url) => res(200, url.includes('Retro-Online-Hub-Releases') ? [hubRelease()] : []));
+    const { file, failures } = await syncReleases(games, parseReleasesFile(null), { ...opts, fetchImpl, launcher });
+    expect(failures).toBe(0);
+    const r = file.launcher!.releases[0]!;
+    expect(r.installer?.name).toBe('Retro-Online-Hub_0.2.0_x64-setup.exe');
+    expect(r.assets.map((a) => a.name)).toEqual(['Retro-Online-Hub_0.2.0_x64-setup.exe', 'SHA256SUMS.txt']);
+    expect(file.games['launcher']).toBeUndefined();
+  });
+
+  it('keeps the cached launcher release when the API fails', async () => {
+    const ok = vi.fn<FetchLike>(async () => res(200, [hubRelease()]));
+    const { file: previous } = await syncReleases(games, parseReleasesFile(null), { ...opts, fetchImpl: ok, launcher });
+    const down = vi.fn<FetchLike>(async () => res(503, {}));
+    const { file } = await syncReleases(games, previous, { ...opts, fetchImpl: down, launcher, now: '2026-12-19T00:00:00Z' });
+    expect(file.launcher!.stale).toBe(true);
+    expect(file.launcher!.releases[0]!.version).toBe('0.2.0');
   });
 });

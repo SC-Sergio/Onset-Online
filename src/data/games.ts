@@ -1,5 +1,5 @@
 /**
- * CATÁLOGO CENTRAL DE ONSET ONLINE
+ * CATÁLOGO CENTRAL DE Retro Online Hub
  * --------------------------------
  * Para agregar un videojuego nuevo basta con añadir un objeto a `games`
  * (ver docs/GAMES_CATALOG.md). Las páginas, filtros, descargas y novedades
@@ -33,7 +33,7 @@ export interface FaqItem {
 }
 
 export interface GameArt {
-  /** Ilustración principal (public/art). Arte conceptual original de Onset Online. */
+  /** Ilustración principal (public/art). Arte conceptual original de Retro Online Hub. */
   key: string;
   /** Emblema del proyecto (public/art). */
   emblem: string;
@@ -487,8 +487,8 @@ export const games: Game[] = [
     },
     status: 'beta',
     statusNote: {
-      es: 'Playtest: versiones candidatas para jugar con amigos. Distribución pública desde Onset Online en revisión.',
-      en: 'Playtest: release candidates for playing with friends. Public distribution through Onset Online is under review.',
+      es: 'Playtest: versiones candidatas para jugar con amigos. Distribución pública desde Retro Online Hub en revisión.',
+      en: 'Playtest: release candidates for playing with friends. Public distribution through Retro Online Hub is under review.',
     },
     featured: true,
     order: 4,
@@ -534,7 +534,7 @@ export const games: Game[] = [
       { es: 'Tu propia copia legal de Plants vs. Zombies GOTY (el lanzador solo la lee)', en: 'Your own legal copy of Plants vs. Zombies GOTY (the launcher only reads it)' },
     ],
     install: [
-      { es: 'La descarga pública desde Onset Online aún no está habilitada. Esta página se actualizará cuando la distribución esté auditada.', en: 'Public download through Onset Online is not enabled yet. This page will be updated once distribution is audited.' },
+      { es: 'La descarga pública desde Retro Online Hub aún no está habilitada. Esta página se actualizará cuando la distribución esté auditada.', en: 'Public download through Retro Online Hub is not enabled yet. This page will be updated once distribution is audited.' },
     ],
     host: [
       { es: 'El anfitrión abre una sala desde el lanzador y mantiene la autoridad de la partida.', en: 'The host opens a room from the launcher and keeps match authority.' },
@@ -549,7 +549,7 @@ export const games: Game[] = [
     faq: [
       {
         q: { es: '¿Por qué no hay botón de descarga?', en: 'Why is there no download button?' },
-        a: { es: 'Las versiones actuales son de prueba (playtest). Onset Online solo enlaza descargas cuya distribución pública esté auditada.', en: 'Current builds are playtests. Onset Online only links downloads whose public distribution has been audited.' },
+        a: { es: 'Las versiones actuales son de prueba (playtest). Retro Online Hub solo enlaza descargas cuya distribución pública esté auditada.', en: 'Current builds are playtests. Retro Online Hub only links downloads whose public distribution has been audited.' },
       },
       {
         q: { es: '¿Incluye archivos del juego original?', en: 'Does it include files from the original game?' },
@@ -568,8 +568,8 @@ export const games: Game[] = [
       repo: 'SC-Sergio/PvZ-Coop-Online-Updates',
       enabled: false,
       disabledReason: {
-        es: 'Distribución pública en revisión: las versiones actuales son de prueba y sus paquetes aún no se han auditado para enlazarse desde Onset Online.',
-        en: 'Public distribution under review: current builds are playtests and their packages have not yet been audited to be linked from Onset Online.',
+        es: 'Distribución pública en revisión: las versiones actuales son de prueba y sus paquetes aún no se han auditado para enlazarse desde Retro Online Hub.',
+        en: 'Public distribution under review: current builds are playtests and their packages have not yet been audited to be linked from Retro Online Hub.',
       },
       os: ['Windows'],
       issuesUrl: ISSUES_ONSET,

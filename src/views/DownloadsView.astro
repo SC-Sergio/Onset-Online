@@ -2,6 +2,7 @@
 import { ShieldCheck, ArrowRight, Disc3, ListChecks } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DownloadPanel from '../components/DownloadPanel.astro';
+import LauncherDownload from '../components/LauncherDownload.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import type { Locale } from '../data/games.ts';
@@ -18,8 +19,13 @@ const catalog = getCatalog().sort((a, b) => Number(b.downloadsEnabled) - Number(
     <div class="wrap">
       <SectionHeading as="h1" kicker={t(lang, 'nav.downloads')} title={t(lang, 'downloads.title')} text={t(lang, 'downloads.subtitle')} />
 
+      <div class="mb-14" id="hub"><LauncherDownload lang={lang} variant="full" /></div>
+
+      <h2 class="h-section mb-3">{t(lang, 'downloads.gamesTitle')}</h2>
+      <p class="muted mb-8 max-w-3xl">{t(lang, 'launcher.gamesNote')}</p>
+
       <div class="panel panel-pad flex flex-col md:flex-row gap-4 md:items-center mb-10 safety" data-reveal>
-        <span class="w-12 h-12 shrink-0 grid place-items-center rounded-xl text-[#04121a]" style="background:var(--brand-grad)"><ShieldCheck size={24} aria-hidden="true" /></span>
+        <span class="w-12 h-12 shrink-0 grid place-items-center rounded-xl text-[#1c0b06]" style="background:var(--brand-grad)"><ShieldCheck size={24} aria-hidden="true" /></span>
         <div>
           <h2 class="font-display font-bold text-lg">{t(lang, 'downloads.safety')}</h2>
           <p class="muted text-sm mt-1">{t(lang, 'downloads.safetyText')}</p>
@@ -70,5 +76,5 @@ const catalog = getCatalog().sort((a, b) => Number(b.downloadsEnabled) - Number(
   </section>
 </BaseLayout>
 <style>
-  .safety { border-color: rgb(34 211 238 / .3); background: radial-gradient(30rem 14rem at 0% 0%, rgb(34 211 238 / .1), transparent 70%), var(--glass), rgb(11 15 27 / .72); }
+  .safety { border-color: rgb(255 138 76 / .3); background: radial-gradient(30rem 14rem at 0% 0%, rgb(255 138 76 / .1), transparent 70%), var(--glass), rgb(11 15 27 / .72); }
 </style>

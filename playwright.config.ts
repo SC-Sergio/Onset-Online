@@ -10,6 +10,8 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}/Onset-Online/`,
     trace: 'retain-on-failure',
+    // Local: PW_CHANNEL=msedge usa el Edge del sistema en lugar de descargar Chromium.
+    ...(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}),
   },
   webServer: {
     command: `npx astro preview --port ${PORT}`,

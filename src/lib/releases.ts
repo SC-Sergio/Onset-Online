@@ -63,6 +63,8 @@ export interface ReleasesFile {
   generatedAt: string;
   source: 'github-rest-api';
   games: Record<string, RepoSnapshot>;
+  /** Releases del launcher Retro Online Hub (repositorio público de distribución). */
+  launcher?: RepoSnapshot;
 }
 
 /** Subconjunto de la respuesta de la API de GitHub que utilizamos. */

@@ -669,12 +669,12 @@ const emblems = {
   ),
 };
 
-/* ═════════════════════════ MARCA ONSET ONLINE ═════════════════════════ */
-const ISO_DEFS = `<linearGradient id="og" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>`;
-const ISO_BODY = `<path d="M43.9 11.4 A23.8 23.8 0 1 1 20.1 11.4" fill="none" stroke="url(#og)" stroke-width="6.4" stroke-linecap="round"/><path d="M27.2 23.6 C27.2 22 28.9 21.1 30.2 21.9 L42.3 29.6 C43.6 30.4 43.6 32.3 42.3 33.1 L30.2 40.8 C28.9 41.6 27.2 40.7 27.2 39.1Z" fill="url(#og)"/><circle cx="32" cy="7.2" r="3.6" fill="#22d3ee"/>`;
+/* ═════════════════════ MARCA RETRO ONLINE HUB (portal del launcher) ═════════════════════ */
+const ISO_DEFS = `<linearGradient id="ohe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb25b"/><stop offset=".55" stop-color="#ff6a3d"/><stop offset="1" stop-color="#e2366b"/></linearGradient><linearGradient id="ohc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4f7bff"/><stop offset="1" stop-color="#43d9c5"/></linearGradient>`;
+const ISO_BODY = `<path d="M32 11 L50.2 21.5 L50.2 42.5 L32 53 L13.8 42.5 L13.8 21.5 Z" fill="none" stroke="url(#ohe)" stroke-width="4" stroke-linejoin="round"/><ellipse cx="32" cy="32" rx="22.5" ry="8" fill="none" stroke="url(#ohc)" stroke-width="1.75" transform="rotate(-28 32 32)"/><path d="M28.4 25.1 L40 32 L28.4 38.9 Z" fill="url(#ohe)" stroke="url(#ohe)" stroke-width="2.25" stroke-linejoin="round"/><circle cx="51.9" cy="21.6" r="2.5" fill="#43d9c5"/><circle cx="12.1" cy="42.5" r="1.9" fill="#4f7bff"/>`;
 const isotype = (bg: boolean) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Onset Online"><defs>${ISO_DEFS}</defs>${bg ? '<rect width="64" height="64" rx="14" fill="#070a12"/>' : ''}${ISO_BODY}</svg>\n`;
-const horizontal = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 64" width="360" height="64" role="img" aria-label="Onset Online"><defs>${ISO_DEFS}</defs>${ISO_BODY}<text x="78" y="42" font-family="'Chakra Petch','Segoe UI',Arial,sans-serif" font-weight="700" font-size="30" letter-spacing="2" fill="#eef1f8">ONSET</text><text x="196" y="42" font-family="'Chakra Petch','Segoe UI',Arial,sans-serif" font-weight="500" font-size="30" letter-spacing="2" fill="url(#og)">ONLINE</text></svg>\n`;
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Retro Online Hub"><defs>${ISO_DEFS}</defs>${bg ? '<rect x="2" y="2" width="60" height="60" rx="14" fill="#10131b"/>' : ''}${ISO_BODY}</svg>\n`;
+const horizontal = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 64" width="420" height="64" role="img" aria-label="Retro Online Hub"><defs>${ISO_DEFS}</defs>${ISO_BODY}<text x="76" y="42" font-family="'Chakra Petch','Segoe UI',Arial,sans-serif" font-weight="700" font-size="28" letter-spacing="2" fill="#eef1f8">RETRO ONLINE</text><text x="338" y="42" font-family="'Chakra Petch','Segoe UI',Arial,sans-serif" font-weight="600" font-size="28" letter-spacing="2" fill="url(#ohe)">HUB</text></svg>\n`;
 
 async function main() {
   await mkdir(ART, { recursive: true });

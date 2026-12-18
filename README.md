@@ -1,8 +1,11 @@
-# Onset-Online
+# Retro Online Hub — sitio web
 
-**ONSET ONLINE** — *Los clásicos regresan. Ahora online.*
+**Retro Online Hub** — *Tus clásicos online, en un solo hub.*
 
-Plataforma pública que reúne los proyectos de Onset: clásicos modernizados con multijugador online, cooperativo y nuevas funciones. Catálogo, novedades, centro de descargas oficial y comunidad, en español (predeterminado) e inglés.
+Web pública del launcher gratuito Retro Online Hub (Windows): descarga del launcher desde su
+release pública firmada, catálogo de los proyectos que modernizan clásicos con multijugador
+online, novedades, descargas de cada juego y comunidad, en español (predeterminado) e inglés.
+El código del launcher es privado; aquí solo se enlazan sus instaladores publicados.
 
 🌐 **Sitio:** https://sc-sergio.github.io/Onset-Online/
 

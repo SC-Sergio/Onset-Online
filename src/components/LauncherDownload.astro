@@ -1,0 +1,104 @@
+---
+/**
+ * Descarga del launcher Retro Online Hub. Los datos (versión, tamaño, fecha, SHA-256) salen de
+ * la última release pública sincronizada; sin datos se enlaza la página de releases.
+ *  - variant="hero": botón principal y una línea de datos (inicio).
+ *  - variant="full": tarjeta completa con requisitos e instalación (descargas).
+ */
+import { Download, ArrowUpRight, ShieldCheck, Monitor, HardDrive, CalendarDays, ListChecks, Lock } from '@lucide/astro';
+import CopyButton from './CopyButton.astro';
+import Logo from './Logo.astro';
+import type { Locale } from '../data/games.ts';
+import { getLauncher } from '../lib/catalog.ts';
+import { launcher } from '../config/site.ts';
+import { t } from '../i18n/utils.ts';
+import { formatBytes, formatDate } from '../lib/format.ts';
+
+interface Props { lang: Locale; variant?: 'hero' | 'full' }
+const { lang, variant = 'hero' } = Astro.props;
+const view = getLauncher();
+const r = view.downloadable;
+const inst = r?.installer ?? null;
+const href = inst?.url ?? launcher.latestUrl;
+const ps = inst ? `Get-FileHash .\\${inst.name} -Algorithm SHA256` : '';
+---
+{variant === 'hero' ? (
+  <div class="flex flex-col gap-2.5" data-launcher-download>
+    <div class="flex flex-wrap gap-3">
+      <a href={href} class="btn btn-primary" rel="noopener" data-launcher-link>
+        <Download size={18} aria-hidden="true" />{t(lang, 'launcher.cta')}
+      </a>
+      <slot />
+    </div>
+    <p class="text-xs dim">
+      {r && inst ? (
+        <>{t(lang, 'launcher.version', { v: r.version })} · {formatBytes(inst.size, lang)} · <time datetime={r.publishedAt}>{formatDate(r.publishedAt, lang)}</time> · {launcher.os}</>
+      ) : t(lang, 'launcher.pending')}
+      <span class="block mt-0.5">{t(lang, 'launcher.free')}</span>
+    </p>
+  </div>
+) : (
+  <section class="launcher panel overflow-hidden" aria-labelledby="launcher-title" data-launcher-download>
+    <div class="grid lg:grid-cols-[1.25fr_1fr]">
+      <div class="p-5 md:p-7 flex flex-col gap-5 min-w-0">
+        <div class="flex items-center gap-4">
+          <Logo size={56} withText={false} idSuffix="dl" />
+          <div class="min-w-0">
+            <h2 id="launcher-title" class="font-display font-bold text-2xl md:text-3xl">{t(lang, 'launcher.title')}</h2>
+            <p class="muted text-sm">{t(lang, 'launcher.subtitle')}</p>
+          </div>
+        </div>
+        {r && inst ? (
+          <dl class="grid grid-cols-2 gap-3 text-sm">
+            <div class="stat"><dt>{t(lang, 'downloads.latest')}</dt><dd class="mono">{r.version}</dd></div>
+            <div class="stat"><dt class="inline-flex items-center gap-1"><HardDrive size={12} aria-hidden="true" />{t(lang, 'downloads.size')}</dt><dd>{formatBytes(inst.size, lang)}</dd></div>
+            <div class="stat"><dt class="inline-flex items-center gap-1"><CalendarDays size={12} aria-hidden="true" />{t(lang, 'downloads.published')}</dt><dd><time datetime={r.publishedAt}>{formatDate(r.publishedAt, lang)}</time></dd></div>
+            <div class="stat"><dt class="inline-flex items-center gap-1"><Monitor size={12} aria-hidden="true" />{t(lang, 'downloads.os')}</dt><dd class="!whitespace-normal">{launcher.os}</dd></div>
+          </dl>
+        ) : <p class="text-sm dim">{t(lang, 'launcher.pending')}</p>}
+        <div class="flex flex-wrap gap-3">
+          <a class="btn btn-primary" href={href} rel="noopener" data-launcher-link><Download size={18} aria-hidden="true" />{t(lang, 'launcher.cta')}</a>
+          <a class="btn btn-ghost" href={launcher.releasesUrl} target="_blank" rel="noopener noreferrer">{t(lang, 'launcher.allVersions')}<ArrowUpRight size={16} aria-hidden="true" /><span class="sr-only">{t(lang, 'a11y.external')}</span></a>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <div>
+            <h3 class="label inline-flex items-center gap-1.5"><Monitor size={14} aria-hidden="true" />{t(lang, 'launcher.reqTitle')}</h3>
+            <ul class="flex flex-col gap-1.5 text-sm muted list-disc pl-5 marker:text-[var(--color-ember)]">
+              <li>{t(lang, 'launcher.req1')}</li><li>{t(lang, 'launcher.req2')}</li><li>{t(lang, 'launcher.req3')}</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="label inline-flex items-center gap-1.5"><ListChecks size={14} aria-hidden="true" />{t(lang, 'launcher.installTitle')}</h3>
+            <ol class="flex flex-col gap-1.5 text-sm muted list-decimal pl-5 marker:text-[var(--color-ember)] marker:font-bold">
+              <li>{t(lang, 'launcher.install1')}</li><li>{t(lang, 'launcher.install2')}</li><li>{t(lang, 'launcher.install3')}</li><li>{t(lang, 'launcher.install4')}</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="p-5 md:p-7 flex flex-col gap-4 min-w-0 bg-black/25 border-t lg:border-t-0 lg:border-l border-[var(--line)]">
+        <div>
+          <p class="label inline-flex items-center gap-1.5"><ShieldCheck size={14} aria-hidden="true" class="text-[var(--color-ok)]" />{t(lang, 'downloads.sha')}</p>
+          {inst?.sha256 ? (
+            <div class="flex flex-col gap-2">
+              <code class="hash mono" data-sha>{inst.sha256}</code>
+              <CopyButton value={inst.sha256} label={t(lang, 'downloads.copy')} done={t(lang, 'downloads.copied')} />
+            </div>
+          ) : <p class="text-sm dim">—</p>}
+          {view.checksums && <p class="text-xs dim mt-2"><a class="underline hover:text-white" href={view.checksums} rel="noopener">{t(lang, 'launcher.checksums')}</a></p>}
+        </div>
+        {ps && (
+          <div>
+            <p class="label">{t(lang, 'downloads.verify')}</p>
+            <code class="hash mono !text-[var(--muted)]">{ps}</code>
+          </div>
+        )}
+        <p class="text-xs dim leading-relaxed inline-flex gap-1.5"><Lock size={14} class="shrink-0 mt-0.5" aria-hidden="true" />{t(lang, 'downloads.smartscreen')}</p>
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .launcher { border-color: rgb(255 138 76 / .35); }
+  .launcher::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--brand-grad); }
+  .hash { display: block; padding: .65rem .75rem; border-radius: 10px; background: rgb(0 0 0 / .4); border: 1px solid var(--line); font-size: .78rem; line-height: 1.5; word-break: break-all; color: var(--text); }
+</style>

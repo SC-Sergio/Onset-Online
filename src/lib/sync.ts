@@ -21,6 +21,8 @@ export interface SyncOptions {
   retries?: number;
   retryDelayMs?: number;
   log?: (msg: string) => void;
+  /** Repositorio público de releases del launcher (se sincroniza aparte de los juegos). */
+  launcher?: { repo: string; installerPattern?: string; excludeAssetPattern?: string };
 }
 
 const API = 'https://api.github.com';
@@ -87,6 +89,26 @@ export async function syncReleases(games: Game[], previous: ReleasesFile, o: Syn
       if (err instanceof RateLimitError) rateLimited = true;
       file.games[game.id] = mergeSnapshot(prev, { ok: false, repo, at: now, error: (err as Error).message, assetsPublished });
       log(`⚠ ${game.id.padEnd(14)} ${repo} → ${(err as Error).message}; fallback (${file.games[game.id]!.releases.length} cached)`);
+    }
+  }
+  if (o.launcher) {
+    const { repo, installerPattern, excludeAssetPattern } = o.launcher;
+    const prev = previous.launcher;
+    if (o.offline || rateLimited) {
+      file.launcher = mergeSnapshot(prev, { ok: false, repo, at: now, error: o.offline ? 'offline mode' : 'rate-limited', assetsPublished: true });
+      if (rateLimited) failures++;
+    } else {
+      try {
+        const data = await fetchReleasesJson(`${API}/repos/${repo}/releases?per_page=30`, o);
+        if (!Array.isArray(data)) throw new Error('unexpected payload');
+        const releases = normalizeReleases(data as GitHubReleaseRaw[], { includeAssets: true, installerPattern, excludeAssetPattern });
+        file.launcher = mergeSnapshot(prev, { ok: true, repo, at: now, releases, assetsPublished: true });
+        log(`✔ ${'launcher'.padEnd(14)} ${repo} → ${releases.length} releases (latest ${releases[0]?.tag ?? '—'})`);
+      } catch (err) {
+        failures++;
+        file.launcher = mergeSnapshot(prev, { ok: false, repo, at: now, error: (err as Error).message, assetsPublished: true });
+        log(`⚠ ${'launcher'.padEnd(14)} ${repo} → ${(err as Error).message}; fallback (${file.launcher.releases.length} cached)`);
+      }
     }
   }
   return { file, failures };

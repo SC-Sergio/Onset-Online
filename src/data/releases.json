@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-04T00:08:30.573Z",
+  "generatedAt": "2026-12-18T04:28:50.673Z",
   "source": "github-rest-api",
   "games": {
     "zombie-panic": {
       "repo": "SC-Sergio/Zombie-Panic-Online-Updates",
       "ok": true,
-      "attemptedAt": "2026-12-04T00:08:30.573Z",
-      "syncedAt": "2026-12-04T00:08:30.573Z",
+      "attemptedAt": "2026-12-18T04:28:50.673Z",
+      "syncedAt": "2026-12-18T04:28:50.673Z",
       "stale": false,
       "error": null,
       "assetsPublished": true,
@@ -27,7 +27,7 @@
               "name": "ZombiePanicOnline-V1.0-RC15-Setup.exe",
               "kind": "installer",
               "size": 16566246,
-              "downloadCount": 2,
+              "downloadCount": 8,
               "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc15/ZombiePanicOnline-V1.0-RC15-Setup.exe",
               "sha256": "2a03b637def9782b1ce33b0ebb2e32728c9229c01cd253a4467ae39113f432f3",
               "updatedAt": "2026-12-03T15:48:50Z"
@@ -36,7 +36,7 @@
               "name": "ZombiePanicOnline-V1.0-RC15-Setup.exe.sha256",
               "kind": "checksum",
               "size": 105,
-              "downloadCount": 1,
+              "downloadCount": 6,
               "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc15/ZombiePanicOnline-V1.0-RC15-Setup.exe.sha256",
               "sha256": "14db32380f282d3485c9c3639e1528b79c9c816bbaf45be0f0bf81cf4644449b",
               "updatedAt": "2026-12-03T15:48:48Z"
@@ -45,7 +45,7 @@
               "name": "zpo-update.json",
               "kind": "manifest",
               "size": 2336,
-              "downloadCount": 2,
+              "downloadCount": 6,
               "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc15/zpo-update.json",
               "sha256": "4a1f6583ce37f942499fe53a91d6f1970a93aae559f92471c1cee09b8a21889d",
               "updatedAt": "2026-12-03T15:48:48Z"
@@ -55,7 +55,7 @@
             "name": "ZombiePanicOnline-V1.0-RC15-Setup.exe",
             "kind": "installer",
             "size": 16566246,
-            "downloadCount": 2,
+            "downloadCount": 8,
             "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc15/ZombiePanicOnline-V1.0-RC15-Setup.exe",
             "sha256": "2a03b637def9782b1ce33b0ebb2e32728c9229c01cd253a4467ae39113f432f3",
             "updatedAt": "2026-12-03T15:48:50Z"
@@ -76,7 +76,7 @@
               "name": "ZombiePanicOnline-V1.0-RC14-Setup.exe",
               "kind": "installer",
               "size": 16524478,
-              "downloadCount": 5,
+              "downloadCount": 7,
               "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc14/ZombiePanicOnline-V1.0-RC14-Setup.exe",
               "sha256": "8bf0953d6d16d1557e8bd64ea17659b265f0ef04187b78ec9247ab0666d4c398",
               "updatedAt": "2026-12-01T21:59:30Z"
@@ -104,7 +104,7 @@
             "name": "ZombiePanicOnline-V1.0-RC14-Setup.exe",
             "kind": "installer",
             "size": 16524478,
-            "downloadCount": 5,
+            "downloadCount": 7,
             "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc14/ZombiePanicOnline-V1.0-RC14-Setup.exe",
             "sha256": "8bf0953d6d16d1557e8bd64ea17659b265f0ef04187b78ec9247ab0666d4c398",
             "updatedAt": "2026-12-01T21:59:30Z"
@@ -125,7 +125,7 @@
               "name": "ZombiePanicOnline-V1.0-RC13-Setup.exe",
               "kind": "installer",
               "size": 16526021,
-              "downloadCount": 2,
+              "downloadCount": 4,
               "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc13/ZombiePanicOnline-V1.0-RC13-Setup.exe",
               "sha256": "3725009d93f49301ab21a620f60df0b40a77827242b9182fb0a943e7f376d8c8",
               "updatedAt": "2026-12-01T18:54:21Z"
@@ -153,7 +153,7 @@
             "name": "ZombiePanicOnline-V1.0-RC13-Setup.exe",
             "kind": "installer",
             "size": 16526021,
-            "downloadCount": 2,
+            "downloadCount": 4,
             "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc13/ZombiePanicOnline-V1.0-RC13-Setup.exe",
             "sha256": "3725009d93f49301ab21a620f60df0b40a77827242b9182fb0a943e7f376d8c8",
             "updatedAt": "2026-12-01T18:54:21Z"
@@ -174,7 +174,7 @@
               "name": "ZombiePanicOnline-V1.0-RC12-Setup.exe",
               "kind": "installer",
               "size": 16516477,
-              "downloadCount": 3,
+              "downloadCount": 5,
               "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc12/ZombiePanicOnline-V1.0-RC12-Setup.exe",
               "sha256": "6e32bf7fb87181016d1afbc3ae77b7eb0429c2b60f9228972db2c98fdc91566c",
               "updatedAt": "2026-12-01T13:07:43Z"
@@ -202,7 +202,7 @@
             "name": "ZombiePanicOnline-V1.0-RC12-Setup.exe",
             "kind": "installer",
             "size": 16516477,
-            "downloadCount": 3,
+            "downloadCount": 5,
             "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc12/ZombiePanicOnline-V1.0-RC12-Setup.exe",
             "sha256": "6e32bf7fb87181016d1afbc3ae77b7eb0429c2b60f9228972db2c98fdc91566c",
             "updatedAt": "2026-12-01T13:07:43Z"
@@ -223,7 +223,7 @@
               "name": "ZombiePanicOnline-V1.0-RC11-Setup.exe",
               "kind": "installer",
               "size": 16475780,
-              "downloadCount": 2,
+              "downloadCount": 4,
               "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc11/ZombiePanicOnline-V1.0-RC11-Setup.exe",
               "sha256": "99ca7d5e931cb02405275d64005b8b1fb98d9f0ba0b9bb90d6cbac73ab4f13fc",
               "updatedAt": "2026-12-01T03:26:30Z"
@@ -251,7 +251,7 @@
             "name": "ZombiePanicOnline-V1.0-RC11-Setup.exe",
             "kind": "installer",
             "size": 16475780,
-            "downloadCount": 2,
+            "downloadCount": 4,
             "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc11/ZombiePanicOnline-V1.0-RC11-Setup.exe",
             "sha256": "99ca7d5e931cb02405275d64005b8b1fb98d9f0ba0b9bb90d6cbac73ab4f13fc",
             "updatedAt": "2026-12-01T03:26:30Z"
@@ -272,7 +272,7 @@
               "name": "ZombiePanicOnline-V1.0-RC10-Setup.exe",
               "kind": "installer",
               "size": 16415204,
-              "downloadCount": 5,
+              "downloadCount": 7,
               "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc10/ZombiePanicOnline-V1.0-RC10-Setup.exe",
               "sha256": "899ea9b8f699847cc41c1f36554087c222809f0bd4141c9c4a0d46b07a02d9da",
               "updatedAt": "2026-11-30T21:24:18Z"
@@ -300,7 +300,7 @@
             "name": "ZombiePanicOnline-V1.0-RC10-Setup.exe",
             "kind": "installer",
             "size": 16415204,
-            "downloadCount": 5,
+            "downloadCount": 7,
             "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc10/ZombiePanicOnline-V1.0-RC10-Setup.exe",
             "sha256": "899ea9b8f699847cc41c1f36554087c222809f0bd4141c9c4a0d46b07a02d9da",
             "updatedAt": "2026-11-30T21:24:18Z"
@@ -321,7 +321,7 @@
               "name": "ZombiePanicOnline-V1.0-RC9-Setup.exe",
               "kind": "installer",
               "size": 16409406,
-              "downloadCount": 2,
+              "downloadCount": 4,
               "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc9/ZombiePanicOnline-V1.0-RC9-Setup.exe",
               "sha256": "c2a1fb156110b401d504cb4a2ccd7f81de247248c58c3cefad3965fd29b269b6",
               "updatedAt": "2026-11-30T10:54:00Z"
@@ -349,7 +349,7 @@
             "name": "ZombiePanicOnline-V1.0-RC9-Setup.exe",
             "kind": "installer",
             "size": 16409406,
-            "downloadCount": 2,
+            "downloadCount": 4,
             "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc9/ZombiePanicOnline-V1.0-RC9-Setup.exe",
             "sha256": "c2a1fb156110b401d504cb4a2ccd7f81de247248c58c3cefad3965fd29b269b6",
             "updatedAt": "2026-11-30T10:54:00Z"
@@ -370,7 +370,7 @@
               "name": "ZombiePanicOnline-V1.0-RC8-Setup.exe",
               "kind": "installer",
               "size": 16386335,
-              "downloadCount": 2,
+              "downloadCount": 4,
               "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc8/ZombiePanicOnline-V1.0-RC8-Setup.exe",
               "sha256": "90f71173a4467f930aa05ad5b553624a174421b2b8e71ccc6190d10c3ffe246f",
               "updatedAt": "2026-11-30T06:28:23Z"
@@ -398,7 +398,7 @@
             "name": "ZombiePanicOnline-V1.0-RC8-Setup.exe",
             "kind": "installer",
             "size": 16386335,
-            "downloadCount": 2,
+            "downloadCount": 4,
             "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc8/ZombiePanicOnline-V1.0-RC8-Setup.exe",
             "sha256": "90f71173a4467f930aa05ad5b553624a174421b2b8e71ccc6190d10c3ffe246f",
             "updatedAt": "2026-11-30T06:28:23Z"
@@ -419,7 +419,7 @@
               "name": "ZombiePanicOnline-V1.0-RC7.1-Setup.exe",
               "kind": "installer",
               "size": 15377841,
-              "downloadCount": 2,
+              "downloadCount": 4,
               "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc7.1/ZombiePanicOnline-V1.0-RC7.1-Setup.exe",
               "sha256": "7f36042ee846530bb8899d28ff51c51d01824e8d8b34d7840c06deef3944794c",
               "updatedAt": "2026-11-29T07:47:00Z"
@@ -447,7 +447,7 @@
             "name": "ZombiePanicOnline-V1.0-RC7.1-Setup.exe",
             "kind": "installer",
             "size": 15377841,
-            "downloadCount": 2,
+            "downloadCount": 4,
             "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc7.1/ZombiePanicOnline-V1.0-RC7.1-Setup.exe",
             "sha256": "7f36042ee846530bb8899d28ff51c51d01824e8d8b34d7840c06deef3944794c",
             "updatedAt": "2026-11-29T07:47:00Z"
@@ -458,12 +458,128 @@
     "bomberman-64": {
       "repo": "SC-Sergio/BombermanN64-Online-Releases",
       "ok": true,
-      "attemptedAt": "2026-12-04T00:08:30.573Z",
-      "syncedAt": "2026-12-04T00:08:30.573Z",
+      "attemptedAt": "2026-12-18T04:28:50.673Z",
+      "syncedAt": "2026-12-18T04:28:50.673Z",
       "stale": false,
       "error": null,
       "assetsPublished": true,
       "releases": [
+        {
+          "tag": "v0.6.0-preview.5",
+          "version": "0.6.0-preview.5",
+          "name": "Bomberman 64 Online 0.6.0-preview.5 (miniactualización)",
+          "channel": "preview",
+          "prerelease": false,
+          "publishedAt": "2026-12-07T11:15:05Z",
+          "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/tag/v0.6.0-preview.5",
+          "notes": "# Bomberman 64 Online Multiplayer — 0.6.0-preview.5\n\nMiniactualización del launcher. Versión de prueba (preview), **no** es la v1.0.0.\n\n> **Compatible con preview.4:** el juego, la ROM Mejorada (`enhanced-0.6.1`) y el protocolo (2) no\n> cambian, así que preview.4 y preview.5 pueden jugar juntos en la misma sala. Aun así, se recomienda\n> actualizar desde **Ajustes → Actualizaciones**.\n\n## Qué se corrige\n\n- **El aviso de nueva versión ya no se corta.** Antes, al haber una actualización, el texto se veía\n  recortado en la barra lateral («Actualizaci…») y en la barra de estado.\n  - La barra lateral muestra «Actualizaciones» completo con un punto verde. La versión aparece al pasar\n    el ratón.\n  - La píldora «Nueva versión …» de la barra de estado se lee siempre entera. Si la ventana es estrecha,\n    se acortan las demás píldoras con «…» y su texto completo aparece al pasar el ratón.\n\nTodo lo de preview.4 (arranque transaccional, panorámico, aviso de 2f, corrección de perfiles de teclado)\nsigue igual.\n\n## Verificación\n\n`SHA256SUMS.txt` contiene el SHA-256 del instalador. El actualizador integrado comprueba la firma\nminisign y el SHA-256 antes de instalar.",
+          "summary": "Miniactualización del launcher. Versión de prueba (preview), no es la v1.0.0.",
+          "assets": [
+            {
+              "name": "Bomberman64-Online-v0.6.0-preview.5-Setup.exe",
+              "kind": "installer",
+              "size": 4798080,
+              "downloadCount": 4,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.5/Bomberman64-Online-v0.6.0-preview.5-Setup.exe",
+              "sha256": "30adf8d034d4cea42266b063408ab3546897500349d23fd35d33f0eed7aeb860",
+              "updatedAt": "2026-12-07T11:14:55Z"
+            },
+            {
+              "name": "Bomberman64-Online-v0.6.0-preview.5-Setup.exe.sig",
+              "kind": "signature",
+              "size": 496,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.5/Bomberman64-Online-v0.6.0-preview.5-Setup.exe.sig",
+              "sha256": "09f7def96e2c1b41e782a96db0edf8d92e3ce4121cf081d1b1f0002e111ca9a6",
+              "updatedAt": "2026-12-07T11:14:55Z"
+            },
+            {
+              "name": "latest.json",
+              "kind": "manifest",
+              "size": 1290,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.5/latest.json",
+              "sha256": "96f6fa4bff848b37a3a7e5b39a8f99bbe5ce2572987487fc5bb0c132204643e0",
+              "updatedAt": "2026-12-07T11:14:55Z"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "kind": "checksum",
+              "size": 309,
+              "downloadCount": 4,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.5/SHA256SUMS.txt",
+              "sha256": "b3f03e38ebc1df850b28228a4d2dbbbf580e3470bc17675e75b95015194c7f46",
+              "updatedAt": "2026-12-07T11:14:55Z"
+            }
+          ],
+          "installer": {
+            "name": "Bomberman64-Online-v0.6.0-preview.5-Setup.exe",
+            "kind": "installer",
+            "size": 4798080,
+            "downloadCount": 4,
+            "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.5/Bomberman64-Online-v0.6.0-preview.5-Setup.exe",
+            "sha256": "30adf8d034d4cea42266b063408ab3546897500349d23fd35d33f0eed7aeb860",
+            "updatedAt": "2026-12-07T11:14:55Z"
+          }
+        },
+        {
+          "tag": "v0.6.0-preview.4",
+          "version": "0.6.0-preview.4",
+          "name": "v0.6.0-preview.4 (Hotfix: arranque, lag y panorámico)",
+          "channel": "preview",
+          "prerelease": false,
+          "publishedAt": "2026-12-07T10:42:51Z",
+          "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/tag/v0.6.0-preview.4",
+          "notes": "# Bomberman 64 Online Multiplayer — 0.6.0-preview.4\n\nVersión de prueba (preview), **no** es la v1.0.0. Hotfix del playtest real de 3 jugadores con preview.3.\n\n> **Todos los jugadores deben actualizar.** Battle Mejorado pasa a `enhanced-0.6.1` y la sala no deja\n> mezclar preview.3 y preview.4 en una partida Mejorada. Battle Clásico y el protocolo (2) no cambian.\n\n## Qué se corrige\n\n- **Un jugador que no arranca ya no deja la partida colgada.** Cada jugador muestra en la sala en qué\n  etapa del arranque está. Si alguien falla, cancela o tarda más de 75 s, la partida se cancela para\n  todos con un mensaje que dice quién y en qué etapa, y **la sala sigue abierta** para volver a\n  intentarlo sin reiniciar nada.\n- **Mandos:** si el mando no responde al preparar la partida, se juega con teclado y se avisa (antes\n  podía bloquear el arranque).\n- **Panorámico 16:9 en Battle Mejorado:** ya no deforma textos, imágenes ni HUD, y no pierde detalle:\n  las caras conservan los dos ojos, el reloj se ve completo y los textos se leen nítidos.\n- **Lag con 3 jugadores:** aviso si eliges «Baja latencia (2f)» con 3 o más jugadores. Usa\n  **Automático**, que ya ajusta el retardo a la conexión.\n- **Perfiles de teclado antiguos** con la misma tecla en cruceta, stick y botones C: el launcher lo\n  detecta y **Controles → Corregir duplicados** lo arregla (guarda una copia «(respaldo)»).\n- **Diagnóstico:** el ZIP incluye las etapas de cada arranque y los cuelgues del emulador o reinicios del\n  driver de vídeo que registra Windows. No incluye la ROM ni datos de acceso.\n\n## Limitaciones conocidas\n\n- Panorámico en **Battle Clásico**: usa el truco original de Gopher64 y puede faltar algún detalle en los\n  sprites. Para el mejor panorámico, usa Battle Mejorado.\n- En 16:9 los sprites del juego se ven ligeramente más suaves que en 4:3.\n- El arranque, el lag y el panorámico con 3 PCs reales se confirman en el playtest de esta versión.\n\n## Verificación\n\n`SHA256SUMS.txt` contiene el SHA-256 del instalador. El actualizador integrado comprueba la firma\nminisign y el SHA-256 antes de instalar.",
+          "summary": "Versión de prueba (preview), no es la v1.0.0. Hotfix del playtest real de 3 jugadores con preview.3.",
+          "assets": [
+            {
+              "name": "Bomberman64-Online-v0.6.0-preview.4-Setup.exe",
+              "kind": "installer",
+              "size": 4796389,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.4/Bomberman64-Online-v0.6.0-preview.4-Setup.exe",
+              "sha256": "1013c619de4602829cc2a993a9317b0c686b0200afebe6d48b66cd022f5e6c81",
+              "updatedAt": "2026-12-07T07:16:44Z"
+            },
+            {
+              "name": "Bomberman64-Online-v0.6.0-preview.4-Setup.exe.sig",
+              "kind": "signature",
+              "size": 496,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.4/Bomberman64-Online-v0.6.0-preview.4-Setup.exe.sig",
+              "sha256": "c38d7ab6eb83b3343564c393d34554a317132af15d403ca752eb85163c08a99b",
+              "updatedAt": "2026-12-07T07:16:43Z"
+            },
+            {
+              "name": "latest.json",
+              "kind": "manifest",
+              "size": 1713,
+              "downloadCount": 3,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.4/latest.json",
+              "sha256": "c2a198fc9257a21f0e133fccdfe52aae5d0a6218be6e163e57d0b629c66fa6ca",
+              "updatedAt": "2026-12-07T07:16:42Z"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "kind": "checksum",
+              "size": 309,
+              "downloadCount": 1,
+              "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.4/SHA256SUMS.txt",
+              "sha256": "5e9eb0f0025cdf8439e2ada269ce4b2d646cf710fa818df3aecbd88b658f3f3f",
+              "updatedAt": "2026-12-07T07:16:42Z"
+            }
+          ],
+          "installer": {
+            "name": "Bomberman64-Online-v0.6.0-preview.4-Setup.exe",
+            "kind": "installer",
+            "size": 4796389,
+            "downloadCount": 3,
+            "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.4/Bomberman64-Online-v0.6.0-preview.4-Setup.exe",
+            "sha256": "1013c619de4602829cc2a993a9317b0c686b0200afebe6d48b66cd022f5e6c81",
+            "updatedAt": "2026-12-07T07:16:44Z"
+          }
+        },
         {
           "tag": "v0.6.0-preview.3",
           "version": "0.6.0-preview.3",
@@ -479,7 +595,7 @@
               "name": "Bomberman64-Online-v0.6.0-preview.3-Setup.exe",
               "kind": "installer",
               "size": 4725139,
-              "downloadCount": 3,
+              "downloadCount": 8,
               "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.3/Bomberman64-Online-v0.6.0-preview.3-Setup.exe",
               "sha256": "95070b2a403086e887596c09f7d8a97cc55a8d31182a9a2f88b61a93eabc09fa",
               "updatedAt": "2026-12-03T15:50:37Z"
@@ -497,7 +613,7 @@
               "name": "latest.json",
               "kind": "manifest",
               "size": 1437,
-              "downloadCount": 4,
+              "downloadCount": 14,
               "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.3/latest.json",
               "sha256": "456fd919535ca539109763b0bee28f3cf191694bbc4cacbd7e374892e3f53305",
               "updatedAt": "2026-12-03T15:50:36Z"
@@ -506,7 +622,7 @@
               "name": "SHA256SUMS.txt",
               "kind": "checksum",
               "size": 309,
-              "downloadCount": 1,
+              "downloadCount": 3,
               "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.3/SHA256SUMS.txt",
               "sha256": "f1ba03e820a2815bd700931974a601bfcb0d583e3fe4ffdda9369d37b4081455",
               "updatedAt": "2026-12-03T15:50:36Z"
@@ -516,7 +632,7 @@
             "name": "Bomberman64-Online-v0.6.0-preview.3-Setup.exe",
             "kind": "installer",
             "size": 4725139,
-            "downloadCount": 3,
+            "downloadCount": 8,
             "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.3/Bomberman64-Online-v0.6.0-preview.3-Setup.exe",
             "sha256": "95070b2a403086e887596c09f7d8a97cc55a8d31182a9a2f88b61a93eabc09fa",
             "updatedAt": "2026-12-03T15:50:37Z"
@@ -537,7 +653,7 @@
               "name": "Bomberman64-Online-v0.6.0-preview.2-Setup.exe",
               "kind": "installer",
               "size": 4721447,
-              "downloadCount": 3,
+              "downloadCount": 5,
               "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.2/Bomberman64-Online-v0.6.0-preview.2-Setup.exe",
               "sha256": "ef965119c95a48159b97e61898b45ecd9a5533f05336cad127073145675e090d",
               "updatedAt": "2026-12-03T15:22:11Z"
@@ -574,7 +690,7 @@
             "name": "Bomberman64-Online-v0.6.0-preview.2-Setup.exe",
             "kind": "installer",
             "size": 4721447,
-            "downloadCount": 3,
+            "downloadCount": 5,
             "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.2/Bomberman64-Online-v0.6.0-preview.2-Setup.exe",
             "sha256": "ef965119c95a48159b97e61898b45ecd9a5533f05336cad127073145675e090d",
             "updatedAt": "2026-12-03T15:22:11Z"
@@ -595,7 +711,7 @@
               "name": "Bomberman64-Online-v0.6.0-preview.1-Setup.exe",
               "kind": "installer",
               "size": 4641132,
-              "downloadCount": 4,
+              "downloadCount": 6,
               "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.1/Bomberman64-Online-v0.6.0-preview.1-Setup.exe",
               "sha256": "364436fb0e255ddb4bc948c346490088024fa2346c4bb52af55a655ae5064719",
               "updatedAt": "2026-12-02T23:37:04Z"
@@ -632,7 +748,7 @@
             "name": "Bomberman64-Online-v0.6.0-preview.1-Setup.exe",
             "kind": "installer",
             "size": 4641132,
-            "downloadCount": 4,
+            "downloadCount": 6,
             "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.1/Bomberman64-Online-v0.6.0-preview.1-Setup.exe",
             "sha256": "364436fb0e255ddb4bc948c346490088024fa2346c4bb52af55a655ae5064719",
             "updatedAt": "2026-12-02T23:37:04Z"
@@ -653,7 +769,7 @@
               "name": "Bomberman64-Online-v0.4.0-preview.1-Setup.exe",
               "kind": "installer",
               "size": 4519117,
-              "downloadCount": 3,
+              "downloadCount": 5,
               "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.4.0-preview.1/Bomberman64-Online-v0.4.0-preview.1-Setup.exe",
               "sha256": "438e80e95b7ab253c9234cf18f1cb9a4443bc3985f9b48d9383654465b3670f6",
               "updatedAt": "2026-12-01T17:03:19Z"
@@ -690,7 +806,7 @@
             "name": "Bomberman64-Online-v0.4.0-preview.1-Setup.exe",
             "kind": "installer",
             "size": 4519117,
-            "downloadCount": 3,
+            "downloadCount": 5,
             "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.4.0-preview.1/Bomberman64-Online-v0.4.0-preview.1-Setup.exe",
             "sha256": "438e80e95b7ab253c9234cf18f1cb9a4443bc3985f9b48d9383654465b3670f6",
             "updatedAt": "2026-12-01T17:03:19Z"
@@ -711,7 +827,7 @@
               "name": "Bomberman64-Online-v0.3.0-preview.2-Setup.exe",
               "kind": "installer",
               "size": 4433666,
-              "downloadCount": 3,
+              "downloadCount": 5,
               "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.3.0-preview.2/Bomberman64-Online-v0.3.0-preview.2-Setup.exe",
               "sha256": "564d51bc76523f8e1acd3414a7db6f02c21dac1772651bca6f87f9938bbd24c6",
               "updatedAt": "2026-12-01T14:22:21Z"
@@ -748,7 +864,7 @@
             "name": "Bomberman64-Online-v0.3.0-preview.2-Setup.exe",
             "kind": "installer",
             "size": 4433666,
-            "downloadCount": 3,
+            "downloadCount": 5,
             "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.3.0-preview.2/Bomberman64-Online-v0.3.0-preview.2-Setup.exe",
             "sha256": "564d51bc76523f8e1acd3414a7db6f02c21dac1772651bca6f87f9938bbd24c6",
             "updatedAt": "2026-12-01T14:22:21Z"
@@ -769,7 +885,7 @@
               "name": "Bomberman64-Online-v0.3.0-preview.1-Setup.exe",
               "kind": "installer",
               "size": 4428037,
-              "downloadCount": 3,
+              "downloadCount": 5,
               "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.3.0-preview.1/Bomberman64-Online-v0.3.0-preview.1-Setup.exe",
               "sha256": "0744c2122440cd9dbc952641df8e591a90a0123678ed90d206ddf4fde96c8ff6",
               "updatedAt": "2026-12-01T10:44:15Z"
@@ -806,7 +922,7 @@
             "name": "Bomberman64-Online-v0.3.0-preview.1-Setup.exe",
             "kind": "installer",
             "size": 4428037,
-            "downloadCount": 3,
+            "downloadCount": 5,
             "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.3.0-preview.1/Bomberman64-Online-v0.3.0-preview.1-Setup.exe",
             "sha256": "0744c2122440cd9dbc952641df8e591a90a0123678ed90d206ddf4fde96c8ff6",
             "updatedAt": "2026-12-01T10:44:15Z"
@@ -827,7 +943,7 @@
               "name": "Bomberman64-Online-v0.2.0-preview.5-Setup.exe",
               "kind": "installer",
               "size": 4377991,
-              "downloadCount": 3,
+              "downloadCount": 5,
               "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.2.0-preview.5/Bomberman64-Online-v0.2.0-preview.5-Setup.exe",
               "sha256": "8501042afb24c6c0ab4fd1f08b22bd4e2701ce13a997edf8d0e1bab516a23156",
               "updatedAt": "2026-12-01T04:46:44Z"
@@ -864,7 +980,7 @@
             "name": "Bomberman64-Online-v0.2.0-preview.5-Setup.exe",
             "kind": "installer",
             "size": 4377991,
-            "downloadCount": 3,
+            "downloadCount": 5,
             "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.2.0-preview.5/Bomberman64-Online-v0.2.0-preview.5-Setup.exe",
             "sha256": "8501042afb24c6c0ab4fd1f08b22bd4e2701ce13a997edf8d0e1bab516a23156",
             "updatedAt": "2026-12-01T04:46:44Z"
@@ -885,7 +1001,7 @@
               "name": "Bomberman64-Online-v0.2.0-preview.4-Setup.exe",
               "kind": "installer",
               "size": 4246795,
-              "downloadCount": 2,
+              "downloadCount": 4,
               "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.2.0-preview.4/Bomberman64-Online-v0.2.0-preview.4-Setup.exe",
               "sha256": "2c9ea6df828409b17bbd425b699c77d2393ebf7b3d693b5e8df313f463a96187",
               "updatedAt": "2026-12-01T03:12:53Z"
@@ -922,7 +1038,7 @@
             "name": "Bomberman64-Online-v0.2.0-preview.4-Setup.exe",
             "kind": "installer",
             "size": 4246795,
-            "downloadCount": 2,
+            "downloadCount": 4,
             "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.2.0-preview.4/Bomberman64-Online-v0.2.0-preview.4-Setup.exe",
             "sha256": "2c9ea6df828409b17bbd425b699c77d2393ebf7b3d693b5e8df313f463a96187",
             "updatedAt": "2026-12-01T03:12:53Z"
@@ -933,8 +1049,8 @@
     "bmfmo": {
       "repo": "SC-Sergio/BMFMO-Online-Releases",
       "ok": true,
-      "attemptedAt": "2026-12-04T00:08:30.573Z",
-      "syncedAt": "2026-12-04T00:08:30.573Z",
+      "attemptedAt": "2026-12-18T04:28:50.673Z",
+      "syncedAt": "2026-12-18T04:28:50.673Z",
       "stale": false,
       "error": null,
       "assetsPublished": true,
@@ -963,7 +1079,7 @@
               "name": "BMFMO-Online-Setup-v0.3.8-rc.exe",
               "kind": "installer",
               "size": 65943665,
-              "downloadCount": 6,
+              "downloadCount": 8,
               "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.8-rc/BMFMO-Online-Setup-v0.3.8-rc.exe",
               "sha256": "0da1bca01b1ac1c7d91a07a7e57de2cee0135e62a0fd8f1dc4f964ca1308b0e6",
               "updatedAt": "2026-12-01T07:01:54Z"
@@ -1026,7 +1142,7 @@
               "name": "SHA256SUMS-v0.3.8-rc.txt",
               "kind": "checksum",
               "size": 796,
-              "downloadCount": 2,
+              "downloadCount": 6,
               "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.8-rc/SHA256SUMS-v0.3.8-rc.txt",
               "sha256": "94057fc33cb068d1f3bf65de2ef8b44aa782178bf350b3c1662ae4e6f1b55f80",
               "updatedAt": "2026-12-01T07:01:47Z"
@@ -1036,7 +1152,7 @@
             "name": "BMFMO-Online-Setup-v0.3.8-rc.exe",
             "kind": "installer",
             "size": 65943665,
-            "downloadCount": 6,
+            "downloadCount": 8,
             "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.8-rc/BMFMO-Online-Setup-v0.3.8-rc.exe",
             "sha256": "0da1bca01b1ac1c7d91a07a7e57de2cee0135e62a0fd8f1dc4f964ca1308b0e6",
             "updatedAt": "2026-12-01T07:01:54Z"
@@ -1066,7 +1182,7 @@
               "name": "BMFMO-Online-Setup-v0.3.7-rc.exe",
               "kind": "installer",
               "size": 65932318,
-              "downloadCount": 4,
+              "downloadCount": 6,
               "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.7-rc/BMFMO-Online-Setup-v0.3.7-rc.exe",
               "sha256": "db2d2a1023647c69edc886f300836b59a0183d6554ca397aa883e9f465b72a79",
               "updatedAt": "2026-11-30T21:51:34Z"
@@ -1139,7 +1255,7 @@
             "name": "BMFMO-Online-Setup-v0.3.7-rc.exe",
             "kind": "installer",
             "size": 65932318,
-            "downloadCount": 4,
+            "downloadCount": 6,
             "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.7-rc/BMFMO-Online-Setup-v0.3.7-rc.exe",
             "sha256": "db2d2a1023647c69edc886f300836b59a0183d6554ca397aa883e9f465b72a79",
             "updatedAt": "2026-11-30T21:51:34Z"
@@ -1169,7 +1285,7 @@
               "name": "BMFMO-Online-Setup-v0.3.6-rc.exe",
               "kind": "installer",
               "size": 65896346,
-              "downloadCount": 5,
+              "downloadCount": 7,
               "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.6-rc/BMFMO-Online-Setup-v0.3.6-rc.exe",
               "sha256": "00e261fb442e7b7c716c74734e95325d9daef8253ac52f3dd4bbec7c6e2768a4",
               "updatedAt": "2026-11-30T05:53:21Z"
@@ -1242,7 +1358,7 @@
             "name": "BMFMO-Online-Setup-v0.3.6-rc.exe",
             "kind": "installer",
             "size": 65896346,
-            "downloadCount": 5,
+            "downloadCount": 7,
             "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.6-rc/BMFMO-Online-Setup-v0.3.6-rc.exe",
             "sha256": "00e261fb442e7b7c716c74734e95325d9daef8253ac52f3dd4bbec7c6e2768a4",
             "updatedAt": "2026-11-30T05:53:21Z"
@@ -1272,7 +1388,7 @@
               "name": "BMFMO-Online-Setup-v0.3.5-rc.exe",
               "kind": "installer",
               "size": 65863580,
-              "downloadCount": 5,
+              "downloadCount": 7,
               "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.5-rc/BMFMO-Online-Setup-v0.3.5-rc.exe",
               "sha256": "231b48bf99843195aa54ea3518efb6dac176c99bd5281b7db93e9e48a8209e8e",
               "updatedAt": "2026-11-29T07:09:42Z"
@@ -1345,7 +1461,7 @@
             "name": "BMFMO-Online-Setup-v0.3.5-rc.exe",
             "kind": "installer",
             "size": 65863580,
-            "downloadCount": 5,
+            "downloadCount": 7,
             "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.5-rc/BMFMO-Online-Setup-v0.3.5-rc.exe",
             "sha256": "231b48bf99843195aa54ea3518efb6dac176c99bd5281b7db93e9e48a8209e8e",
             "updatedAt": "2026-11-29T07:09:42Z"
@@ -1356,12 +1472,64 @@
     "pvz": {
       "repo": "SC-Sergio/PvZ-Coop-Online-Updates",
       "ok": true,
-      "attemptedAt": "2026-12-04T00:08:30.573Z",
-      "syncedAt": "2026-12-04T00:08:30.573Z",
+      "attemptedAt": "2026-12-18T04:28:50.673Z",
+      "syncedAt": "2026-12-18T04:28:50.673Z",
       "stale": false,
       "error": null,
       "assetsPublished": false,
       "releases": [
+        {
+          "tag": "1.1.0-RC25",
+          "version": "1.1.0-RC25",
+          "name": "PvZ Co-op Online 1.1.0-RC25 (Playtest)",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-12-09T00:14:51Z",
+          "url": "https://github.com/SC-Sergio/PvZ-Coop-Online-Updates/releases/tag/1.1.0-RC25",
+          "notes": "# PvZ Co-op Online `1.1.0-RC25` (Playtest)\n\n> **AVISO IMPORTANTE — Compatibilidad de red `44`:** `1.1.0-RC25` utiliza **compatibilidad 44** y **no es interoperable con `1.1.0-RC24` (`compat 43`)**. Todos los participantes de una sala deben actualizar a `1.1.0-RC25` para jugar juntos. Si ya tienes `1.1.0-RC24`, actualiza directamente con el botón **ACTUALIZAR** del launcher: tus guardados, progreso de campaña, monedas, XP, Jardín Zen, colección, decoraciones y preferencias se conservan intactos.\n\n## Novedades principales\n\n### Modo espectador opcional (solo lectura)\n- **Desactivado por defecto** en cada sala; solo el anfitrión puede activarlo (`NO / 1 / 2`) y expulsar espectadores en sala o durante la partida.\n- **Hasta 4 jugadores activos y hasta 2 espectadores** sin restar plazas activas (capacidad `4p + 2s` verificada en motor real tanto en **TCP** como en **WebRTC local**).\n- **Entrada tardía y cambio de jardín observado:** un espectador puede incorporarse a mitad de partida sin congelar a los jugadores activos y alternar entre jardines activos.\n- **Seguridad y aislamiento total:** el espectador no puede intervenir en gameplay, consenso, Draft, economía ni administración, no recibe recompensas ni escribe guardados personales, y los snapshots no transfieren perfiles privados.\n- **Estabilidad consolidada:** cierre limpio del espectador ante salida o expulsión del anfitrión durante la partida, soporte de solo lectura durante escenas de historia, selección de plantas y Draft, y timeout controlado frente a salas RC24 antiguas.\n\n### Tres nuevos objetivos narrativos canónicos (66 niveles intactos)\n- **Evacuación del jardín original (`d2_invasion`):** retirada táctica cronometrada de `180 s` (ningún jardín cae antes del umbral para avanzar al siguiente capítulo).\n- **Derrota narrativa controlada ante la Injertora (`af06_la_injertora`):** resistir `150 s` protegiendo el transmisor; caer antes es derrota convencional, alcanzar `150 s` activa la transición narrativa con `0` monedas de victoria y sin pérdida de recursos previos.\n- **Cuarentena espacial cronometrada (`sp12_cuarentena`):** supervivencia de `210 s` con máximo `1` cortadora activada por jardín/tablero (sin victoria prematura al terminar las oleadas).\n- Los perfiles veteranos conservan los capítulos ya completados y no necesitan repetirlos.\n\n### Once mundos con mecánicas ambientales deterministas\n- Se mantienen los 4 mundos de RC24 (Oeste, Nieve, Egipto y Castillo) y se activan **7 nuevos eventos ambientales** desde `coop/archivo / file: **Futuro, Pirata, Barrio, Origen destruido, Máquina de portales, Último Jardín y Laboratorio**, sincronizados en jardines separados, compartidos, Mega Jardín, reconexiones y con espectadores presentes.\n\n### Visuales, seguridad y estabilidad\n- Corrección de orientación de **Guisante Espejo** en combate (`BUG-15`).\n- Endurecimiento de seguridad en las 14 familias de mensajes para espectadores y verificación cruzada bidireccional `compat 43 ↔ 44` en TCP y WebRTC.\n\n---\n\n## Notas honestas y requisitos\n\n- **Conexión habitual:** se mantiene **LAN / Tailscale TCP** por defecto. El transporte opcional **WebRTC** requiere un servidor de señalización `wss://` propio; **no existe ningún servicio público WSS/TURN desplegado**.\n- **Movimiento fluido:** permanece **desactivado por defecto (`OFF`)** en `1.1.0-RC25` mientras se completan las mediciones físicas en escritorio interactivo (`TST-04`).\n- **Playtest humano:** esta candidata se publica con autorización expresa del propietario sin playtest humano previo (`TST-03` y `EXT-01` siguen abiertos); usa la versión para probar con amigos y reporta cualquier incidencia.\n- **Instalador (instalador / installer):** el ejecutable instalador / installer continúa **`NotSigned` (Authenticode)** (Windows SmartScreen puede mostrar aviso en equipos nuevos). La integridad y autenticidad del actualizador del launcher están protegidas de forma independiente por la firma **Ed25519** de archivo / file (`v12`, verificada contra la raíz fijada archivo / file v1) y los hashes SHA-256.\n- **Datos del juego base:** este proyecto no incluye ni redistribuye archivo / file ni recursos comerciales de Plants vs. Zombies. Cada jugador necesita su propia copia legal de Plants vs. Zombies GOTY Edition.",
+          "summary": "AVISO IMPORTANTE — Compatibilidad de red 44: 1.1.0-RC25 utiliza compatibilidad 44 y no es interoperable con 1.1.0-RC24 (compat 43). Todos los participantes de una sala deben actualizar a 1.1.0-RC25 para jugar juntos. Si…",
+          "assets": [],
+          "installer": null
+        },
+        {
+          "tag": "1.1.0-RC24",
+          "version": "1.1.0-RC24",
+          "name": "PvZ Co-op Online 1.1.0-RC24 (Playtest)",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-12-08T15:52:21Z",
+          "url": "https://github.com/SC-Sergio/PvZ-Coop-Online-Updates/releases/tag/1.1.0-RC24",
+          "notes": "# PvZ Co-op Online 1.1.0-RC24 — Mecánicas ambientales en 4 mundos, gestión de sala, consecuencias narrativas y compatibilidad 43\n\n> **AVISO IMPORTANTE — COMPATIBILIDAD DE RED 43:** `1.1.0-RC24` utiliza **compatibilidad de red 43** y **no es compatible con `1.1.0-RC23` (compatibilidad 42)**. Todos los jugadores de una sala deberán actualizar a `1.1.0-RC24` para jugar juntos. Si ya tienes `1.1.0-RC23`, abre el launcher y pulsa **ACTUALIZAR**; tu progreso de campaña, guardados, monedas, experiencia, Jardín Zen y configuración se conservan.\n\n## Novedades principales\n\n- **Mecánicas ambientales deterministas en 4 mundos:**\n  - **Oeste:** ráfagas de polvo que ralentizan a los zombis de una fila y aportan sol adicional.\n  - **Nieve:** ventiscas que ralentizan zombis y añaden un breve retardo de disparo a la planta más avanzada de la fila.\n  - **Egipto:** vientos solares que otorgan +50 de sol y despejan un cráter o roca del tablero.\n  - **Castillo:** repique de campana que cura (+15 %) a las plantas de la fila y aturde brevemente al zombi no-jefe más adelantado.\n  - Todas las mecánicas están sincronizadas de forma determinista para 1–4 jugadores (TCP y WebRTC, jardines separados, compartido y Mega Jardín) y sobreviven a reconexiones sin desincronizaciones.\n- **Expulsiones y administración de sala:**\n  - Expulsión segura por parte del anfitrión en sala (con confirmación en dos pasos) y durante la partida sin corromper los jardines activos; el token de reconexión del jugador expulsado queda revocado.\n- **Indicadores de presencia y AFK:**\n  - Seguimiento de inactividad en sala y partida sin expulsiones automáticas inesperadas.\n- **Corrección del consenso en escenas de historia:**\n  - Un jugador ausente en páginas anteriores ya no puede forzar que los lectores activos queden marcados como ausentes al avanzar de página.\n- **Consecuencias narrativas visibles:**\n  - El **Diario de historia** muestra los hitos narrativos alcanzados y el estado diferenciado de escenarios clave (`d2`/`d8` y `d12`/`d13`), de forma retrocompatible con guardados anteriores y sin penalizaciones.\n- **Diferenciación de oleadas en campaña:**\n  - Ajustada la composición de `t3_chimeneas` para eliminar duplicidades dentro del capítulo de Tejados (`0` pares duplicados en los 66 niveles de campaña).\n- **Mejoras técnicas y estabilidad:**\n  - Definición declarativa de los 12 mundos (`coop/archivo / file) separando reglas de simulación (verificadas en red) de ajustes puramente visuales, validación estricta en arranque, verificación estructural de los 51 personajes articulados y mejoras internas de temporización de presentación.\n\n## Cómo actualizar o instalar\n\n- **Si ya tienes `1.1.0-RC23` (o anterior desde RC13):** abre `PvZ Co-op Online Launcher`, espera a que detecte `1.1.0-RC24` y pulsa **ACTUALIZAR**. Tus guardados, monedas, Jardín Zen y ajustes se mantienen.\n- **Instalación nueva en Windows:** descarga instalador / installer y ejecútalo (requiere tu propia copia legal de *Plants vs. Zombies GOTY*, que el juego solo lee sin modificar ni redistribuir).\n\n## Limitaciones conocidas y transparencia\n\n- **«Movimiento fluido» permanece desactivado por defecto** en `1.1.0-RC24` conforme a la decisión `TST04_PHASE43_SMOOTH_ACTIVATION: REVISAR`, a la espera de completar pruebas físicas en monitores de 60, 120 y 144 Hz.\n- **Playtest humano y red externa:** esta publicación fue autorizada expresamente por el propietario tras superar las pruebas automatizadas de motor, red, actualizador e instalador, **sin haberse completado previamente una sesión humana de playtest en RC24 ni pruebas entre hogares distintos**.\n- **Firma del instalador:** instalador / installer **no tiene firma Authenticode (`NotSigned`)**, por lo que Windows SmartScreen puede mostrar un aviso. El canal de actualización automática sí está verificado criptográficamente con firma Ed25519 (archivo / file, metadatos **v11**, compatibilidad **43**) contra la clave raíz fijada del launcher.\n- **Aviso anti-rollback:** tras aceptar metadatos **v11**, el actualizador rechazará automáticamente metadatos **v10** o anteriores.",
+          "summary": "AVISO IMPORTANTE — COMPATIBILIDAD DE RED 43: 1.1.0-RC24 utiliza compatibilidad de red 43 y no es compatible con 1.1.0-RC23 (compatibilidad 42). Todos los jugadores de una sala deberán actualizar a 1.1.0-RC24 para jugar…",
+          "assets": [],
+          "installer": null
+        },
+        {
+          "tag": "1.1.0-RC23",
+          "version": "1.1.0-RC23",
+          "name": "PvZ Co-op Online 1.1.0-RC23 (Playtest)",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-12-08T06:54:45Z",
+          "url": "https://github.com/SC-Sergio/PvZ-Coop-Online-Updates/releases/tag/1.1.0-RC23",
+          "notes": "**PvZ Co-op Online 1.1.0-RC23 — versión de pruebas (playtest) / playtest release candidate.** Versión candidata de pruebas para jugar con amigos; **no** es la versión final de 1.1.0 / playable playtest release candidate; **not** the final 1.1.0 release.\n\n* **Desde RC22 / from RC22:** abre el launcher y pulsa **ACTUALIZAR**; se conservan progreso, monedas, guardados, Jardín Zen, colección, teclas y configuración / open the launcher and press **UPDATE**; progress, coins, saves, Zen garden, collection, keys and settings are preserved.\n* **Instalación nueva / clean install:** instalador / installer (sin firma digital Authenticode: Windows puede mostrar SmartScreen / not code-signed). Necesitas tu propia copia legal de Plants vs. Zombies GOTY / you need your own legal PvZ GOTY copy.\n* **Compatibilidad de red 42** (la misma que RC22: RC22 y RC23 pueden jugar juntos; se recomienda actualizar) / **network compatibility 42** (same as RC22: RC22 and RC23 can play together; updating is recommended). Metadatos del actualizador **v10** (anti-rollback activo respecto a RC22 v9) / updater metadata **v10** (anti-rollback active over RC22 v9).\n\n## Cambios / Changes\n* **28 personajes articulados / 28 articulated characters:** 10 plantas cooperativas, 8 fusiones, 8 zombis de rol y los jefes Cartógrafo y Campanero con rigs articulados, marcha ligada al desplazamiento real, cascos retail en cabezas articuladas, hipnosis espejada, revelado del Impostor y disparos sincronizados en el fotograma de acción / 10 co-op plants, 8 fusions, 8 role zombies and Cartographer + Bell Ringer bosses with stride-locked walk, retail helmets on articulated heads, mirrored hypnosis, Impostor reveal and frame-accurate attacks.\n* **Máquina articulada de la Injertora / Articulated Grafter Machine:** instalada en combate (`af11` con 3 fases, lámpara, mordazas, relés y flecha exclusiva de fase 3; cuerpo compacto en `af10`; recorte de inmersión en suelo y sonido hidráulico) / installed in combat (`af11` 3 phases + `af10` compact relay + ground submerge clip + hydraulic audio).\n* **Almanaque co-op completo / Full co-op Almanac:** 50 fichas ilustradas (14 retratos nuevos, 0 respaldos), buscador por nombre con plegado Unicode, filtros por coste/recarga/tipo y estadísticas reales de vida, daño y fusiones / 50 illustrated cards (14 new portraits, 0 fallbacks), Unicode name search, filters and canonical stats.\n* **Panorámico, marca y UI / Widescreen, branding and UI:** vista panorámica `AMPLIO` por defecto sin deformar el Mega Jardín, sombra nocturna a pantalla completa, logo limpio e ilustración cooperativa en juego y launcher, cortadoras temáticas animadas y kit de interfaz compartido `CoopUiKit` (Almanaque, Opciones, Tienda y Créditos) / default `AMPLIO` widescreen without stretching Mega Garden, full-view night grade, clean logo & co-op intro art, animated themed mowers and shared `CoopUiKit`.\n* **Localización en 4 idiomas / 4-language localization:** 333 claves canónicas adicionales traducidas a inglés, portugués (BR) y japonés (2.328/2.328/2.328/2.328 claves, 0 pendientes) / 333 additional canonical keys translated into English, Portuguese (BR) and Japanese (2,328 keys each, 0 pending).\n* **Movimiento fluido / Smooth motion:** permanece **desactivado por defecto** mientras `TST-04` no se mida en equipo libre / remains **off by default** until `TST-04` passes on an idle machine.\n\n## Validación / Validation\n* **Verificado antes de publicar / verified before release:** compilación Release neutra (`C:\\pvzrel\\rc23`, `test-hooks=OFF`, `0` rutas personales en los 4 ejecutables), CTest **7/7 PASS**, `VerifyPackage` **PASS**, `TestInstaller` en carpetas aisladas con `InstallGuard.ps1` (**17/17 PASS**, incluida la actualización desde el Setup real publicado de RC22), Microsoft Defender sin amenazas en Setup y update ZIP, firma de metadatos **v10** verificada contra la raíz fijada v1 (`compat 42`, manifiesto `fe0407654b193346`), cobertura de combate de los 28 rigs (28/28) y de la Máquina de la Injertora en ruta instalada (`af11`/`af10`/`Mega`), ensayo local `RC22 -> RC23` (**21/21 PASS**, 62 archivos obsoletos eliminados, 263 archivos de perfil preservados, anti-rollback v9 rechazado tras aceptar v10), prueba gráfica local del botón `ACTUALIZAR` (**15/15 PASS**) e interoperabilidad bidireccional RC22 ↔ RC23 (**6/6 + 2/2 PASS**, 0 discrepancias) / neutral Release build (`test-hooks=OFF`, 0 personal paths), CTest 7/7, VerifyPackage PASS, TestInstaller 17/17 (incl. upgrade from published RC22 Setup), Defender clean, v10 metadata signature verified against pinned root v1, 28/28 rig + installed Grafter combat coverage, local RC22→RC23 rehearsal 21/21 (anti-rollback v9 rejected), local GUI UPDATE test 15/15 and bidirectional RC22↔RC23 interop PASS.\n* **Playtest humano y limitaciones / human playtest and limitations:** el propietario autorizó expresamente la publicación (`RC23_PHASE41_CANDIDATE: APROBAR`) e informó haber realizado el playtest humano; en la comprobación local previa a publicar no se hallaron logs locales de RC23 en `C:\\pvztest\\rc23` ni en `%LOCALAPPDATA%\\PvZCoopOnline\\logs`, por lo que no se adjunta telemetría de partida humana local y la validación entre redes domésticas distintas (`EXT-01`), escucha física de audio, teclado/IME físico, revisión lingüística nativa y `TST-04` en equipo libre siguen abiertas / the owner explicitly authorized publication and reported completing human playtesting; no local RC23 match log was found on disk before publishing, so multi-household real-network validation, physical audio/IME checks, native localization review and idle-machine `TST-04` remain open.",
+          "summary": "PvZ Co-op Online 1.1.0-RC23 — versión de pruebas (playtest) / playtest release candidate. Versión candidata de pruebas para jugar con amigos; no es la versión final de 1.1.0 / playable playtest release candidate; not…",
+          "assets": [],
+          "installer": null
+        },
+        {
+          "tag": "1.1.0-RC22",
+          "version": "1.1.0-RC22",
+          "name": "PvZ Co-op Online 1.1.0-RC22 (Playtest)",
+          "channel": "rc",
+          "prerelease": false,
+          "publishedAt": "2026-12-06T17:03:21Z",
+          "url": "https://github.com/SC-Sergio/PvZ-Coop-Online-Updates/releases/tag/1.1.0-RC22",
+          "notes": "**PvZ Co-op Online 1.1.0-RC22 — versión de pruebas (playtest) / playtest release candidate.** Versión candidata de pruebas para jugar con amigos; **no** es la versión final de 1.1.0 / playable playtest release candidate; **not** the final 1.1.0 release.\n\n* **Desde RC21 / from RC21:** abre el launcher y pulsa **ACTUALIZAR**; se conservan progreso, monedas, guardados, jardín Zen, teclas y configuración / open the launcher and press **UPDATE**; progress, coins, saves, Zen garden, keys and settings are preserved.\n* **Instalación nueva / clean install:** instalador / installer (sin firma digital: Windows puede mostrar SmartScreen / not code-signed). Necesitas tu propia copia legal de Plants vs. Zombies GOTY / you need your own legal PvZ GOTY copy.\n* **Compatibilidad de red 42** (la misma que RC21: RC21 y RC22 pueden jugar juntos; se recomienda actualizar) / **network compatibility 42** (same as RC21: RC21 and RC22 can play together; updating is recommended). Metadatos del actualizador **v9** (anti-rollback activo respecto a RC21 v8) / updater metadata **v9** (anti-rollback active over RC21 v8).\n\n## Cambios / Changes\n* **Clima y cielo / weather and sky:** clima ambiental en 10 mundos y cielo en capas en El Último Jardín de día; solo imagen, Movimiento reducido lo apaga / ambient weather in 10 worlds and a layered sky in The Last Garden by day; visual only, Reduced motion turns it off.\n* **Almanaque co-op renovado / reworked co-op Almanac:** pestañas Plantas / Zombis / Jefes / Fusiones, una sección de jefes que se desvela al vencerlos (solo con progreso guardado) y navegación con las flechas / Plants / Zombies / Bosses / Fusions tabs, a bosses section revealed as you defeat them (saved progress only) and arrow-key navigation.\n* **Jardín Zen / Zen Garden:** colección del invernadero con filtros y progreso, visitas a jardines de amigos y animaciones de cuidado / greenhouse collection with filters and progress, visits to friends' gardens and care animations.\n* **Draft:** turno, carta pendiente y avisos más claros; recuperación de reconexiones con 2 a 4 jugadores; un invitado ya no se queda esperando si el anfitrión abandona el Draft / clearer turn, pending card and notices; reconnection recovery with 2 to 4 players; a guest no longer waits forever if the host leaves the Draft.\n* **Interfaz y sonido / UI and sound:** página CLÁSICO en el perfil, modo de alto contraste y música de mundo de reserva en dos niveles / CLASSIC profile page, a high-contrast mode and a world music fallback in two levels.\n* **Launcher:** las novedades que se muestran justo después de actualizar (y sin conexión) vuelven a ser las de la versión instalada; en RC20 y RC21 mostraban las de RC19 / the news shown right after an update (and offline) are the installed version's again; RC20 and RC21 showed RC19's.\n* **Correcciones anteriores preservadas / earlier fixes preserved:** BUG-01 a BUG-06.\n\n## Validación / Validation\n* **Verificado antes de publicar / verified before release:** compilación Release neutra (`test-hooks=OFF`), CTest 7/7, verificación del paquete (PASS, 83/83 recursos aprobados por SHA-256), prueba del instalador en carpetas aisladas (17/17, incluida la actualización desde el Setup publicado de RC21), Microsoft Defender sin amenazas, firma de los metadatos v9 verificada contra la raíz fijada, ensayo de actualización `RC21 -> RC22` sobre una instalación RC21 hecha con el Setup publicado (guardados, monedas, progreso y jardín Zen intactos; anti-rollback v9 > v8), botón ACTUALIZAR del launcher (15/15) e interoperabilidad RC21 ↔ RC22 en ambas direcciones (11 PASS, 1 SKIP) / neutral Release build, CTest 7/7, package verification (PASS, 83/83 approved assets by SHA-256), installer test in isolated folders (17/17, including the upgrade from the published RC21 Setup), Microsoft Defender clean, v9 metadata signature verified against the pinned root, `RC21 -> RC22` update rehearsal (saves, coins, progress and Zen garden intact; anti-rollback v9 > v8), the launcher UPDATE button (15/15) and RC21 ↔ RC22 interop both ways (11 PASS, 1 SKIP).\n* **Sin partida ONLINE de jugadores antes de publicar / no player ONLINE match before release:** el propietario decidió publicar sin la partida breve con builds de jugador; la sesión online se probó solo con automatización e interoperabilidad / the owner chose to release without the short player-build match; online play was checked by automation and interop only.\n* **Pendiente / pending:** batería Full de 39 etapas; **Movimiento fluido sigue desactivado** (TST-04 sin medir: el equipo de pruebas no estaba libre); búsqueda y filtros del Almanaque previstos para RC23 / 39-stage Full suite; **smooth motion stays off** (TST-04 not measured); Almanac search and filters planned for RC23.",
+          "summary": "PvZ Co-op Online 1.1.0-RC22 — versión de pruebas (playtest) / playtest release candidate. Versión candidata de pruebas para jugar con amigos; no es la versión final de 1.1.0 / playable playtest release candidate; not…",
+          "assets": [],
+          "installer": null
+        },
         {
           "tag": "1.1.0-RC21",
           "version": "1.1.0-RC21",
@@ -1468,5 +1636,96 @@
         }
       ]
     }
+  },
+  "launcher": {
+    "repo": "SC-Sergio/Retro-Online-Hub-Releases",
+    "ok": true,
+    "attemptedAt": "2026-12-18T04:28:50.673Z",
+    "syncedAt": "2026-12-18T04:28:50.673Z",
+    "stale": false,
+    "error": null,
+    "assetsPublished": true,
+    "releases": [
+      {
+        "tag": "v0.1.1",
+        "version": "0.1.1",
+        "name": "Retro Online Hub 0.1.1 (vista previa)",
+        "channel": "stable",
+        "prerelease": false,
+        "publishedAt": "2026-12-17T18:02:47Z",
+        "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/tag/v0.1.1",
+        "notes": "Segunda versión de **vista previa** del launcher Retro Online Hub (nombre provisional) para Windows 10/11 de 64 bits. Gratuito, sin anuncios ni compras. Si ya tienes la 0.1.0, el launcher se actualiza solo desde *Configuración → Actualizaciones* (la firma se comprueba antes de instalar) y conserva tus ajustes y tu biblioteca.\n\n### Novedades\n- **Zombie Panic Online en modo local directo:** desde su ficha puedes iniciar una partida local de 1 a 4 jugadores sin abrir el launcher del juego. La preparación de tu copia del cartucho, las salas online y las actualizaciones del juego siguen en su launcher propio.\n- **Actualizador mejorado:** muestra la versión nueva y sus notas, pide confirmación, enseña el progreso de la descarga y explica claramente si algo falla (firma no válida, conexión cortada o falta de espacio) sin tocar tu instalación.\n- **Preparado para el servicio de cuentas:** registro con verificación de correo, recuperación de contraseña que vuelve al launcher, verificación en dos pasos, perfiles con banner y privacidad, amigos, invitaciones a salas, catálogo y noticias dinámicos, avisos de mantenimiento y panel de administración.\n\n### Qué todavía no hace\n- **Cuentas, amigos, salas y noticias remotas aún no están activos:** el servidor de la comunidad no está conectado todavía. El launcher lo indica y funciona en modo local.\n- No descarga ni instala juegos: cada juego se instala con su instalador oficial.\n- No incluye ni descarga ROM, BIOS ni archivos de juegos comerciales: cada juego que lo necesite te pedirá tu propia copia.\n\n### Instalación\nEjecuta `Retro-Online-Hub_0.1.1_x64-setup.exe`. Se instala solo para tu usuario, sin permisos de administrador. El instalador aún no tiene firma de código, así que Windows SmartScreen puede mostrar un aviso (\"Más información\" → \"Ejecutar de todas formas\").\n\n### Verificación\nSHA-256 del instalador:\n`0eac2a6d4b9792d4fe3e5e960edfb4b735020b847d6df447a5390b39b3da403f`\n\nEl archivo `.sig` es la firma que comprueba el actualizador del launcher antes de instalar cualquier actualización.",
+        "summary": "Segunda versión de vista previa del launcher Retro Online Hub (nombre provisional) para Windows 10/11 de 64 bits. Gratuito, sin anuncios ni compras. Si ya tienes la 0.1.0, el launcher se actualiza solo desde…",
+        "assets": [
+          {
+            "name": "Retro-Online-Hub_0.1.1_x64-setup.exe",
+            "kind": "installer",
+            "size": 3765896,
+            "downloadCount": 3,
+            "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/download/v0.1.1/Retro-Online-Hub_0.1.1_x64-setup.exe",
+            "sha256": "0eac2a6d4b9792d4fe3e5e960edfb4b735020b847d6df447a5390b39b3da403f",
+            "updatedAt": "2026-12-17T18:02:46Z"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "kind": "checksum",
+            "size": 103,
+            "downloadCount": 2,
+            "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/download/v0.1.1/SHA256SUMS.txt",
+            "sha256": "c244fb58e50321b60162642ff65897a09acd7da1cdc07427c6786b1ea535b6a0",
+            "updatedAt": "2026-12-17T18:02:45Z"
+          }
+        ],
+        "installer": {
+          "name": "Retro-Online-Hub_0.1.1_x64-setup.exe",
+          "kind": "installer",
+          "size": 3765896,
+          "downloadCount": 3,
+          "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/download/v0.1.1/Retro-Online-Hub_0.1.1_x64-setup.exe",
+          "sha256": "0eac2a6d4b9792d4fe3e5e960edfb4b735020b847d6df447a5390b39b3da403f",
+          "updatedAt": "2026-12-17T18:02:46Z"
+        }
+      },
+      {
+        "tag": "v0.1.0",
+        "version": "0.1.0",
+        "name": "Retro Online Hub 0.1.0 (vista previa)",
+        "channel": "stable",
+        "prerelease": false,
+        "publishedAt": "2026-12-17T14:32:34Z",
+        "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/tag/v0.1.0",
+        "notes": "Primera versión de **vista previa** del launcher Retro Online Hub (nombre provisional) para Windows 10/11 de 64 bits. Gratuito, sin anuncios ni compras.\n\n### Qué hace\n- Detecta los juegos cooperativos de la comunidad que ya tengas instalados (PvZ Online Co-op, Zombie Panic Online, Biker Mice from Mars Online, Bomberman 64 Online, GoldenEye 007 Online HD) y los añade a tu biblioteca.\n- Los lanza mediante su propio launcher y registra tu tiempo de juego.\n- Muestra fichas, versiones instaladas y accesos a sus carpetas de datos y registros.\n- Se actualiza solo con versiones firmadas desde este repositorio.\n\n### Qué todavía no hace\n- No descarga ni instala juegos: cada juego se instala con su instalador oficial.\n- Cuentas, amigos y salas aún no están activos (no hay servidor conectado).\n- No incluye ni descarga ROM, BIOS ni archivos de juegos comerciales: cada juego que lo necesite te pedirá tu propia copia.\n\n### Instalación\nEjecuta `Retro-Online-Hub_0.1.0_x64-setup.exe`. Se instala solo para tu usuario, sin permisos de administrador. El instalador aún no tiene firma de código, así que Windows SmartScreen puede mostrar un aviso (\"Más información\" → \"Ejecutar de todas formas\").\n\n### Verificación\nSHA-256 del instalador:\n`9cd37a471fb4e17bb1e6292e53e86a266dc31dc910ee65a5391f4cf6174935f6`\n\nEl archivo `.sig` es la firma que comprueba el actualizador del launcher antes de instalar cualquier actualización.",
+        "summary": "Primera versión de vista previa del launcher Retro Online Hub (nombre provisional) para Windows 10/11 de 64 bits. Gratuito, sin anuncios ni compras.",
+        "assets": [
+          {
+            "name": "Retro-Online-Hub_0.1.0_x64-setup.exe",
+            "kind": "installer",
+            "size": 3711793,
+            "downloadCount": 4,
+            "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/download/v0.1.0/Retro-Online-Hub_0.1.0_x64-setup.exe",
+            "sha256": "9cd37a471fb4e17bb1e6292e53e86a266dc31dc910ee65a5391f4cf6174935f6",
+            "updatedAt": "2026-12-17T14:32:33Z"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "kind": "checksum",
+            "size": 103,
+            "downloadCount": 3,
+            "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/download/v0.1.0/SHA256SUMS.txt",
+            "sha256": "c1f5673ef5d5b5b7ab7b1db175df4ca4e7757002e223f8804ced3fb903f0b92e",
+            "updatedAt": "2026-12-17T14:32:32Z"
+          }
+        ],
+        "installer": {
+          "name": "Retro-Online-Hub_0.1.0_x64-setup.exe",
+          "kind": "installer",
+          "size": 3711793,
+          "downloadCount": 4,
+          "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/download/v0.1.0/Retro-Online-Hub_0.1.0_x64-setup.exe",
+          "sha256": "9cd37a471fb4e17bb1e6292e53e86a266dc31dc910ee65a5391f4cf6174935f6",
+          "updatedAt": "2026-12-17T14:32:33Z"
+        }
+      }
+    ]
   }
 }

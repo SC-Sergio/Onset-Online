@@ -10,7 +10,7 @@ for (const path of all) {
     expect(res?.status()).toBe(200);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toBeVisible();
-    expect(await page.title()).toContain('ONSET ONLINE');
+    expect(await page.title()).toContain('Retro Online Hub');
     expect(w.errors, w.errors.join('\n')).toEqual([]);
     expect(w.external, 'the site must not call the GitHub API at runtime').toEqual([]);
   });

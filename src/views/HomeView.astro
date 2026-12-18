@@ -1,5 +1,7 @@
 ---
-import { ArrowRight, Sparkles, Gamepad2, Disc3, Download, Users, Bug, Lightbulb, MessageSquarePlus, MapPin, Heart, Telescope } from '@lucide/astro';
+import { ArrowRight, Sparkles, Gamepad2, Download, Users, User, Bug, Lightbulb, MessageSquarePlus, MapPin, Heart, Telescope, Library, UsersRound, Wifi, ShieldCheck } from '@lucide/astro';
+import LauncherDownload from '../components/LauncherDownload.astro';
+import Logo from '../components/Logo.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FeaturedCarousel from '../components/FeaturedCarousel.astro';
 import GameCard from '../components/GameCard.astro';
@@ -25,10 +27,16 @@ const goals = catalog
   .filter((v) => v.game.status !== 'in-development' && v.game.features.planned.length)
   .map((v) => ({ v, text: v.game.features.planned[v.game.id === 'bmfmo' ? 1 : 0]! }));
 const steps = [
-  { icon: Gamepad2, title: t(lang, 'home.how1'), text: t(lang, 'home.how1d') },
-  { icon: Disc3, title: t(lang, 'home.how2'), text: t(lang, 'home.how2d') },
-  { icon: Download, title: t(lang, 'home.how3'), text: t(lang, 'home.how3d') },
+  { icon: Download, title: t(lang, 'home.how1'), text: t(lang, 'home.how1d') },
+  { icon: User, title: t(lang, 'home.how2'), text: t(lang, 'home.how2d') },
+  { icon: Gamepad2, title: t(lang, 'home.how3'), text: t(lang, 'home.how3d') },
   { icon: Users, title: t(lang, 'home.how4'), text: t(lang, 'home.how4d') },
+];
+const hubFeatures = [
+  { icon: Library, title: t(lang, 'hub.f1'), text: t(lang, 'hub.f1d'), experimental: false },
+  { icon: UsersRound, title: t(lang, 'hub.f2'), text: t(lang, 'hub.f2d'), experimental: false },
+  { icon: Wifi, title: t(lang, 'hub.f3'), text: t(lang, 'hub.f3d'), experimental: true },
+  { icon: ShieldCheck, title: t(lang, 'hub.f4'), text: t(lang, 'hub.f4d'), experimental: false },
 ];
 ---
 <BaseLayout lang={lang} alternates={{ es: routePath('home', 'es'), en: routePath('home', 'en') }} current="home">
@@ -44,9 +52,10 @@ const steps = [
           <span class="block text-grad hero-in" style="--k:2">{t(lang, 'hero.title2')}</span>
         </h1>
         <p class="lead hero-in" style="--k:3">{t(lang, 'hero.subtitle')}</p>
-        <div class="flex flex-wrap gap-3 hero-in" style="--k:4">
-          <a href={url('games', lang)} class="btn btn-primary">{t(lang, 'hero.ctaGames')}<ArrowRight size={18} class="icon-shift" aria-hidden="true" /></a>
-          <a href={url('updates', lang)} class="btn btn-ghost">{t(lang, 'hero.ctaUpdates')}</a>
+        <div class="hero-in" style="--k:4">
+          <LauncherDownload lang={lang} variant="hero">
+            <a href={url('games', lang)} class="btn btn-ghost">{t(lang, 'hero.ctaGames')}<ArrowRight size={18} class="icon-shift" aria-hidden="true" /></a>
+          </LauncherDownload>
         </div>
         <dl class="hero-stats hero-in" style="--k:5">
           <div><dt>{t(lang, 'hero.statProjects')}</dt><dd>{catalog.length}</dd></div>
@@ -73,8 +82,25 @@ const steps = [
     </div>
   </section>
 
+  <!-- ═══ EL HUB ═══ -->
+  <section class="section pt-6" aria-labelledby="hub-title">
+    <div class="wrap">
+      <SectionHeading kicker={t(lang, 'hub.kicker')} title={t(lang, 'hub.title')} text={t(lang, 'hub.text')} id="hub-title" />
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {hubFeatures.map((f, i) => (
+          <li class="feature panel" data-reveal style={`--d:${i}`}>
+            <span class="step-icon"><f.icon size={22} aria-hidden="true" /></span>
+            <h3 class="font-display text-lg font-bold">{f.title}</h3>
+            <p class="muted text-sm leading-relaxed">{f.text}</p>
+            {f.experimental && <span class="chip self-start !text-[var(--color-warn)]">{t(lang, 'hub.experimental')}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <!-- ═══ DESTACADOS ═══ -->
-  <section class="section pt-6" aria-labelledby="featured-title">
+  <section class="section" aria-labelledby="featured-title">
     <div class="wrap">
       <SectionHeading kicker={t(lang, 'home.featured')} title={t(lang, 'home.featuredTitle')} id="featured-title" />
       <div data-reveal><FeaturedCarousel views={featured} lang={lang} /></div>
@@ -144,7 +170,7 @@ const steps = [
           </a>
         ))}
         <div class="panel panel-pad flex flex-col gap-4" data-reveal style="--d:1">
-          <h3 class="font-display text-xl font-bold inline-flex items-center gap-2"><Telescope size={20} aria-hidden="true" class="text-cyan" />{t(lang, 'game.featuresPlanned')}</h3>
+          <h3 class="font-display text-xl font-bold inline-flex items-center gap-2"><Telescope size={20} aria-hidden="true" class="text-ember" />{t(lang, 'game.featuresPlanned')}</h3>
           <ul class="flex flex-col gap-3">
             {goals.map(({ v, text }) => (
               <li class="flex gap-3 items-start" style={`--accent:${v.game.theme.accent}`}>
@@ -173,14 +199,12 @@ const steps = [
           <a class="btn btn-ghost btn-sm" href={community.templates.feature} target="_blank" rel="noopener noreferrer"><Lightbulb size={16} aria-hidden="true" />{t(lang, 'community.feature')}</a>
           <a class="btn btn-ghost btn-sm" href={community.templates.game} target="_blank" rel="noopener noreferrer"><MessageSquarePlus size={16} aria-hidden="true" />{t(lang, 'community.game')}</a>
         </div>
-        <a href={url('community', lang)} class="inline-flex items-center gap-2 font-display font-semibold text-cyan self-start group">{t(lang, 'nav.community')}<ArrowRight size={18} class="transition-transform group-hover:translate-x-1" aria-hidden="true" /></a>
+        <a href={url('community', lang)} class="inline-flex items-center gap-2 font-display font-semibold text-ember self-start group">{t(lang, 'nav.community')}<ArrowRight size={18} class="transition-transform group-hover:translate-x-1" aria-hidden="true" /></a>
       </div>
       <div class="panel panel-pad flex flex-col gap-5 dev-card" data-reveal style="--d:1">
         <p class="kicker">{t(lang, 'home.devKicker')}</p>
         <div class="flex items-center gap-4">
-          <span class="dev-avatar" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="40" height="40"><path d="M43.9 11.4 A23.8 23.8 0 1 1 20.1 11.4" fill="none" stroke="#04121a" stroke-width="6.4" stroke-linecap="round"/><path d="M27.2 23.6 C27.2 22 28.9 21.1 30.2 21.9 L42.3 29.6 C43.6 30.4 43.6 32.3 42.3 33.1 L30.2 40.8 C28.9 41.6 27.2 40.7 27.2 39.1Z" fill="#04121a"/></svg>
-          </span>
+          <span class="dev-avatar" aria-hidden="true"><Logo size={44} withText={false} idSuffix="dev" /></span>
           <div>
             <h2 class="h-section !text-[clamp(1.6rem,3vw,2.2rem)]">{t(lang, 'home.devTitle')}</h2>
             <p class="dim text-sm inline-flex items-center gap-1.5"><MapPin size={14} aria-hidden="true" />Chile</p>
@@ -207,13 +231,13 @@ const steps = [
   .hero-stats dd { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; line-height: 1; }
   .hero-stats dt { font-size: .78rem; color: var(--dim); text-transform: uppercase; letter-spacing: .1em; font-weight: 600; max-width: 12ch; line-height: 1.3; }
   .hero-orbs span { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; z-index: -1; }
-  .hero-orbs span:nth-child(1) { width: 38rem; height: 38rem; right: -10rem; top: -12rem; background: radial-gradient(circle, rgb(139 92 246 / .55), transparent 65%); animation: drift 18s ease-in-out infinite alternate; }
-  .hero-orbs span:nth-child(2) { width: 30rem; height: 30rem; left: -12rem; top: 10%; background: radial-gradient(circle, rgb(34 211 238 / .4), transparent 65%); animation: drift 22s ease-in-out infinite alternate-reverse; }
-  .hero-orbs span:nth-child(3) { width: 26rem; height: 26rem; left: 40%; bottom: -14rem; background: radial-gradient(circle, rgb(59 130 246 / .45), transparent 65%); animation: drift 26s ease-in-out infinite alternate; }
+  .hero-orbs span:nth-child(1) { width: 38rem; height: 38rem; right: -10rem; top: -12rem; background: radial-gradient(circle, rgb(79 123 255 / .55), transparent 65%); animation: drift 18s ease-in-out infinite alternate; }
+  .hero-orbs span:nth-child(2) { width: 30rem; height: 30rem; left: -12rem; top: 10%; background: radial-gradient(circle, rgb(255 138 76 / .4), transparent 65%); animation: drift 22s ease-in-out infinite alternate-reverse; }
+  .hero-orbs span:nth-child(3) { width: 26rem; height: 26rem; left: 40%; bottom: -14rem; background: radial-gradient(circle, rgb(226 54 107 / .45), transparent 65%); animation: drift 26s ease-in-out infinite alternate; }
   @keyframes drift { to { transform: translate3d(4rem, 3rem, 0) scale(1.1); } }
   .hero-floor {
     position: absolute; left: -20%; right: -20%; bottom: -1px; height: 46%; z-index: -1;
-    background-image: linear-gradient(rgb(34 211 238 / .22) 1px, transparent 1px), linear-gradient(90deg, rgb(34 211 238 / .22) 1px, transparent 1px);
+    background-image: linear-gradient(rgb(255 138 76 / .22) 1px, transparent 1px), linear-gradient(90deg, rgb(255 138 76 / .22) 1px, transparent 1px);
     background-size: 64px 64px;
     transform: perspective(520px) rotateX(62deg);
     transform-origin: bottom;
@@ -238,7 +262,7 @@ const steps = [
   .s2 { right: 6%; bottom: 0; transform: rotate(2deg); z-index: 2; animation: float 11s ease-in-out -6s infinite; }
   .stack-card:hover { z-index: 5; box-shadow: 0 50px 100px -30px rgb(0 0 0 / .9), 0 0 0 1px var(--accent), 0 0 80px -10px var(--glow); }
   @keyframes float { 50% { translate: 0 -12px; } }
-  .stack-ring { position: absolute; inset: 8% 10%; border-radius: 50%; border: 1px dashed rgb(34 211 238 / .2); z-index: 0; animation: spin 60s linear infinite; }
+  .stack-ring { position: absolute; inset: 8% 10%; border-radius: 50%; border: 1px dashed rgb(255 138 76 / .2); z-index: 0; animation: spin 60s linear infinite; }
   @keyframes spin { to { rotate: 360deg; } }
   @media (max-width: 1023px) { .hero-stack { max-width: 640px; width: 100%; margin-inline: auto; } }
   @media (max-width: 520px) { .stack-card { width: 86%; } .s2 { display: none; } .s1 { top: 18%; } }
@@ -246,10 +270,12 @@ const steps = [
   .steps { display: grid; gap: 1rem; counter-reset: s; }
   @media (min-width: 640px) { .steps { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1024px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .feature { display: flex; flex-direction: column; gap: .7rem; padding: 1.5rem; transition: transform .4s var(--ease-out), border-color .3s; }
+  .feature:hover { transform: translateY(-4px); border-color: rgb(255 138 76 / .35); }
   .step { position: relative; display: flex; flex-direction: column; gap: .7rem; padding: 1.5rem; overflow: hidden; transition: transform .4s var(--ease-out), border-color .3s; }
-  .step:hover { transform: translateY(-4px); border-color: rgb(34 211 238 / .35); }
+  .step:hover { transform: translateY(-4px); border-color: rgb(255 138 76 / .35); }
   .step-num { position: absolute; right: 1rem; top: .4rem; font-family: var(--font-display); font-weight: 700; font-size: 3.4rem; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgb(148 163 184 / .22); }
-  .step-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; color: #04121a; background: var(--brand-grad); box-shadow: 0 10px 30px -10px rgb(34 211 238 / .6); }
+  .step-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; color: #1c0b06; background: var(--brand-grad); box-shadow: 0 10px 30px -10px rgb(255 138 76 / .6); }
 
   .upcoming { position: relative; display: flex; min-height: 380px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); isolation: isolate; transition: border-color .3s, box-shadow .4s; }
   .upcoming > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform 1s var(--ease-out); }
@@ -257,10 +283,10 @@ const steps = [
   .upcoming:hover { border-color: color-mix(in oklab, var(--accent) 50%, transparent); box-shadow: 0 30px 70px -30px var(--glow); }
   .upcoming-shade { position: absolute; inset: 0; z-index: 0; background: linear-gradient(0deg, rgb(4 6 11 / .96) 10%, rgb(4 6 11 / .45) 60%, rgb(4 6 11 / .15)); }
 
-  .community-cta { background: radial-gradient(30rem 20rem at 100% 0%, rgb(34 211 238 / .12), transparent 70%), var(--glass), rgb(11 15 27 / .72); }
-  .dev-card { background: radial-gradient(30rem 20rem at 0% 100%, rgb(139 92 246 / .14), transparent 70%), var(--glass), rgb(11 15 27 / .72); }
-  .dev-avatar { width: 64px; height: 64px; flex: none; display: grid; place-items: center; border-radius: 18px; background: var(--brand-grad); box-shadow: 0 12px 32px -12px rgb(59 130 246 / .8); }
-  .text-cyan { color: var(--color-cyan); }
+  .community-cta { background: radial-gradient(30rem 20rem at 100% 0%, rgb(255 138 76 / .12), transparent 70%), var(--glass), rgb(11 15 27 / .72); }
+  .dev-card { background: radial-gradient(30rem 20rem at 0% 100%, rgb(79 123 255 / .14), transparent 70%), var(--glass), rgb(11 15 27 / .72); }
+  .dev-avatar { width: 64px; height: 64px; flex: none; display: grid; place-items: center; border-radius: 18px; background: #10131b; border: 1px solid var(--line-strong); box-shadow: 0 12px 32px -12px rgb(226 54 107 / .6); }
+  .text-ember { color: var(--color-ember); }
 
   @media (prefers-reduced-motion: reduce) {
     .hero-in, .s0, .s1, .s2, .stack-ring, .hero-floor, .hero-orbs span { animation: none !important; }

@@ -1,6 +1,6 @@
 {
-  "name": "ONSET ONLINE",
-  "short_name": "Onset Online",
+  "name": "Retro Online Hub",
+  "short_name": "Retro Online Hub",
   "start_url": "/Onset-Online/",
   "scope": "/Onset-Online/",
   "display": "standalone",

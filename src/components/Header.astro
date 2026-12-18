@@ -15,11 +15,11 @@ const mobileExtra: RouteKey[] = ['support', 'legal'];
 ---
 <header class="site-header" data-header>
   <div class="wrap h-full flex items-center justify-between gap-4">
-    <a href={url('home', lang)} class="flex items-center rounded-lg" aria-label="ONSET ONLINE — {t(lang, 'nav.home')}">
+    <a href={url('home', lang)} class="flex items-center rounded-lg" aria-label="Retro Online Hub — {t(lang, 'nav.home')}">
       <Logo idSuffix="hdr" />
     </a>
 
-    <nav aria-label={t(lang, 'a11y.mainNav')} class="hidden lg:block">
+    <nav aria-label={t(lang, 'a11y.mainNav')} class="hidden xl:block">
       <ul class="flex items-center gap-1">
         {nav.map((k) => (
           <li><a class="nav-link" href={url(k, lang)} aria-current={current === k ? 'page' : undefined}>{t(lang, `nav.${k}`)}</a></li>
@@ -40,7 +40,7 @@ const mobileExtra: RouteKey[] = ['support', 'legal'];
       </a>
       <button
         type="button"
-        class="lg:hidden grid place-items-center w-11 h-11 rounded-xl border border-[var(--line-strong)] bg-white/5"
+        class="xl:hidden grid place-items-center w-11 h-11 rounded-xl border border-[var(--line-strong)] bg-white/5"
         aria-controls="mobile-menu"
         aria-expanded="false"
         data-menu-toggle
@@ -54,7 +54,7 @@ const mobileExtra: RouteKey[] = ['support', 'legal'];
     </div>
   </div>
 
-  <div id="mobile-menu" class="mobile-menu lg:hidden" data-open="false" data-mobile-menu inert>
+  <div id="mobile-menu" class="mobile-menu xl:hidden" data-open="false" data-mobile-menu inert>
     <nav aria-label={t(lang, 'a11y.mainNav')}>
       <ul>
         {['home' as RouteKey, ...nav, ...mobileExtra].map((k, i) => (
@@ -98,7 +98,7 @@ const mobileExtra: RouteKey[] = ['support', 'legal'];
         toggle.focus();
       }
     });
-    window.matchMedia('(min-width: 1024px)').addEventListener('change', (m) => m.matches && setOpen(false));
+    window.matchMedia('(min-width: 1280px)').addEventListener('change', (m) => m.matches && setOpen(false));
   }
   document.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((a) =>
     a.addEventListener('click', () => {

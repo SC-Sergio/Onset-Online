@@ -20,7 +20,7 @@ interface Props {
   themeStyle?: string;
 }
 const { lang, alternates, title, description, current = null, ogImage = 'default.png', noindex = false, themeStyle } = Astro.props;
-const fullTitle = title ? `${title} · ONSET ONLINE` : t(lang, 'meta.title');
+const fullTitle = title ? `${title} · Retro Online Hub` : t(lang, 'meta.title');
 const desc = description ?? t(lang, 'meta.description');
 const siteOrigin = Astro.site?.origin ?? 'https://sc-sergio.github.io';
 const abs = (p: string) => new URL(withBase(p), siteOrigin).href;
@@ -52,7 +52,7 @@ const altPaths = JSON.stringify({ es: withBase(alternates.es), en: withBase(alte
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="ONSET ONLINE" />
+    <meta property="og:site_name" content="Retro Online Hub" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />

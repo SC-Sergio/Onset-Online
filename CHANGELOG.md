@@ -2,6 +2,27 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado del sitio: [SemVer](https://semver.org/lang/es/).
 
+## [2.0.0] — 2026-12-18
+
+El sitio pasa a ser la web del launcher **Retro Online Hub**.
+
+### Cambiado
+- Nombre, logotipo (portal hexagonal del hub), favicon, iconos, imágenes Open Graph y paleta
+  (brasa y marea del launcher) en lugar de ONSET ONLINE.
+- Inicio: «Descargar para Windows» como acción principal (versión, tamaño y fecha reales de la
+  última release pública del hub), sección «Todo lo que hace el hub» (lo experimental, marcado) y
+  primeros pasos con el hub.
+- Descargas: tarjeta del launcher con requisitos, instalación, SHA-256 y verificación en
+  PowerShell, antes de las descargas de cada juego.
+- Menú completo desde 1280 px (antes se partía «Sobre…» en dos líneas cerca de 1024 px).
+
+### Añadido
+- `npm run sync` sincroniza también `SC-Sergio/Retro-Online-Hub-Releases` (`launcher` en
+  `releases.json`), con respaldo en caché si la API falla y sin enlazar `.sig` ni `latest.json`.
+- Pruebas: descarga del launcher solo desde su repositorio de releases; sincronización del
+  launcher y su respaldo.
+- `PW_CHANNEL=msedge` para ejecutar Playwright con el Edge del sistema.
+
 ## [1.0.0] — 2026-12-03
 
 Primera versión pública de la plataforma (Fase 1).
