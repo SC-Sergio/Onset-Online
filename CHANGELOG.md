@@ -2,6 +2,17 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado del sitio: [SemVer](https://semver.org/lang/es/).
 
+## [2.1.0] — 2026-12-22
+
+### Cambiado
+- Textos al día con Retro Online Hub 0.3.0-rc.2: componentes de Windows, permiso de Visual C++,
+  cola de descargas y estado de cada juego.
+- Inicio y Descargas dejan claro que solo hace falta descargar el hub: los juegos se instalan
+  desde él. También qué juego empieza desde la sala y cuáles usan su propia conexión.
+
+### Añadido
+- Aviso «Versión candidata» junto a la descarga cuando la última versión del hub no es estable.
+
 ## [2.0.0] — 2026-12-18
 
 El sitio pasa a ser la web del launcher **Retro Online Hub**.

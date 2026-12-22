@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Sparkles, Gamepad2, Download, Users, User, Bug, Lightbulb, MessageSquarePlus, MapPin, Heart, Telescope, Library, UsersRound, Wifi, ShieldCheck } from '@lucide/astro';
+import { ArrowRight, Sparkles, Gamepad2, Download, Users, User, Bug, Lightbulb, MessageSquarePlus, MapPin, Heart, Telescope, Library, UsersRound, Wifi, ShieldCheck, ListRestart, CircleCheck } from '@lucide/astro';
 import LauncherDownload from '../components/LauncherDownload.astro';
 import Logo from '../components/Logo.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -37,6 +37,8 @@ const hubFeatures = [
   { icon: UsersRound, title: t(lang, 'hub.f2'), text: t(lang, 'hub.f2d'), experimental: false },
   { icon: Wifi, title: t(lang, 'hub.f3'), text: t(lang, 'hub.f3d'), experimental: true },
   { icon: ShieldCheck, title: t(lang, 'hub.f4'), text: t(lang, 'hub.f4d'), experimental: false },
+  { icon: ListRestart, title: t(lang, 'hub.f5'), text: t(lang, 'hub.f5d'), experimental: false },
+  { icon: CircleCheck, title: t(lang, 'hub.f6'), text: t(lang, 'hub.f6d'), experimental: false },
 ];
 ---
 <BaseLayout lang={lang} alternates={{ es: routePath('home', 'es'), en: routePath('home', 'en') }} current="home">
@@ -86,7 +88,7 @@ const hubFeatures = [
   <section class="section pt-6" aria-labelledby="hub-title">
     <div class="wrap">
       <SectionHeading kicker={t(lang, 'hub.kicker')} title={t(lang, 'hub.title')} text={t(lang, 'hub.text')} id="hub-title" />
-      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {hubFeatures.map((f, i) => (
           <li class="feature panel" data-reveal style={`--d:${i}`}>
             <span class="step-icon"><f.icon size={22} aria-hidden="true" /></span>

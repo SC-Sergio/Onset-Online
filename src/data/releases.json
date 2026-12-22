@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-18T04:28:50.673Z",
+  "generatedAt": "2026-12-22T15:35:34.165Z",
   "source": "github-rest-api",
   "games": {
     "zombie-panic": {
       "repo": "SC-Sergio/Zombie-Panic-Online-Updates",
       "ok": true,
-      "attemptedAt": "2026-12-18T04:28:50.673Z",
-      "syncedAt": "2026-12-18T04:28:50.673Z",
+      "attemptedAt": "2026-12-22T15:35:34.165Z",
+      "syncedAt": "2026-12-22T15:35:34.165Z",
       "stale": false,
       "error": null,
       "assetsPublished": true,
@@ -27,7 +27,7 @@
               "name": "ZombiePanicOnline-V1.0-RC15-Setup.exe",
               "kind": "installer",
               "size": 16566246,
-              "downloadCount": 8,
+              "downloadCount": 18,
               "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc15/ZombiePanicOnline-V1.0-RC15-Setup.exe",
               "sha256": "2a03b637def9782b1ce33b0ebb2e32728c9229c01cd253a4467ae39113f432f3",
               "updatedAt": "2026-12-03T15:48:50Z"
@@ -36,7 +36,7 @@
               "name": "ZombiePanicOnline-V1.0-RC15-Setup.exe.sha256",
               "kind": "checksum",
               "size": 105,
-              "downloadCount": 6,
+              "downloadCount": 15,
               "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc15/ZombiePanicOnline-V1.0-RC15-Setup.exe.sha256",
               "sha256": "14db32380f282d3485c9c3639e1528b79c9c816bbaf45be0f0bf81cf4644449b",
               "updatedAt": "2026-12-03T15:48:48Z"
@@ -45,7 +45,7 @@
               "name": "zpo-update.json",
               "kind": "manifest",
               "size": 2336,
-              "downloadCount": 6,
+              "downloadCount": 9,
               "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc15/zpo-update.json",
               "sha256": "4a1f6583ce37f942499fe53a91d6f1970a93aae559f92471c1cee09b8a21889d",
               "updatedAt": "2026-12-03T15:48:48Z"
@@ -55,7 +55,7 @@
             "name": "ZombiePanicOnline-V1.0-RC15-Setup.exe",
             "kind": "installer",
             "size": 16566246,
-            "downloadCount": 8,
+            "downloadCount": 18,
             "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc15/ZombiePanicOnline-V1.0-RC15-Setup.exe",
             "sha256": "2a03b637def9782b1ce33b0ebb2e32728c9229c01cd253a4467ae39113f432f3",
             "updatedAt": "2026-12-03T15:48:50Z"
@@ -76,7 +76,7 @@
               "name": "ZombiePanicOnline-V1.0-RC14-Setup.exe",
               "kind": "installer",
               "size": 16524478,
-              "downloadCount": 7,
+              "downloadCount": 12,
               "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc14/ZombiePanicOnline-V1.0-RC14-Setup.exe",
               "sha256": "8bf0953d6d16d1557e8bd64ea17659b265f0ef04187b78ec9247ab0666d4c398",
               "updatedAt": "2026-12-01T21:59:30Z"
@@ -85,7 +85,7 @@
               "name": "ZombiePanicOnline-V1.0-RC14-Setup.exe.sha256",
               "kind": "checksum",
               "size": 105,
-              "downloadCount": 1,
+              "downloadCount": 2,
               "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc14/ZombiePanicOnline-V1.0-RC14-Setup.exe.sha256",
               "sha256": "cff1bfa5b1d56b6bc279ba40dfdf570537bf44cdd27d05eb6360bd055d9e530e",
               "updatedAt": "2026-12-01T21:59:29Z"
@@ -104,7 +104,7 @@
             "name": "ZombiePanicOnline-V1.0-RC14-Setup.exe",
             "kind": "installer",
             "size": 16524478,
-            "downloadCount": 7,
+            "downloadCount": 12,
             "url": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates/releases/download/v1.0.0-rc14/ZombiePanicOnline-V1.0-RC14-Setup.exe",
             "sha256": "8bf0953d6d16d1557e8bd64ea17659b265f0ef04187b78ec9247ab0666d4c398",
             "updatedAt": "2026-12-01T21:59:30Z"
@@ -458,8 +458,8 @@
     "bomberman-64": {
       "repo": "SC-Sergio/BombermanN64-Online-Releases",
       "ok": true,
-      "attemptedAt": "2026-12-18T04:28:50.673Z",
-      "syncedAt": "2026-12-18T04:28:50.673Z",
+      "attemptedAt": "2026-12-22T15:35:34.165Z",
+      "syncedAt": "2026-12-22T15:35:34.165Z",
       "stale": false,
       "error": null,
       "assetsPublished": true,
@@ -479,7 +479,7 @@
               "name": "Bomberman64-Online-v0.6.0-preview.5-Setup.exe",
               "kind": "installer",
               "size": 4798080,
-              "downloadCount": 4,
+              "downloadCount": 15,
               "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.5/Bomberman64-Online-v0.6.0-preview.5-Setup.exe",
               "sha256": "30adf8d034d4cea42266b063408ab3546897500349d23fd35d33f0eed7aeb860",
               "updatedAt": "2026-12-07T11:14:55Z"
@@ -506,7 +506,7 @@
               "name": "SHA256SUMS.txt",
               "kind": "checksum",
               "size": 309,
-              "downloadCount": 4,
+              "downloadCount": 15,
               "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.5/SHA256SUMS.txt",
               "sha256": "b3f03e38ebc1df850b28228a4d2dbbbf580e3470bc17675e75b95015194c7f46",
               "updatedAt": "2026-12-07T11:14:55Z"
@@ -516,7 +516,7 @@
             "name": "Bomberman64-Online-v0.6.0-preview.5-Setup.exe",
             "kind": "installer",
             "size": 4798080,
-            "downloadCount": 4,
+            "downloadCount": 15,
             "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.5/Bomberman64-Online-v0.6.0-preview.5-Setup.exe",
             "sha256": "30adf8d034d4cea42266b063408ab3546897500349d23fd35d33f0eed7aeb860",
             "updatedAt": "2026-12-07T11:14:55Z"
@@ -537,7 +537,7 @@
               "name": "Bomberman64-Online-v0.6.0-preview.4-Setup.exe",
               "kind": "installer",
               "size": 4796389,
-              "downloadCount": 3,
+              "downloadCount": 8,
               "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.4/Bomberman64-Online-v0.6.0-preview.4-Setup.exe",
               "sha256": "1013c619de4602829cc2a993a9317b0c686b0200afebe6d48b66cd022f5e6c81",
               "updatedAt": "2026-12-07T07:16:44Z"
@@ -564,7 +564,7 @@
               "name": "SHA256SUMS.txt",
               "kind": "checksum",
               "size": 309,
-              "downloadCount": 1,
+              "downloadCount": 2,
               "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.4/SHA256SUMS.txt",
               "sha256": "5e9eb0f0025cdf8439e2ada269ce4b2d646cf710fa818df3aecbd88b658f3f3f",
               "updatedAt": "2026-12-07T07:16:42Z"
@@ -574,7 +574,7 @@
             "name": "Bomberman64-Online-v0.6.0-preview.4-Setup.exe",
             "kind": "installer",
             "size": 4796389,
-            "downloadCount": 3,
+            "downloadCount": 8,
             "url": "https://github.com/SC-Sergio/BombermanN64-Online-Releases/releases/download/v0.6.0-preview.4/Bomberman64-Online-v0.6.0-preview.4-Setup.exe",
             "sha256": "1013c619de4602829cc2a993a9317b0c686b0200afebe6d48b66cd022f5e6c81",
             "updatedAt": "2026-12-07T07:16:44Z"
@@ -1049,8 +1049,8 @@
     "bmfmo": {
       "repo": "SC-Sergio/BMFMO-Online-Releases",
       "ok": true,
-      "attemptedAt": "2026-12-18T04:28:50.673Z",
-      "syncedAt": "2026-12-18T04:28:50.673Z",
+      "attemptedAt": "2026-12-22T15:35:34.165Z",
+      "syncedAt": "2026-12-22T15:35:34.165Z",
       "stale": false,
       "error": null,
       "assetsPublished": true,
@@ -1079,7 +1079,7 @@
               "name": "BMFMO-Online-Setup-v0.3.8-rc.exe",
               "kind": "installer",
               "size": 65943665,
-              "downloadCount": 8,
+              "downloadCount": 18,
               "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.8-rc/BMFMO-Online-Setup-v0.3.8-rc.exe",
               "sha256": "0da1bca01b1ac1c7d91a07a7e57de2cee0135e62a0fd8f1dc4f964ca1308b0e6",
               "updatedAt": "2026-12-01T07:01:54Z"
@@ -1142,7 +1142,7 @@
               "name": "SHA256SUMS-v0.3.8-rc.txt",
               "kind": "checksum",
               "size": 796,
-              "downloadCount": 6,
+              "downloadCount": 16,
               "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.8-rc/SHA256SUMS-v0.3.8-rc.txt",
               "sha256": "94057fc33cb068d1f3bf65de2ef8b44aa782178bf350b3c1662ae4e6f1b55f80",
               "updatedAt": "2026-12-01T07:01:47Z"
@@ -1152,7 +1152,7 @@
             "name": "BMFMO-Online-Setup-v0.3.8-rc.exe",
             "kind": "installer",
             "size": 65943665,
-            "downloadCount": 8,
+            "downloadCount": 18,
             "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.8-rc/BMFMO-Online-Setup-v0.3.8-rc.exe",
             "sha256": "0da1bca01b1ac1c7d91a07a7e57de2cee0135e62a0fd8f1dc4f964ca1308b0e6",
             "updatedAt": "2026-12-01T07:01:54Z"
@@ -1182,7 +1182,7 @@
               "name": "BMFMO-Online-Setup-v0.3.7-rc.exe",
               "kind": "installer",
               "size": 65932318,
-              "downloadCount": 6,
+              "downloadCount": 11,
               "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.7-rc/BMFMO-Online-Setup-v0.3.7-rc.exe",
               "sha256": "db2d2a1023647c69edc886f300836b59a0183d6554ca397aa883e9f465b72a79",
               "updatedAt": "2026-11-30T21:51:34Z"
@@ -1245,7 +1245,7 @@
               "name": "SHA256SUMS-v0.3.7-rc.txt",
               "kind": "checksum",
               "size": 796,
-              "downloadCount": 2,
+              "downloadCount": 3,
               "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.7-rc/SHA256SUMS-v0.3.7-rc.txt",
               "sha256": "1ced18c142c6735b04d66f266629b7dcf59aa112f098de122d7a5eb4ac28645a",
               "updatedAt": "2026-11-30T21:51:29Z"
@@ -1255,7 +1255,7 @@
             "name": "BMFMO-Online-Setup-v0.3.7-rc.exe",
             "kind": "installer",
             "size": 65932318,
-            "downloadCount": 6,
+            "downloadCount": 11,
             "url": "https://github.com/SC-Sergio/BMFMO-Online-Releases/releases/download/v0.3.7-rc/BMFMO-Online-Setup-v0.3.7-rc.exe",
             "sha256": "db2d2a1023647c69edc886f300836b59a0183d6554ca397aa883e9f465b72a79",
             "updatedAt": "2026-11-30T21:51:34Z"
@@ -1472,8 +1472,8 @@
     "pvz": {
       "repo": "SC-Sergio/PvZ-Coop-Online-Updates",
       "ok": true,
-      "attemptedAt": "2026-12-18T04:28:50.673Z",
-      "syncedAt": "2026-12-18T04:28:50.673Z",
+      "attemptedAt": "2026-12-22T15:35:34.165Z",
+      "syncedAt": "2026-12-22T15:35:34.165Z",
       "stale": false,
       "error": null,
       "assetsPublished": false,
@@ -1640,12 +1640,132 @@
   "launcher": {
     "repo": "SC-Sergio/Retro-Online-Hub-Releases",
     "ok": true,
-    "attemptedAt": "2026-12-18T04:28:50.673Z",
-    "syncedAt": "2026-12-18T04:28:50.673Z",
+    "attemptedAt": "2026-12-22T15:35:34.165Z",
+    "syncedAt": "2026-12-22T15:35:34.165Z",
     "stale": false,
     "error": null,
     "assetsPublished": true,
     "releases": [
+      {
+        "tag": "v0.3.0-rc.2",
+        "version": "0.3.0-rc.2",
+        "name": "Retro Online Hub 0.3.0-rc.2 (candidata)",
+        "channel": "rc",
+        "prerelease": true,
+        "publishedAt": "2026-12-22T15:34:50Z",
+        "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/tag/v0.3.0-rc.2",
+        "notes": "## Retro Online Hub 0.3.0-rc.2 · versión candidata\n\nYa se puede instalar y usar, pero aún puede tener fallos. La versión estable sigue siendo la 0.2.1.\n\n### Cómo empezar\n1. Descarga `Retro-Online-Hub_0.3.0-rc.2_x64-setup.exe` y ábrelo. Es lo único que necesitas descargar.\n2. Si Windows muestra «Windows protegió su PC», pulsa **Más información > Ejecutar de todas formas**. El instalador aún no tiene certificado comercial.\n3. Si Windows pide permiso para Microsoft Visual C++, acéptalo.\n4. Abre el hub, crea tu cuenta e instala los juegos desde el catálogo. Cada juego necesita tu propia copia original.\n\nSi ya usas la 0.2.1, instala esta encima sin desinstalar. Conservas tu sesión, tus datos y tus juegos.\n\n### Novedades\n- El instalador prepara los componentes de Microsoft que falten.\n- Descargas en cola con pausa, prioridad y horario. Continúan donde estaban si se corta la conexión o cierras el hub.\n- Cada juego indica si está listo, si falta tu copia o si hay que repararlo.\n- Salas de Zombie Panic Online con pasos más claros y «Volver a conectar».\n- Tiempo de juego correcto, mensajes más claros y muchos fallos corregidos.\n\n### Qué debes saber\n- Las partidas sin IP ni VPN desde la sala son **experimentales** y solo para Zombie Panic Online. Se han probado en un solo PC, todavía no entre dos redes distintas.\n- Los demás juegos se instalan desde el hub, pero usan su propia conexión.\n- Probado en Windows 11. Windows 10 debería funcionar, pero no se ha comprobado.\n- Esta candidata no llega como actualización automática a quien tiene la 0.2.1.\n\n### Verificación\n`SHA256SUMS.txt` contiene el SHA-256 del instalador. El archivo `.sig` es su firma.",
+        "summary": "Ya se puede instalar y usar, pero aún puede tener fallos. La versión estable sigue siendo la 0.2.1.",
+        "assets": [
+          {
+            "name": "Retro-Online-Hub_0.3.0-rc.2_x64-setup.exe",
+            "kind": "installer",
+            "size": 19254352,
+            "downloadCount": 0,
+            "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/download/v0.3.0-rc.2/Retro-Online-Hub_0.3.0-rc.2_x64-setup.exe",
+            "sha256": "8643f753472eba75677d76be0ebe00f81104c796577556052be21d1fa13b7ccf",
+            "updatedAt": "2026-12-22T15:34:49Z"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "kind": "checksum",
+            "size": 108,
+            "downloadCount": 0,
+            "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/download/v0.3.0-rc.2/SHA256SUMS.txt",
+            "sha256": "3494b762252223ed050ecfe0c0302ef05bcfdfcd73a5bc1585fbaf4c4ef5587b",
+            "updatedAt": "2026-12-22T15:35:33Z"
+          }
+        ],
+        "installer": {
+          "name": "Retro-Online-Hub_0.3.0-rc.2_x64-setup.exe",
+          "kind": "installer",
+          "size": 19254352,
+          "downloadCount": 0,
+          "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/download/v0.3.0-rc.2/Retro-Online-Hub_0.3.0-rc.2_x64-setup.exe",
+          "sha256": "8643f753472eba75677d76be0ebe00f81104c796577556052be21d1fa13b7ccf",
+          "updatedAt": "2026-12-22T15:34:49Z"
+        }
+      },
+      {
+        "tag": "v0.2.1",
+        "version": "0.2.1",
+        "name": "Retro Online Hub 0.2.1",
+        "channel": "stable",
+        "prerelease": false,
+        "publishedAt": "2026-12-18T10:48:34Z",
+        "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/tag/v0.2.1",
+        "notes": "## Retro Online Hub 0.2.1\n\n**Los juegos nuevos llegan solos.** A partir de esta versión el launcher descarga un catálogo de juegos firmado por el proyecto, comprueba la firma y lo aplica sin necesidad de instalar otra versión del hub. Cuando se publique un juego nuevo aparecerá en el catálogo y podrás instalarlo desde su canal oficial como los demás.\n\n### Cambios\n- Catálogo firmado: se comprueba al abrir el launcher y cada 6 horas; si la firma no es válida o la revisión es antigua, se ignora y se mantiene el catálogo actual.\n- Configuración › Diagnóstico muestra la revisión del catálogo en uso.\n- Configuración › Red indica el estado real de las salas online sin IP (experimental, Zombie Panic Online).\n\n### Verificación\n- `SHA256SUMS.txt` con el SHA-256 del instalador.\n- El instalador y `latest.json` están firmados con la clave del actualizador; los launchers instalados lo comprueban antes de actualizar.",
+        "summary": "Los juegos nuevos llegan solos. A partir de esta versión el launcher descarga un catálogo de juegos firmado por el proyecto, comprueba la firma y lo aplica sin necesidad de instalar otra versión del hub. Cuando se…",
+        "assets": [
+          {
+            "name": "Retro-Online-Hub_0.2.1_x64-setup.exe",
+            "kind": "installer",
+            "size": 9903686,
+            "downloadCount": 5,
+            "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/download/v0.2.1/Retro-Online-Hub_0.2.1_x64-setup.exe",
+            "sha256": "d7a7e8ffc38ba78a282fa1dd5089223bfc53d1d3dc260034703b50e25205422f",
+            "updatedAt": "2026-12-18T10:48:33Z"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "kind": "checksum",
+            "size": 103,
+            "downloadCount": 4,
+            "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/download/v0.2.1/SHA256SUMS.txt",
+            "sha256": "e50792690e5392f3620963b73f9eb420c9e333e302cd7260240a48c211d6822c",
+            "updatedAt": "2026-12-18T10:48:31Z"
+          }
+        ],
+        "installer": {
+          "name": "Retro-Online-Hub_0.2.1_x64-setup.exe",
+          "kind": "installer",
+          "size": 9903686,
+          "downloadCount": 5,
+          "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/download/v0.2.1/Retro-Online-Hub_0.2.1_x64-setup.exe",
+          "sha256": "d7a7e8ffc38ba78a282fa1dd5089223bfc53d1d3dc260034703b50e25205422f",
+          "updatedAt": "2026-12-18T10:48:33Z"
+        }
+      },
+      {
+        "tag": "v0.2.0",
+        "version": "0.2.0",
+        "name": "Retro Online Hub 0.2.0",
+        "channel": "stable",
+        "prerelease": false,
+        "publishedAt": "2026-12-18T04:52:01Z",
+        "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/tag/v0.2.0",
+        "notes": "# Retro Online Hub 0.2.0\n\n## Novedades\n- **Salas online sin IP** (Zombie Panic Online, experimental): el anfitrión pulsa «Iniciar partida online» y el hub conecta a todos por Epic Online Services, directo cuando se puede y por el relay de Epic si no, con el puente cifrado y la clave de la sala. Elige el búfer de entrada según la latencia medida y los invitados lanzan el juego solos. Sin cuentas de Epic: se usa la cuenta del hub.\n- **Canal oficial de cada juego**: instalar, actualizar, reinstalar y desinstalar desde la ficha con el instalador oficial; el SHA-256 se comprueba antes de ejecutarlo. Las nuevas versiones de cada juego aparecen solas en el hub.\n- **Backend real**: cuentas con verificación por correo y recuperación, doble factor, amigos, salas y panel de administración.\n- Interfaz: el tamaño usa el zoom nativo de la ventana, el nombre del perfil ya no queda bajo el banner y el carrusel de inicio no tapa texto.\n\nIncluye la 0.1.2, que no se publicó por separado. El instalador incluye el SDK de Epic Online Services (aviso de terceros en `licenses/`).\n\nVerifica el instalador con SHA256SUMS.txt. La actualización automática comprueba la firma minisign antes de instalar. Windows SmartScreen puede avisar porque el instalador aún no tiene certificado de firma de código.",
+        "summary": "Salas online sin IP (Zombie Panic Online, experimental): el anfitrión pulsa «Iniciar partida online» y el hub conecta a todos por Epic Online Services, directo cuando se puede y por el relay de Epic si no, con el puente…",
+        "assets": [
+          {
+            "name": "Retro-Online-Hub_0.2.0_x64-setup.exe",
+            "kind": "installer",
+            "size": 9882070,
+            "downloadCount": 4,
+            "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/download/v0.2.0/Retro-Online-Hub_0.2.0_x64-setup.exe",
+            "sha256": "777bbfd2307f5a99325e507bd31142ce3ed605a4d431d2686adfca254e01883f",
+            "updatedAt": "2026-12-18T04:52:00Z"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "kind": "checksum",
+            "size": 103,
+            "downloadCount": 2,
+            "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/download/v0.2.0/SHA256SUMS.txt",
+            "sha256": "467a9ea140a7e9fe5b22e80c813814d1d1673639c249e7a2ee8bd11f6a8d6ab5",
+            "updatedAt": "2026-12-18T04:51:59Z"
+          }
+        ],
+        "installer": {
+          "name": "Retro-Online-Hub_0.2.0_x64-setup.exe",
+          "kind": "installer",
+          "size": 9882070,
+          "downloadCount": 4,
+          "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/download/v0.2.0/Retro-Online-Hub_0.2.0_x64-setup.exe",
+          "sha256": "777bbfd2307f5a99325e507bd31142ce3ed605a4d431d2686adfca254e01883f",
+          "updatedAt": "2026-12-18T04:52:00Z"
+        }
+      },
       {
         "tag": "v0.1.1",
         "version": "0.1.1",
@@ -1661,7 +1781,7 @@
             "name": "Retro-Online-Hub_0.1.1_x64-setup.exe",
             "kind": "installer",
             "size": 3765896,
-            "downloadCount": 3,
+            "downloadCount": 4,
             "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/download/v0.1.1/Retro-Online-Hub_0.1.1_x64-setup.exe",
             "sha256": "0eac2a6d4b9792d4fe3e5e960edfb4b735020b847d6df447a5390b39b3da403f",
             "updatedAt": "2026-12-17T18:02:46Z"
@@ -1670,7 +1790,7 @@
             "name": "SHA256SUMS.txt",
             "kind": "checksum",
             "size": 103,
-            "downloadCount": 2,
+            "downloadCount": 3,
             "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/download/v0.1.1/SHA256SUMS.txt",
             "sha256": "c244fb58e50321b60162642ff65897a09acd7da1cdc07427c6786b1ea535b6a0",
             "updatedAt": "2026-12-17T18:02:45Z"
@@ -1680,7 +1800,7 @@
           "name": "Retro-Online-Hub_0.1.1_x64-setup.exe",
           "kind": "installer",
           "size": 3765896,
-          "downloadCount": 3,
+          "downloadCount": 4,
           "url": "https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases/download/v0.1.1/Retro-Online-Hub_0.1.1_x64-setup.exe",
           "sha256": "0eac2a6d4b9792d4fe3e5e960edfb4b735020b847d6df447a5390b39b3da403f",
           "updatedAt": "2026-12-17T18:02:46Z"

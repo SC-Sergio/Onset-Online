@@ -13,6 +13,7 @@ import { getLauncher } from '../lib/catalog.ts';
 import { launcher } from '../config/site.ts';
 import { t } from '../i18n/utils.ts';
 import { formatBytes, formatDate } from '../lib/format.ts';
+import { isExperimental } from '../lib/releases.ts';
 
 interface Props { lang: Locale; variant?: 'hero' | 'full' }
 const { lang, variant = 'hero' } = Astro.props;
@@ -20,6 +21,7 @@ const view = getLauncher();
 const r = view.downloadable;
 const inst = r?.installer ?? null;
 const href = inst?.url ?? launcher.latestUrl;
+const candidate = !!r && isExperimental(r.channel);
 const ps = inst ? `Get-FileHash .\\${inst.name} -Algorithm SHA256` : '';
 ---
 {variant === 'hero' ? (
@@ -34,6 +36,7 @@ const ps = inst ? `Get-FileHash .\\${inst.name} -Algorithm SHA256` : '';
       {r && inst ? (
         <>{t(lang, 'launcher.version', { v: r.version })} · {formatBytes(inst.size, lang)} · <time datetime={r.publishedAt}>{formatDate(r.publishedAt, lang)}</time> · {launcher.os}</>
       ) : t(lang, 'launcher.pending')}
+      {candidate && <span class="block mt-0.5 text-[var(--color-warn)]">{t(lang, 'launcher.candidate')}</span>}
       <span class="block mt-0.5">{t(lang, 'launcher.free')}</span>
     </p>
   </div>
@@ -56,6 +59,7 @@ const ps = inst ? `Get-FileHash .\\${inst.name} -Algorithm SHA256` : '';
             <div class="stat"><dt class="inline-flex items-center gap-1"><Monitor size={12} aria-hidden="true" />{t(lang, 'downloads.os')}</dt><dd class="!whitespace-normal">{launcher.os}</dd></div>
           </dl>
         ) : <p class="text-sm dim">{t(lang, 'launcher.pending')}</p>}
+        {candidate && <p class="text-sm text-[var(--color-warn)]">{t(lang, 'launcher.candidate')}</p>}
         <div class="flex flex-wrap gap-3">
           <a class="btn btn-primary" href={href} rel="noopener" data-launcher-link><Download size={18} aria-hidden="true" />{t(lang, 'launcher.cta')}</a>
           <a class="btn btn-ghost" href={launcher.releasesUrl} target="_blank" rel="noopener noreferrer">{t(lang, 'launcher.allVersions')}<ArrowUpRight size={16} aria-hidden="true" /><span class="sr-only">{t(lang, 'a11y.external')}</span></a>
