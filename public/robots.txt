@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sc-sergio.github.io/Onset-Online/sitemap-index.xml
+Sitemap: https://sc-sergio.github.io/RetroOnlineHub/sitemap-index.xml

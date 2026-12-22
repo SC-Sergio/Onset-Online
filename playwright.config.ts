@@ -8,14 +8,14 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['list'], ['html', { open: 'never' }]] : 'list',
   use: {
-    baseURL: `http://localhost:${PORT}/Onset-Online/`,
+    baseURL: `http://localhost:${PORT}/RetroOnlineHub/`,
     trace: 'retain-on-failure',
     // Local: PW_CHANNEL=msedge usa el Edge del sistema en lugar de descargar Chromium.
     ...(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}),
   },
   webServer: {
     command: `npx astro preview --port ${PORT}`,
-    url: `http://localhost:${PORT}/Onset-Online/`,
+    url: `http://localhost:${PORT}/RetroOnlineHub/`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
   },

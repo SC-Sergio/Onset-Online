@@ -1,4 +1,4 @@
-# Compila, prueba y publica Onset Online en GitHub Pages.
+# Compila, prueba y publica la web de Retro Online Hub en GitHub Pages.
 # - push a main: publica los cambios del sitio.
 # - schedule: vuelve a sincronizar las releases públicas cada 6 horas y republica.
 # - workflow_dispatch: ejecución manual desde la pestaña Actions.

@@ -1,63 +1,38 @@
-# Retro Online Hub — sitio web
+# Retro Online Hub · página de descarga
 
-**Retro Online Hub** — *Tus clásicos online, en un solo hub.*
+Página pública para descargar **Retro Online Hub**, el launcher gratuito para Windows que instala,
+actualiza y conecta juegos clásicos online. En español e inglés.
 
-Web pública del launcher gratuito Retro Online Hub (Windows): descarga del launcher desde su
-release pública firmada, catálogo de los proyectos que modernizan clásicos con multijugador
-online, novedades, descargas de cada juego y comunidad, en español (predeterminado) e inglés.
-El código del launcher es privado; aquí solo se enlazan sus instaladores publicados.
+**Web:** https://sc-sergio.github.io/RetroOnlineHub/
 
-🌐 **Sitio:** https://sc-sergio.github.io/Onset-Online/
+La página ofrece una sola cosa: el instalador del launcher. Lo enlaza desde
+[sus releases públicas](https://github.com/SC-Sergio/Retro-Online-Hub-Releases/releases). El código
+del launcher es privado.
 
-| Proyecto | Original | Estado | Descarga |
-|---|---|---|---|
-| Zombie Panic Online | Zombies Ate My Neighbors · SNES 1993 | Acceso anticipado | GitHub Releases |
-| Bomberman 64 Online Multiplayer | Bomberman 64 · N64 1997 | Preview | GitHub Releases |
-| Biker Mice from Mars Online | Biker Mice from Mars · SNES 1994 | Beta | GitHub Releases |
-| Plants vs. Zombies Online | Plants vs. Zombies GOTY · PC 2009 | Beta | En revisión (deshabilitada) |
-| GoldenEye 007 Online | GoldenEye 007 · N64 1997 | En desarrollo | Sin versión pública |
+> Proyecto independiente y sin ánimo de lucro, sin relación con los dueños de los juegos originales.
+> No se distribuyen ROM, BIOS ni archivos comerciales: cada jugador necesita su propia copia.
 
-> Proyecto independiente y sin ánimo de lucro, no afiliado con los propietarios de los juegos originales. No se distribuyen ROMs, BIOS ni archivos comerciales: cada jugador necesita su propia copia legítima.
+## Trabajar en local
 
-## Uso rápido (Windows)
-
-| Archivo | Qué hace |
-|---|---|
-| `INICIAR-WEB.bat` | Comprueba Node.js, instala dependencias si faltan y abre el sitio en `http://localhost:4321/Onset-Online/` |
-| `COMPILAR-WEB.bat` | Sincroniza releases, revisa tipos/secretos y genera `dist/` |
-| `PROBAR-WEB.bat` | Ejecuta todas las pruebas (unitarias, navegador, accesibilidad y capturas) |
-
-## Uso con la terminal
-
-Requiere **Node.js 22.12+** (desarrollado con Node 24).
+En Windows, doble clic en `INICIAR-WEB.bat`. O con Node.js 22.12 o superior:
 
 ```bash
 npm install
-npm run dev          # servidor local con recarga
-npm run sync         # actualiza src/data/releases.json desde GitHub Releases
-npm run build        # compila a dist/
-npm run preview      # sirve dist/ en http://localhost:4321/Onset-Online/
-npm run lint         # astro check + búsqueda de secretos
-npm test             # pruebas unitarias (Vitest)
-npx playwright install chromium
-npm run test:e2e     # pruebas E2E, móvil, accesibilidad y capturas
+npm run dev          # http://localhost:4321/RetroOnlineHub/
+npm run sync         # lee la última versión publicada → src/data/releases.json
+npm run lint         # tipos y búsqueda de secretos
+npm test             # pruebas unitarias
+npm run build
+npx playwright test --project=desktop --project=mobile   # PW_CHANNEL=msedge usa el Edge instalado
+npm run test:visual  # capturas → test-results/capturas
+npm run brand        # regenera iconos e imágenes para compartir
 ```
 
-## Publicación
+## Publicar
 
-Cada push a `main` (y cada 6 horas, para recoger nuevas releases) el flujo `.github/workflows/deploy.yml` sincroniza, prueba, compila y publica en GitHub Pages. Detalles en [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+Cada push a `main` prueba y publica la web. También se republica sola cada 6 horas para recoger una
+versión nueva del launcher. Detalles en [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-## Documentación
-
-- [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) — qué es y reglas del proyecto
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — estructura, datos y sincronización
-- [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) — marca, colores, tipografía y componentes
-- [docs/GAMES_CATALOG.md](docs/GAMES_CATALOG.md) — catálogo y cómo añadir un juego
-- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — GitHub Pages, Actions, comunidad
-- [docs/QA_REPORT.md](docs/QA_REPORT.md) — resultados de pruebas reales
-- [docs/ROADMAP.md](docs/ROADMAP.md) · [docs/HANDOFF.md](docs/HANDOFF.md) · [docs/SECURITY.md](docs/SECURITY.md) · [docs/ASSET_LICENSES.md](docs/ASSET_LICENSES.md)
-- [CHANGELOG.md](CHANGELOG.md) · [CLAUDE.md](CLAUDE.md) · [AGENTS.md](AGENTS.md)
-
-## Comunidad
-
-Errores, ideas y propuestas de juegos: [GitHub Issues](https://github.com/SC-Sergio/Onset-Online/issues/new/choose).
+Más: [guía para agentes](AGENTS.md) · [licencias de recursos](docs/ASSET_LICENSES.md) ·
+[seguridad](docs/SECURITY.md) · [cambios](CHANGELOG.md) ·
+[informar de un problema](https://github.com/SC-Sergio/RetroOnlineHub/issues/new/choose)

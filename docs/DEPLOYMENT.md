@@ -2,9 +2,9 @@
 
 ## GitHub Pages
 
-- URL: https://sc-sergio.github.io/Onset-Online/
+- URL: https://sc-sergio.github.io/RetroOnlineHub/
 - Fuente de Pages: **GitHub Actions** (Settings → Pages → Build and deployment → Source: GitHub Actions).
-- `astro.config.mjs`: `site: 'https://sc-sergio.github.io'`, `base: '/Onset-Online'`.
+- `astro.config.mjs`: `site: 'https://sc-sergio.github.io'`, `base: '/RetroOnlineHub'`.
 
 ## Flujo `.github/workflows/deploy.yml`
 
@@ -13,7 +13,7 @@ Se ejecuta con:
 | Disparador | Para qué |
 |---|---|
 | `push` a `main` | Publicar cambios del sitio |
-| `schedule` (`17 */6 * * *`, cada 6 h) | Recoger releases nuevas sin tocar el código |
+| `schedule` (`17 */6 * * *`, cada 6 h) | Recoger una versión nueva del launcher sin tocar el código |
 | `workflow_dispatch` | Ejecución manual (Actions → Deploy to GitHub Pages → Run workflow) |
 
 Pasos del job `build`: checkout → Node 24 con caché npm → `npm ci` → `node scripts/sync-releases.ts` (con `GITHUB_TOKEN` del propio Actions, solo lectura) → `npm run lint` → `npm test` → `npm run build` → Playwright (Chromium) → E2E escritorio y móvil + accesibilidad → `upload-pages-artifact` (`dist`). El job `deploy` publica con `actions/deploy-pages`.
@@ -35,8 +35,8 @@ O desde GitHub: Actions → **Deploy to GitHub Pages** → **Run workflow**.
 ## Comprobación tras publicar
 
 1. Actions → la ejecución debe terminar en verde (`build` y `deploy`).
-2. Abrir https://sc-sergio.github.io/Onset-Online/ y https://sc-sergio.github.io/Onset-Online/en/.
-3. Revisar que un juego con descarga muestre versión, tamaño y SHA-256, y que el botón apunte a `github.com/.../releases/download/...`.
+2. Abrir https://sc-sergio.github.io/RetroOnlineHub/ y https://sc-sergio.github.io/RetroOnlineHub/en/.
+3. Comprobar la versión, el tamaño y el SHA-256, y que el botón apunte a `github.com/.../releases/download/...`.
 
 ## Ejecución local de la sincronización
 
@@ -48,19 +48,12 @@ npm run sync -- --strict     # termina con error si algún repositorio falla
 
 Para más cuota en local se puede definir `GITHUB_TOKEN` solo en la sesión de la terminal (nunca en un archivo del repositorio).
 
-## Comunidad: GitHub Discussions y Giscus (opcional)
+## Cambio de nombre
 
-Hoy toda la participación funciona con **GitHub Issues** y las plantillas de `.github/ISSUE_TEMPLATE/`.
-
-Para activar Discussions:
-1. Repositorio → Settings → General → Features → marcar **Discussions**.
-2. En `src/config/site.ts`, `community.discussions.enabled = true`.
-
-Para activar comentarios con Giscus (requiere Discussions):
-1. Instalar la app https://github.com/apps/giscus en el repositorio.
-2. En https://giscus.app obtener `repoId` y `categoryId` (son identificadores públicos, no secretos).
-3. Completar `community.giscus` en `src/config/site.ts` y poner `enabled: true`.
-4. Compilar, probar y publicar.
+El repositorio se llamó `Onset-Online` hasta el 22 de diciembre de 2026. GitHub redirige los enlaces
+antiguos del repositorio, pero **no** los de GitHub Pages: `sc-sergio.github.io/Onset-Online/` ya no
+existe. Si se vuelve a renombrar hay que cambiar `base` en `astro.config.mjs`, `src/config/site.ts`,
+`public/robots.txt`, `public/site.webmanifest` y `playwright.config.ts`.
 
 ## Etiquetas de Issues
 

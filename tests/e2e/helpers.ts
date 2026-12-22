@@ -1,19 +1,13 @@
 import type { Page } from '@playwright/test';
 
-/** Registra errores de consola, errores de página y respuestas >= 400 del mismo origen. */
+export const PAGES = ['', 'en/', 'legal/', 'en/legal/'];
+
+/** Registra errores de consola y de página, y respuestas >= 400 del propio sitio. */
 export function watchErrors(page: Page) {
   const errors: string[] = [];
-  const external: string[] = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
-  page.on('response', (r) => {
-    const u = new URL(r.url());
-    if (u.hostname === 'localhost' && r.status() >= 400 && !u.pathname.includes('/no-existe')) errors.push(`${r.status()} ${u.pathname}`);
-  });
-  page.on('request', (r) => { if (r.url().includes('api.github.com')) external.push(r.url()); });
-  return { errors, external };
+  page.on('response', (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
+  page.on('request', (r) => { if (new URL(r.url()).hostname !== 'localhost') errors.push(`externa: ${r.url()}`); });
+  return errors;
 }
-
-export const PAGES_ES = ['', 'juegos/', 'novedades/', 'descargas/', 'comunidad/', 'sobre/', 'apoyar/', 'legal/'];
-export const PAGES_EN = ['en/', 'en/games/', 'en/updates/', 'en/downloads/', 'en/community/', 'en/about/', 'en/support/', 'en/legal/'];
-export const GAMES = ['zombie-panic-online', 'bomberman-64-online', 'biker-mice-from-mars-online', 'plants-vs-zombies-online', 'goldeneye-007-online'];

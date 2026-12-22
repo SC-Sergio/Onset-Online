@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Gracias por ayudar a mejorar Onset Online. **No adjuntes ROMs, BIOS, archivos del juego original, contraseñas, tokens ni datos personales.**
+        Gracias por ayudar a mejorar Retro Online Hub. **No adjuntes ROMs, BIOS, archivos del juego original, contraseñas, tokens ni datos personales.**
   - type: dropdown
     id: project
     attributes:
@@ -17,7 +17,8 @@ body:
         - Biker Mice from Mars Online
         - Plants vs. Zombies Online
         - GoldenEye 007 Online
-        - Sitio web de Onset Online
+        - Retro Online Hub (launcher)
+        - Página web
     validations:
       required: true
   - type: input

@@ -1,11 +1,11 @@
 @echo off
 setlocal
-title ONSET ONLINE - Pruebas
+title RETRO ONLINE HUB - Pruebas
 cd /d "%~dp0"
 
 echo.
 echo  ==========================================
-echo    ONSET ONLINE - Ejecutar todas las pruebas
+echo    RETRO ONLINE HUB - Ejecutar todas las pruebas
 echo  ==========================================
 echo.
 
@@ -39,7 +39,7 @@ call npx playwright test || goto :fail
 
 echo.
 echo  [OK] Todas las pruebas pasaron.
-echo  Capturas de pantalla: docs\qa\screenshots
+echo  Capturas de pantalla: test-results\capturas
 echo.
 pause
 exit /b 0

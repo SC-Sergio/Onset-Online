@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   classifyChannel, classifyAsset, parseDigest, versionFromTag, summarizeNotes, normalizeRelease, normalizeReleases,
-  latestDownloadable, latestStable, installerDownloadTotal, mergeSnapshot, parseReleasesFile, isExperimental,
+  latestDownloadable, latestStable, mergeSnapshot, parseReleasesFile, isExperimental,
 } from '../../src/lib/releases.ts';
 import { release, asset } from './fixtures.ts';
 
@@ -67,7 +67,7 @@ describe('summarizeNotes', () => {
 });
 
 describe('normalizeRelease', () => {
-  const opts = { includeAssets: true, installerPattern: 'Setup\\.exe$' };
+  const opts = { installerPattern: 'Setup\\.exe$' };
   it('discards drafts and unpublished releases', () => {
     expect(normalizeRelease(release('v1', '2026-01-01T00:00:00Z', { draft: true }), opts)).toBeNull();
     expect(normalizeRelease(release('v1', null), opts)).toBeNull();
@@ -80,11 +80,6 @@ describe('normalizeRelease', () => {
     expect(r.channel).toBe('rc');
     expect(r.version).toBe('1.0.0-rc1');
   });
-  it('drops all assets when distribution is not published', () => {
-    const r = normalizeRelease(release('v1', '2026-01-01T00:00:00Z'), { includeAssets: false })!;
-    expect(r.assets).toEqual([]);
-    expect(r.installer).toBeNull();
-  });
   it('handles releases with missing assets', () => {
     const r = normalizeRelease(release('v1', '2026-01-01T00:00:00Z', { assets: undefined }), opts)!;
     expect(r.installer).toBeNull();
@@ -95,12 +90,12 @@ describe('normalizeRelease', () => {
     const raw = release('v1', '2026-01-01T00:00:00Z', {
       assets: [asset('Complete-Private-Setup.exe'), asset('Evil-Setup.exe', 1, { browser_download_url: 'http://evil.example/x.exe' })],
     });
-    const r = normalizeRelease(raw, { includeAssets: true, excludeAssetPattern: 'Private' })!;
+    const r = normalizeRelease(raw, { excludeAssetPattern: 'Private' })!;
     expect(r.assets).toEqual([]);
     expect(r.installer).toBeNull();
   });
   it('survives an invalid regex', () => {
-    const r = normalizeRelease(release('v1', '2026-01-01T00:00:00Z'), { includeAssets: true, installerPattern: '([' })!;
+    const r = normalizeRelease(release('v1', '2026-01-01T00:00:00Z'), { installerPattern: '([' })!;
     expect(r.installer).not.toBeNull();
   });
 });
@@ -112,57 +107,39 @@ describe('collections', () => {
     release('v0.9.0', '2026-10-01T00:00:00Z'),
     release('v1.0.0-rc12', '2026-12-01T13:00:00Z', { draft: true }),
   ];
-  const list = normalizeReleases(raws, { includeAssets: true });
+  const list = normalizeReleases(raws, {});
   it('sorts by date, excludes drafts and respects limit', () => {
     expect(list.map((r) => r.tag)).toEqual(['v1.0.0-rc11', 'v1.0.0-rc9', 'v0.9.0']);
-    expect(normalizeReleases(raws, { includeAssets: true }, 1)).toHaveLength(1);
+    expect(normalizeReleases(raws, {}, 1)).toHaveLength(1);
   });
-  it('finds latest stable/downloadable and sums downloads', () => {
+  it('finds latest stable/downloadable', () => {
     expect(latestStable(list)?.tag).toBe('v0.9.0');
     expect(latestDownloadable(list)?.tag).toBe('v1.0.0-rc11');
-    expect(installerDownloadTotal(list)).toBe(9);
     expect(latestDownloadable([])).toBeNull();
   });
 });
 
 describe('mergeSnapshot / fallback', () => {
-  const rel = normalizeReleases([release('v1', '2026-01-01T00:00:00Z')], { includeAssets: true });
-  const prev = mergeSnapshot(undefined, { ok: true, repo: 'o/r', at: '2026-01-02T00:00:00Z', releases: rel, assetsPublished: true });
+  const rel = normalizeReleases([release('v1', '2026-01-01T00:00:00Z')], {});
+  const prev = mergeSnapshot(undefined, { ok: true, repo: 'o/r', at: '2026-01-02T00:00:00Z', releases: rel });
   it('keeps previous data when sync fails', () => {
-    const s = mergeSnapshot(prev, { ok: false, repo: 'o/r', at: '2026-01-03T00:00:00Z', error: 'http 503', assetsPublished: true });
+    const s = mergeSnapshot(prev, { ok: false, repo: 'o/r', at: '2026-01-03T00:00:00Z', error: 'http 503' });
     expect(s.stale).toBe(true);
     expect(s.releases).toHaveLength(1);
     expect(s.syncedAt).toBe('2026-01-02T00:00:00Z');
     expect(s.error).toBe('http 503');
   });
   it('returns empty when there is no previous data', () => {
-    const s = mergeSnapshot(undefined, { ok: false, repo: 'o/r', at: 'x', error: 'e', assetsPublished: true });
+    const s = mergeSnapshot(undefined, { ok: false, repo: 'o/r', at: 'x', error: 'e' });
     expect(s.releases).toEqual([]);
     expect(s.stale).toBe(false);
   });
-  it('strips cached assets if distribution became disabled', () => {
-    const s = mergeSnapshot(prev, { ok: false, repo: 'o/r', at: 'x', error: 'e', assetsPublished: false });
-    expect(s.releases[0]!.installer).toBeNull();
-  });
   it('ignores cache from a different repository', () => {
-    const s = mergeSnapshot(prev, { ok: false, repo: 'o/other', at: 'x', error: 'e', assetsPublished: true });
+    const s = mergeSnapshot(prev, { ok: false, repo: 'o/other', at: 'x', error: 'e' });
     expect(s.releases).toEqual([]);
   });
   it('parses invalid files defensively', () => {
-    expect(parseReleasesFile(null).games).toEqual({});
-    expect(parseReleasesFile({ schema: 2 }).games).toEqual({});
-  });
-});
-
-describe('redactFileReferences', () => {
-  it('quita secciones de archivos y nombres de archivo', async () => {
-    const { redactFileReferences } = await import('../../src/lib/releases.ts');
-    const md = '**Nota.**\n\n* Instalación: `Juego-Complete-Private-1.0-Setup.exe` listo.\n\n## Cambios\n* Arreglo X\n\n## Archivos / Files\n* `Juego-1.0-update.zip` — paquete\n\n## Validación\n* OK';
-    const out = redactFileReferences(md);
-    expect(out).not.toContain('Complete-Private');
-    expect(out).not.toContain('update.zip');
-    expect(out).toContain('instalador / installer');
-    expect(out).toContain('Arreglo X');
-    expect(out).toContain('## Validación');
+    expect(parseReleasesFile(null).launcher).toBeUndefined();
+    expect(parseReleasesFile({ schema: 1, launcher: {} }).launcher).toBeUndefined();
   });
 });

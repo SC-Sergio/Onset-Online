@@ -1,11 +1,11 @@
 @echo off
 setlocal
-title ONSET ONLINE - Compilar
+title RETRO ONLINE HUB - Compilar
 cd /d "%~dp0"
 
 echo.
 echo  ==========================================
-echo    ONSET ONLINE - Compilar sitio estatico
+echo    RETRO ONLINE HUB - Compilar sitio estatico
 echo  ==========================================
 echo.
 
@@ -33,7 +33,7 @@ call npm run build || goto :fail
 
 echo.
 echo  [OK] Sitio compilado en la carpeta "dist".
-echo  Para verlo:  npm run preview   y abre http://localhost:4321/Onset-Online/
+echo  Para verlo:  npm run preview   y abre http://localhost:4321/RetroOnlineHub/
 echo.
 pause
 exit /b 0

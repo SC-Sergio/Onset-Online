@@ -4,13 +4,12 @@
  * - Se ejecuta en GitHub Actions antes de compilar (y manualmente con `npm run sync`).
  * - Usa GITHUB_TOKEN solo si existe en el entorno (nunca se escribe ni se imprime).
  * - Si la API falla o se agota el rate limit, conserva los datos anteriores (fallback)
- *   y marca el repositorio como `stale`. El sitio siempre puede compilar.
+ *   y marca los datos como `stale`. El sitio siempre puede compilar.
  *
  * Uso: node scripts/sync-releases.ts [--offline] [--strict]
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { games } from '../src/data/games.ts';
 import { launcher } from '../src/config/site.ts';
 import { parseReleasesFile } from '../src/lib/releases.ts';
 import { syncReleases, type FetchLike } from '../src/lib/sync.ts';
@@ -25,7 +24,7 @@ async function main() {
   } catch {
     /* sin datos previos */
   }
-  const { file, failures } = await syncReleases(games, previous, {
+  const { file, ok } = await syncReleases(previous, {
     fetchImpl: fetch as unknown as FetchLike,
     token: process.env.GITHUB_TOKEN?.trim() || undefined,
     offline: args.has('--offline'),
@@ -33,8 +32,8 @@ async function main() {
     launcher: { repo: launcher.releasesRepo, installerPattern: launcher.installerPattern, excludeAssetPattern: launcher.excludeAssetPattern },
   });
   await writeFile(OUT, `${JSON.stringify(file, null, 2)}\n`, 'utf8');
-  console.log(`Releases written to src/data/releases.json (${failures} failure(s)).`);
-  if (args.has('--strict') && failures > 0) process.exitCode = 1;
+  console.log(`Releases written to src/data/releases.json (${ok ? 'updated' : 'cached data'}).`);
+  if (args.has('--strict') && !ok) process.exitCode = 1;
 }
 
 main().catch((err) => {

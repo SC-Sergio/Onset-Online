@@ -1,49 +1,35 @@
-# AGENTS.md — Guía para agentes de código
+# Guía para agentes de código
 
-Instrucciones para cualquier agente (Claude, Codex, Copilot, etc.) que trabaje en este repositorio. Lee también [CLAUDE.md](CLAUDE.md) y [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md).
-
-## Stack
-
-- Astro 7 (salida estática) + TypeScript estricto + Tailwind CSS 4 (`@tailwindcss/vite`, tokens en `@theme`).
-- Node 24 ejecuta los scripts `.ts` directamente (type stripping): solo sintaxis TypeScript "borrable" (`erasableSyntaxOnly`), importaciones con extensión `.ts`.
-- Vitest (unitarias) y Playwright + axe-core (E2E, móvil, accesibilidad, capturas).
-
-## Comandos
-
-```bash
-npm run dev | build | preview
-npm run sync          # releases → src/data/releases.json (GITHUB_TOKEN opcional)
-npm run lint          # astro check + scripts/check-secrets.ts
-npm test              # Vitest
-npx playwright test --project=desktop --project=mobile   # E2E + a11y
-npx playwright test --project=visual                     # capturas → docs/qa/screenshots
-node scripts/generate-art.ts   # arte SVG procedural (public/art, public/brand)
-npm run og                     # imágenes OG / iconos PNG (requiere Chromium de Playwright)
-```
-
-Antes de terminar cualquier cambio: `npm run lint && npm test && npm run build && npx playwright test --project=desktop --project=mobile`.
-
-## Dónde está cada cosa
+Sitio estático (Astro 7, TypeScript estricto, CSS propio) publicado en GitHub Pages en
+`https://sc-sergio.github.io/RetroOnlineHub/` (base `/RetroOnlineHub`). Español sin prefijo e inglés
+en `/en/`. **La página existe para descargar el launcher y nada más**: no añadas catálogo, noticias ni
+otras descargas salvo que el propietario lo pida.
 
 | Necesito… | Archivo |
 |---|---|
-| Añadir o editar un juego | `src/data/games.ts` (ver docs/GAMES_CATALOG.md) |
-| Textos de interfaz ES/EN | `src/i18n/ui.ts` (EN tipado con las mismas claves) |
-| Rutas y URLs | `src/i18n/utils.ts` (`routes`, `url()`, `gameUrl()`, `asset()`) |
-| Comunidad, donaciones, enlaces | `src/config/site.ts` |
-| Normalizar releases | `src/lib/releases.ts` (puro, probado) |
-| Llamadas a la API de GitHub | `src/lib/sync.ts` + `scripts/sync-releases.ts` |
-| Vistas de página | `src/views/*.astro` (las páginas en `src/pages` solo eligen idioma) |
-| Estilos globales/componentes | `src/styles/global.css` (`@layer components`) |
+| Textos ES/EN (mismas claves, comprobadas por tipos) | `src/i18n/textos.ts` |
+| Portada, aviso legal y 404 | `src/views/` (las páginas de `src/pages` solo eligen idioma) |
+| Cabecera, pie, iconos y metadatos | `src/layouts/BaseLayout.astro` |
+| Estilos | `src/styles/global.css` |
+| Repositorios y enlaces | `src/config/site.ts` |
+| Qué versión se ofrece | `src/lib/launcher.ts` (la más reciente con instalador, aunque sea candidata) |
+| Lectura de GitHub Releases | `src/lib/sync.ts`, `src/lib/releases.ts`, `scripts/sync-releases.ts` |
 
-## Reglas que no se negocian
+Antes de terminar: `npm run lint && npm test && npm run build && npx playwright test --project=desktop --project=mobile`.
+Si cambia el diseño, `npm run test:visual` y mira las capturas.
 
-1. **Nunca** expongas tokens, claves, contraseñas ni datos personales (código, JSON públicos, logs, historial Git).
-2. **No inventes** versiones, fechas, enlaces, estadísticas, funciones terminadas ni capturas "reales". El arte es conceptual y se rotula así.
-3. Una descarga solo se habilita si el repositorio es público, el archivo es oficial (GitHub Releases) y se revisó su contenido. En caso de duda: `distribution.enabled: false` + `disabledReason`.
-4. Separa siempre funciones **verificadas**, **experimentales** y **previstas**. BMFMO: 2 jugadores verificados; 4–6 es solo objetivo.
-5. Nada de ROMs, BIOS, juegos comerciales, savestates ni archivos de otros proyectos privados.
-6. Sin force push. Conserva el historial.
-7. No modifiques otros repositorios, launchers ni releases desde este proyecto.
-8. Los formularios no deben fingir que envían datos: la comunidad usa GitHub Issues.
-9. Mantén la paridad ES/EN y la accesibilidad (axe sin violaciones serias/críticas).
+## Reglas
+
+1. Nunca publiques tokens, claves ni datos personales.
+2. No inventes versiones, fechas ni funciones. La versión sale de `releases.json`, que se genera: no lo edites a mano.
+3. Di siempre lo que es candidato o experimental. El aviso de versión candidata aparece y desaparece solo.
+4. Nada de ROM, BIOS ni material de los juegos originales. GoldenEye no se destaca en la web: sus marcas están pendientes de revisión legal.
+5. Mantén la paridad ES/EN y axe sin violaciones graves.
+6. Sin force push. No modifiques otros repositorios desde este.
+
+## Detalles que muerden
+
+- Los navegadores guardan el icono de la pestaña durante mucho tiempo. Si cambia, usa un **nombre de archivo nuevo** (y actualiza `BaseLayout.astro`, `site.webmanifest` y `scripts/generate-brand.ts`).
+- El icono es solo naranja: el propietario no quiere azul en la pestaña.
+- `.slice` usa `clip-path` con la variable `--cut`; el margen negativo entre ilustraciones depende de ella.
+- Los scripts `.ts` se ejecutan con `node` directamente: importa con extensión `.ts` y evita `enum` y `namespace`.

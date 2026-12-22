@@ -1,9 +1,9 @@
 {
-  "name": "onset-online",
-  "version": "1.0.0",
+  "name": "retro-online-hub-web",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "ONSET ONLINE — plataforma web de proyectos independientes que modernizan videojuegos clásicos con multijugador online.",
+  "description": "Página de descarga de Retro Online Hub, el launcher para Windows.",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -18,18 +18,14 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:visual": "playwright test --project=visual",
-    "og": "node scripts/generate-og.ts",
-    "ci": "npm run lint && npm run test && npm run build && npm run test:e2e"
+    "ci": "npm run lint && npm run test && npm run build && npm run test:e2e",
+    "brand": "node scripts/generate-brand.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/inter": "^5.3.0",
-    "@fontsource/chakra-petch": "^5.3.0",
-    "@lucide/astro": "^1.87.0",
-    "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.14",
-    "marked": "^18.4.0",
-    "tailwindcss": "^4.3.5"
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

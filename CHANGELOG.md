@@ -2,6 +2,24 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado del sitio: [SemVer](https://semver.org/lang/es/).
 
+## [3.0.0] — 2026-12-22
+
+La web pasa a ser una sola página: descargar Retro Online Hub.
+
+### Cambiado
+- Nueva dirección, https://sc-sergio.github.io/RetroOnlineHub/, y repositorio `RetroOnlineHub`. La
+  dirección anterior deja de funcionar.
+- Diseño nuevo: las ilustraciones del launcher en portada, el naranja de la marca a página completa y
+  una captura real de la aplicación.
+- Icono de pestaña completamente naranja, con otro nombre de archivo para que los navegadores no
+  sigan mostrando el azul guardado.
+- La descarga ofrece Retro Online Hub 0.3.0-rc.3.
+
+### Eliminado
+- Catálogo, fichas y descargas por juego, novedades, comunidad, apoyo y «Sobre». El launcher ya
+  instala los juegos.
+- Tailwind, Lucide, Marked y el arte SVG anterior.
+
 ## [2.1.0] — 2026-12-22
 
 ### Cambiado

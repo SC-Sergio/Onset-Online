@@ -13,7 +13,8 @@ body:
         - Biker Mice from Mars Online
         - Plants vs. Zombies Online
         - GoldenEye 007 Online
-        - Sitio web de Onset Online
+        - Retro Online Hub (launcher)
+        - Página web
     validations:
       required: true
   - type: textarea

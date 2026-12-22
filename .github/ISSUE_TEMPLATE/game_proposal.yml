@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Las propuestas ayudan a decidir prioridades, pero **no garantizan** que un proyecto se realice. Onset Online no distribuye juegos comerciales: cada jugador necesita su propia copia legítima.
+        Las propuestas ayudan a decidir prioridades, pero **no garantizan** que un proyecto se realice. Retro Online Hub no distribuye juegos comerciales: cada jugador necesita su propia copia legítima.
   - type: input
     id: game
     attributes:

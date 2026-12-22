@@ -54,16 +54,14 @@ export interface RepoSnapshot {
   /** true si los datos provienen de una sincronización anterior (fallback). */
   stale: boolean;
   error: string | null;
-  assetsPublished: boolean;
   releases: NormalizedRelease[];
 }
 
 export interface ReleasesFile {
-  schema: 1;
+  schema: 2;
   generatedAt: string;
   source: 'github-rest-api';
-  games: Record<string, RepoSnapshot>;
-  /** Releases del launcher Retro Online Hub (repositorio público de distribución). */
+  /** Releases del repositorio público de distribución del launcher. */
   launcher?: RepoSnapshot;
 }
 
@@ -90,8 +88,6 @@ export interface GitHubAssetRaw {
 }
 
 export interface NormalizeOptions {
-  /** Si es false se descartan los archivos (p. ej. distribución no auditada). */
-  includeAssets: boolean;
   /** Expresión regular (string) que identifica el instalador principal. */
   installerPattern?: string;
   /** Expresión regular (string) de archivos que nunca deben enlazarse. */
@@ -191,24 +187,6 @@ function isHttpsGithubUrl(url: string): boolean {
   }
 }
 
-const FILE_RE = /`?[\w.+-]+\.(?:exe|msi|zip|7z|rar|tar|gz|txt|json|sig|bin|pak)`?/gi;
-const FILE_SECTION_RE = /^#{1,6}\s*.*\b(archivos|files|assets|descargas?|downloads?)\b.*$/i;
-
-/**
- * Elimina de las notas las secciones de archivos y los nombres de archivo concretos.
- * Se usa cuando la descarga de un juego está deshabilitada en el sitio.
- */
-export function redactFileReferences(markdown: string): string {
-  const out: string[] = [];
-  let skipping = false;
-  for (const line of markdown.split('\n')) {
-    if (/^#{1,6}\s/.test(line)) skipping = FILE_SECTION_RE.test(line);
-    if (skipping) continue;
-    out.push(line.replace(FILE_RE, (m) => (/\.(exe|msi)`?$/i.test(m) ? 'instalador / installer' : 'archivo / file')));
-  }
-  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
-}
-
 export function normalizeRelease(raw: GitHubReleaseRaw, opts: NormalizeOptions): NormalizedRelease | null {
   if (!raw || raw.draft || !raw.tag_name) return null;
   const publishedAt = raw.published_at ?? null;
@@ -217,27 +195,23 @@ export function normalizeRelease(raw: GitHubReleaseRaw, opts: NormalizeOptions):
   const exclude = safeRegExp(opts.excludeAssetPattern);
   const installerRe = safeRegExp(opts.installerPattern);
 
-  const assets: ReleaseAsset[] = opts.includeAssets
-    ? (raw.assets ?? [])
-        .filter((a) => a && a.name && isHttpsGithubUrl(a.browser_download_url))
-        .filter((a) => !(exclude && exclude.test(a.name)))
-        .map((a) => ({
-          name: a.name,
-          kind: classifyAsset(a.name),
-          size: Number.isFinite(a.size) ? a.size : 0,
-          downloadCount: a.download_count ?? 0,
-          url: a.browser_download_url,
-          sha256: parseDigest(a.digest),
-          updatedAt: a.updated_at ?? null,
-        }))
-    : [];
+  const assets: ReleaseAsset[] = (raw.assets ?? [])
+    .filter((a) => a && a.name && isHttpsGithubUrl(a.browser_download_url))
+    .filter((a) => !(exclude && exclude.test(a.name)))
+    .map((a) => ({
+      name: a.name,
+      kind: classifyAsset(a.name),
+      size: Number.isFinite(a.size) ? a.size : 0,
+      downloadCount: a.download_count ?? 0,
+      url: a.browser_download_url,
+      sha256: parseDigest(a.digest),
+      updatedAt: a.updated_at ?? null,
+    }));
 
   const installer =
     assets.find((a) => a.kind === 'installer' && (!installerRe || installerRe.test(a.name))) ?? null;
 
-  const body = (raw.body ?? '').replace(/\r\n/g, '\n').trim();
-  // Si la distribución no está habilitada, no se publican nombres de archivo ni secciones de descarga.
-  const notes = opts.includeAssets ? body : redactFileReferences(body);
+  const notes = (raw.body ?? '').replace(/\r\n/g, '\n').trim();
   const max = opts.maxNotesLength ?? 8000;
 
   return {
@@ -281,11 +255,6 @@ export function latestDownloadable(releases: NormalizedRelease[]): NormalizedRel
   return releases.find((r) => r.installer !== null) ?? null;
 }
 
-/** Suma de descargas del instalador en las releases sincronizadas (no son usuarios únicos). */
-export function installerDownloadTotal(releases: NormalizedRelease[]): number {
-  return releases.reduce((acc, r) => acc + (r.installer?.downloadCount ?? 0), 0);
-}
-
 /**
  * Combina un intento de sincronización con los datos previos.
  * Si el intento falla se conservan los datos anteriores marcados como `stale`.
@@ -293,8 +262,8 @@ export function installerDownloadTotal(releases: NormalizedRelease[]): number {
 export function mergeSnapshot(
   previous: RepoSnapshot | undefined,
   attempt:
-    | { ok: true; repo: string; at: string; releases: NormalizedRelease[]; assetsPublished: boolean }
-    | { ok: false; repo: string; at: string; error: string; assetsPublished: boolean },
+    | { ok: true; repo: string; at: string; releases: NormalizedRelease[] }
+    | { ok: false; repo: string; at: string; error: string },
 ): RepoSnapshot {
   if (attempt.ok) {
     return {
@@ -304,15 +273,12 @@ export function mergeSnapshot(
       syncedAt: attempt.at,
       stale: false,
       error: null,
-      assetsPublished: attempt.assetsPublished,
       releases: attempt.releases,
     };
   }
   const prevReleases =
     previous && previous.repo === attempt.repo
-      ? attempt.assetsPublished
-        ? previous.releases
-        : previous.releases.map((r) => ({ ...r, assets: [], installer: null }))
+      ? previous.releases
       : [];
   return {
     repo: attempt.repo,
@@ -321,19 +287,18 @@ export function mergeSnapshot(
     syncedAt: previous && previous.repo === attempt.repo ? previous.syncedAt : null,
     stale: prevReleases.length > 0,
     error: attempt.error,
-    assetsPublished: attempt.assetsPublished,
     releases: prevReleases,
   };
 }
 
 export function emptyReleasesFile(now = new Date().toISOString()): ReleasesFile {
-  return { schema: 1, generatedAt: now, source: 'github-rest-api', games: {} };
+  return { schema: 2, generatedAt: now, source: 'github-rest-api' };
 }
 
 /** Valida de forma defensiva un archivo de releases leído del disco. */
 export function parseReleasesFile(input: unknown): ReleasesFile {
   if (!input || typeof input !== 'object') return emptyReleasesFile();
   const f = input as Partial<ReleasesFile>;
-  if (f.schema !== 1 || typeof f.games !== 'object' || f.games === null) return emptyReleasesFile();
+  if (f.schema !== 2) return emptyReleasesFile();
   return f as ReleasesFile;
 }

@@ -1,11 +1,11 @@
 @echo off
 setlocal
-title ONSET ONLINE - Servidor local
+title RETRO ONLINE HUB - Servidor local
 cd /d "%~dp0"
 
 echo.
 echo  ==========================================
-echo    ONSET ONLINE - Iniciar sitio en local
+echo    RETRO ONLINE HUB - Iniciar sitio en local
 echo  ==========================================
 echo.
 
@@ -38,9 +38,9 @@ if not exist "node_modules\" (
 )
 
 echo.
-echo  Abriendo http://localhost:4321/Onset-Online/
+echo  Abriendo http://localhost:4321/RetroOnlineHub/
 echo  Para detener el servidor cierra esta ventana o pulsa Ctrl+C.
 echo.
-start "" "http://localhost:4321/Onset-Online/"
+start "" "http://localhost:4321/RetroOnlineHub/"
 call npm run dev
 pause

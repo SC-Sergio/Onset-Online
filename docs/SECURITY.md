@@ -6,7 +6,7 @@ Si encuentras un problema de seguridad en el sitio o en un enlace de descarga, a
 
 ## Modelo
 
-El sitio es 100 % estático (GitHub Pages). No hay backend, cuentas, formularios que envíen datos, cookies ni analítica. La única persistencia es `localStorage` (`onset-lang`) para recordar el idioma.
+El sitio es 100 % estático (GitHub Pages). No hay backend, cuentas, formularios que envíen datos, cookies ni analítica. La única persistencia es `localStorage` (`hub-idioma`) para recordar el idioma.
 
 ## Secretos
 
@@ -15,16 +15,15 @@ El sitio es 100 % estático (GitHub Pages). No hay backend, cuentas, formularios
 - `npm run lint` ejecuta `scripts/check-secrets.ts`, que busca tokens de GitHub (`ghp_`, `github_pat_`…), claves privadas PEM, claves AWS y tokens de Slack en el repositorio y en `dist/`.
 - `.gitignore` excluye `.env*`, `*.pem`, `*.key`.
 
-## Contenido de terceros
+## Enlaces de descarga
 
-- Las notas de releases se renderizan con HTML escapado; solo se permiten enlaces `http(s)`; las imágenes se convierten en enlaces.
-- Los enlaces de descarga se limitan a `https://github.com/...` del repositorio declarado en `games.ts`. No hay redirecciones ni descargas automáticas.
-- Si la distribución de un juego no está habilitada, no se guardan sus assets y se eliminan los nombres de archivo de sus notas.
-- Enlaces externos con `rel="noopener noreferrer"`.
+- Solo se aceptan archivos `https://github.com/...` del repositorio de releases declarado en `src/config/site.ts`.
+- El instalador debe cumplir el patrón de nombre del launcher; los archivos del actualizador se ignoran.
+- No hay redirecciones ni descargas automáticas, y la web no llama a la API de GitHub desde el navegador.
 
 ## Verificación de descargas
 
-Cada instalador muestra el SHA-256 calculado por GitHub (`digest` de la API) y el comando:
+La página muestra el SHA-256 calculado por GitHub (`digest` de la API) y el comando:
 
 ```powershell
 Get-FileHash .\NombreDelInstalador.exe -Algorithm SHA256
